@@ -2043,7 +2043,10 @@ fun HomeScreen(
                                             message.text,
                                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
                                             color = Color(0xFF17151D),
-                                            fontSize = 15.sp,
+                                            // 16sp is the size body text is read at on Android;
+                                            // 15sp was the size of the buttons around it.
+                                            fontSize = 16.sp,
+                                            lineHeight = 23.sp,
                                         )
                                     }
                                     MessageActions(
@@ -2092,7 +2095,8 @@ fun HomeScreen(
                                                     part.text,
                                                     Modifier.padding(top = gap),
                                                     color = Color(0xFF292331),
-                                                    fontSize = 15.sp,
+                                                    fontSize = 16.sp,
+                                                    lineHeight = 23.sp,
                                                 )
                                                 is ReplyPart.Link -> if (part.label.isNotBlank()) {
                                                     MarkdownLink(
