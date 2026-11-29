@@ -49,8 +49,10 @@
 /* The app puts the Sankalp mark beside every reply of its own. */
 .chat-bubble {
   padding: 12px 15px;
-  font-size: 15px;
-  line-height: 1.4;
+  /* The same 16px the app reads at (HomeScreen.kt). 15px was the size of the buttons around
+     the conversation, so the conversation had no size of its own. */
+  font-size: 16px;
+  line-height: 1.45;
   white-space: pre-wrap;
   word-break: break-word;
 }
