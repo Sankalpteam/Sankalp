@@ -57,6 +57,7 @@ import com.indoone.lobby.accounts.addaccount.scanqr.accountdetails.AccountSaveCo
 import com.indoone.lobby.accounts.search.SearchViewModel
 import com.indoone.lobby.accounts.storage.AccountRepositoryProvider
 import com.indoone.home.HomeScreen
+import com.indoone.home.browser.InAppBrowserScreen
 import com.indoone.vibe.VibeScreen
 import com.indoone.menu.MenuDrawer
 import com.indoone.menu.plugins.PluginsMenuScreen
@@ -82,6 +83,7 @@ import kotlinx.coroutines.withContext
 
 private enum class AppRoute {
     HOME,
+    BROWSER,
     LOBBY,
     SETTINGS,
     PROFILE,
@@ -129,6 +131,9 @@ class MainActivity : ComponentActivity() {
                 val searchViewModel: SearchViewModel = viewModel()
                 val profileViewModel: ProfileViewModel = viewModel()
                 var route by remember { mutableStateOf(AppRoute.HOME) }
+                // The page the in-app browser is showing. A link in a reply opens here rather
+                // than leaving for whatever browser the phone has.
+                var browserUrl by remember { mutableStateOf("") }
 
                 // The screens that show live authenticator codes are flagged secure, so the OS
                 // refuses screenshots and hides the app in the recents thumbnail. The web has
@@ -346,8 +351,17 @@ class MainActivity : ComponentActivity() {
                 }
 
                 when (route) {
+                    AppRoute.BROWSER -> InAppBrowserScreen(
+                        url = browserUrl,
+                        onClose = { navigate(AppRoute.HOME) },
+                    )
+
                     AppRoute.HOME -> HomeScreen(
                         onMenuClick = ::openMenu,
+                        onOpenInAppBrowser = { url ->
+                            browserUrl = url
+                            navigate(AppRoute.BROWSER)
+                        },
                         onLobbyClick = { navigate(AppRoute.LOBBY) },
                         onSettingsClick = { navigate(AppRoute.SETTINGS) },
                         startNewChat = intent.getBooleanExtra("start_new_chat", false),
