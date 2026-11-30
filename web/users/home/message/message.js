@@ -139,8 +139,25 @@
     const row = document.createElement('div');
     row.className = isFirst ? 'chat-link-row' : 'chat-link-row chat-gap';
 
-    const link = document.createElement('span');
+    // A link that could only be copied was not a link. It is an anchor now, so it opens, and it
+    // opens the way a link should: in the browser, in a new tab, with no handle back to this page.
+    const open = document.createElement('a');
+    open.className = 'chat-link-open';
+    open.href = url;
+    open.target = '_blank';
+    open.rel = 'noopener noreferrer';
+    open.setAttribute('aria-label', `Open ${url} in the browser`);
+    open.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+      + ' stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+      + '<circle cx="12" cy="12" r="9"></circle>'
+      + '<path d="M3 12h18"></path>'
+      + '<path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"></path></svg>';
+
+    const link = document.createElement('a');
     link.className = 'chat-link-url';
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
     link.textContent = url;
 
     const copy = document.createElement('button');
@@ -158,6 +175,7 @@
         .catch(() => window.toast?.('Could not copy the link'));
     });
 
+    row.appendChild(open);
     row.appendChild(link);
     row.appendChild(copy);
     return row;

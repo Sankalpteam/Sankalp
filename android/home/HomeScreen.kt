@@ -72,6 +72,7 @@ import androidx.compose.material.icons.outlined.Stop
 import androidx.compose.material.icons.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Mic
+import androidx.compose.material.icons.outlined.OpenInBrowser
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.DropdownMenu
@@ -715,6 +716,7 @@ fun HomeScreen(
     onVibeClick: () -> Unit = {},
     hasUnreadNotifications: Boolean = false,
     onNotificationClick: () -> Unit = {},
+    onOpenInAppBrowser: ((String) -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val userKey = remember { FirebaseAuth.getInstance().currentUser?.uid?.takeIf { it.isNotBlank() } ?: "" }
@@ -2103,11 +2105,13 @@ fun HomeScreen(
                                                         label = part.label,
                                                         url = part.url,
                                                         modifier = Modifier.padding(top = gap),
+                                                        onOpenInApp = onOpenInAppBrowser,
                                                     )
                                                 } else {
                                                     ReplyLinkRow(
                                                         url = part.url,
                                                         modifier = Modifier.padding(top = gap),
+                                                        onOpenInApp = onOpenInAppBrowser,
                                                     )
                                                 }
                                             }
@@ -2761,23 +2765,65 @@ private fun IconAction(
 // A [label](url) link. The device's browser, not an in-app webview: the user asked for
 // a link, and the page it opens is not ours to render.
 @Composable
-private fun MarkdownLink(label: String, url: String, modifier: Modifier = Modifier) {
+private fun MarkdownLink(
+    label: String,
+    url: String,
+    modifier: Modifier = Modifier,
+    onOpenInApp: ((String) -> Unit)? = null,
+) {
     val context = LocalContext.current
 
-    Text(
-        text = label,
-        modifier = modifier.clickable {
-            runCatching {
-                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+    // The button comes before the words, so the way out is the first thing reached - and it
+    // opens the page here rather than handing it to another app. Tapping the label still does
+    // what it always did, for anyone used to that.
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (onOpenInApp != null) {
+            Box(
+                modifier = Modifier
+                    .padding(end = 6.dp)
+                    .size(26.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(Color(0xFFF3EEFC))
+                    .clickable(onClickLabel = "Open in browser") { onOpenInApp(url) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    Icons.Outlined.OpenInBrowser,
+                    contentDescription = "Open in browser",
+                    tint = Color(0xFF6330DB),
+                    modifier = Modifier.size(15.dp),
+                )
             }
-        },
-        color = Color(0xFF4B21B3),
-        fontSize = 15.sp,
-    )
+        }
+
+        Text(
+            text = label,
+            // The words open the page here too. Leaving the app on one tap and staying on the
+            // other would be a coin toss for the person tapping.
+            modifier = Modifier.clickable {
+                if (onOpenInApp != null) {
+                    onOpenInApp(url)
+                } else {
+                    runCatching {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                    }
+                }
+            },
+            color = Color(0xFF4B21B3),
+            fontSize = 16.sp,
+        )
+    }
 }
 
 @Composable
-private fun ReplyLinkRow(url: String, modifier: Modifier = Modifier) {
+private fun ReplyLinkRow(
+    url: String,
+    modifier: Modifier = Modifier,
+    onOpenInApp: ((String) -> Unit)? = null,
+) {
     val context = LocalContext.current
     // One width, whatever the link is.
     //
@@ -2804,6 +2850,25 @@ private fun ReplyLinkRow(url: String, modifier: Modifier = Modifier) {
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
+            if (onOpenInApp != null) {
+                Box(
+                    modifier = Modifier
+                        .padding(start = 8.dp)
+                        .size(32.dp)
+                        .clip(RoundedCornerShape(9.dp))
+                        .background(Color(0xFFF3EEFC))
+                        .clickable(onClickLabel = "Open in browser") { onOpenInApp(url) },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.OpenInBrowser,
+                        contentDescription = "Open in browser",
+                        tint = Color(0xFF6330DB),
+                        modifier = Modifier.size(16.dp),
+                    )
+                }
+            }
+
             Box(
                 modifier = Modifier
                     .padding(start = 8.dp)
