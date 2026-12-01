@@ -391,11 +391,14 @@ private fun SettingsMenuRow(
     title: String,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
-    onClick: (() -> Unit)? = null,
-    trailing: @Composable (() -> Unit)? = null,
     // A row that cannot be undone is drawn in the colour of that: logging out ends the session
     // on this device, and it should not look like the rows that open a page.
+    //
+    // It sits before onClick and trailing on purpose: a trailing lambda binds to the last
+    // parameter, so a flag placed after them would swallow every existing call's block.
     destructive: Boolean = false,
+    onClick: (() -> Unit)? = null,
+    trailing: @Composable (() -> Unit)? = null,
 ) {
     // The same card the accounts use in the Lobby and the notification toggles use:
     // a rounded white box, a light border and a small shadow.
@@ -465,8 +468,8 @@ private fun SettingsMenuItem(
     icon: ImageVector,
     title: String,
     subtitle: String? = null,
-    onClick: () -> Unit,
     destructive: Boolean = false,
+    onClick: () -> Unit,
 ) {
     SettingsMenuRow(
         icon = icon,
