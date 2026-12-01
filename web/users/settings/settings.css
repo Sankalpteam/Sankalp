@@ -194,6 +194,16 @@
   font-weight:600;
   color:#2c2733
 }
+/* A row that ends something rather than opening a page. The same red the app draws its own
+   destructive rows in (SettingsScreen.kt DestructiveColor). */
+.settings-option-row.is-destructive .settings-row-text b
+{
+  color:#c62828
+}
+.settings-option-row.is-destructive .settings-option-icon-wrap
+{
+  color:#c62828
+}
 .settings-row-text small
 {
   display:block;
