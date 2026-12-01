@@ -79,6 +79,11 @@ private val LogoutIcon = Icons.Outlined.Logout
 
 private val ItemTitleColor = Color(0xFF2C2733)
 
+// The colour the app already uses for a warning that cannot be undone - the same red the
+// Danger Zone screen draws its own headings in, so "this ends something" reads the same
+// everywhere in Settings.
+private val DestructiveColor = Color(0xFFC62828)
+
 @Composable
 fun SettingsScreen(
     onMenuClick: () -> Unit = {},
@@ -218,7 +223,12 @@ fun SettingsScreen(
                 )
 
                 SettingsMenuItem(DangerZoneIcon, "Danger Zone") { dangerZonePage = true }
-                SettingsMenuItem(LogoutIcon, "Log out") { logoutPage = true }
+                SettingsMenuItem(
+                    icon = LogoutIcon,
+                    title = "Log out",
+                    onClick = { logoutPage = true },
+                    destructive = true,
+                )
 
                 Spacer(Modifier.height(8.dp))
             }
@@ -358,7 +368,7 @@ fun SettingsScreen(
 
 /** The rounded icon tile the main menu uses for every entry. */
 @Composable
-private fun SettingsMenuIcon(icon: ImageVector) {
+private fun SettingsMenuIcon(icon: ImageVector, tint: Color = Color(0xFF51627D)) {
     Surface(
         modifier = Modifier.size(32.dp),
         shape = RoundedCornerShape(10.dp),
@@ -370,7 +380,7 @@ private fun SettingsMenuIcon(icon: ImageVector) {
                 .background(Brush.linearGradient(listOf(Color.White, Color(0xFFF3EFFA)))),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(icon, null, Modifier.size(18.dp), tint = Color(0xFF51627D))
+            Icon(icon, null, Modifier.size(18.dp), tint = tint)
         }
     }
 }
@@ -383,6 +393,9 @@ private fun SettingsMenuRow(
     subtitle: String? = null,
     onClick: (() -> Unit)? = null,
     trailing: @Composable (() -> Unit)? = null,
+    // A row that cannot be undone is drawn in the colour of that: logging out ends the session
+    // on this device, and it should not look like the rows that open a page.
+    destructive: Boolean = false,
 ) {
     // The same card the accounts use in the Lobby and the notification toggles use:
     // a rounded white box, a light border and a small shadow.
@@ -402,13 +415,13 @@ private fun SettingsMenuRow(
                 .padding(horizontal = 14.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            SettingsMenuIcon(icon)
+            SettingsMenuIcon(icon, tint = if (destructive) DestructiveColor else Color(0xFF51627D))
             Column(
                 modifier = Modifier.weight(1f).padding(start = 12.dp),
             ) {
                 Text(
                     text = title,
-                    color = ItemTitleColor,
+                    color = if (destructive) DestructiveColor else ItemTitleColor,
                     fontSize = 13.sp,
                     lineHeight = 17.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -453,12 +466,14 @@ private fun SettingsMenuItem(
     title: String,
     subtitle: String? = null,
     onClick: () -> Unit,
+    destructive: Boolean = false,
 ) {
     SettingsMenuRow(
         icon = icon,
         title = title,
         subtitle = subtitle,
         onClick = onClick,
+        destructive = destructive,
     ) {
         AppChevron(contentDescription = "Open $title")
     }
