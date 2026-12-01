@@ -51,6 +51,9 @@
       id: 'logout',
       title: 'Log out',
       icon: 'logout',
+      // Logging out ends the session on this device and cannot be undone, so it is drawn in
+      // the colour of that rather than looking like the rows that open a page.
+      destructive: true,
       action: () => window.openMenuFeature?.('logout')
     }
   ];
@@ -119,7 +122,8 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className =
-      'settings-row settings-row-button settings-option-row';
+      'settings-row settings-row-button settings-option-row'
+      + (item.destructive ? ' is-destructive' : '');
     button.dataset.settingsAction = item.id;
 
     const iconWrap = document.createElement('span');
