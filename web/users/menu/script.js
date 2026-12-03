@@ -458,6 +458,14 @@
     event.preventDefault();
     event.stopPropagation();
     const action = item.dataset.action;
+    if (action === 'developer-console') {
+      closeDrawer();
+      // The console is a page of ours, so this is a navigation rather than a new window: the
+      // person stays on the site, signed in, and Back brings them here.
+      window.location.href = '../developers/console/';
+      return;
+    }
+
     if (action === 'accounts') {
       closeDrawer();
       window.showAccounts?.();

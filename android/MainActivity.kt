@@ -58,6 +58,7 @@ import com.indoone.lobby.accounts.search.SearchViewModel
 import com.indoone.lobby.accounts.storage.AccountRepositoryProvider
 import com.indoone.home.HomeScreen
 import com.indoone.home.browser.InAppBrowserScreen
+import com.indoone.menu.developerconsole.DeveloperConsole
 import com.indoone.vibe.VibeScreen
 import com.indoone.menu.MenuDrawer
 import com.indoone.menu.plugins.PluginsMenuScreen
@@ -909,6 +910,13 @@ class MainActivity : ComponentActivity() {
                         },
                         onDangerZone = { menuToast("Danger Zone is coming next") },
                         onLogout = { menuToast("Log out is coming next") },
+                        onDeveloperConsole = {
+                            // In the app's own browser, not the phone's: the drawer row is a
+                            // door, and leaving the app through it was the thing this exists to
+                            // avoid.
+                            browserUrl = DeveloperConsole.URL
+                            navigate(AppRoute.BROWSER)
+                        },
                     )
                 }
             }
