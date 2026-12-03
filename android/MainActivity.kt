@@ -136,6 +136,7 @@ class MainActivity : ComponentActivity() {
                 // than leaving for whatever browser the phone has.
                 var browserUrl by remember { mutableStateOf("") }
                 var browserTitle by remember { mutableStateOf("") }
+                var browserToken by remember { mutableStateOf("") }
 
                 // The screens that show live authenticator codes are flagged secure, so the OS
                 // refuses screenshots and hides the app in the recents thumbnail. The web has
@@ -356,6 +357,7 @@ class MainActivity : ComponentActivity() {
                     AppRoute.BROWSER -> InAppBrowserScreen(
                         url = browserUrl,
                         title = browserTitle,
+                        token = browserToken,
                         onClose = { navigate(AppRoute.HOME) },
                     )
 
@@ -364,6 +366,7 @@ class MainActivity : ComponentActivity() {
                         onOpenInAppBrowser = { url ->
                             browserUrl = url
                             browserTitle = ""
+                            browserToken = ""
                             navigate(AppRoute.BROWSER)
                         },
                         onLobbyClick = { navigate(AppRoute.LOBBY) },
@@ -919,7 +922,22 @@ class MainActivity : ComponentActivity() {
                             // avoid.
                             browserUrl = DeveloperConsole.URL
                             browserTitle = DeveloperConsole.TITLE
-                            navigate(AppRoute.BROWSER)
+                            browserToken = ""
+
+                            // The console needs a session, and the app already has one. Asking
+                            // again would be asking someone to prove they are who they just
+                            // proved they were - and the row is only reachable when signed in.
+                            coroutineScope.launch {
+                                val token = currentFirebaseIdToken()
+
+                                if (token.isNotBlank()) {
+                                    browserToken = token
+                                    navigate(AppRoute.BROWSER)
+                                } else {
+                                    // No session after all: let the console ask, which it can.
+                                    navigate(AppRoute.BROWSER)
+                                }
+                            }
                         },
                     )
                 }
@@ -970,6 +988,19 @@ private fun saveQrLikeAccount(
     viewModel: AccountDetailsViewModel,
     state: com.indoone.lobby.accounts.addaccount.scanqr.accountdetails.AccountDetailsState,
     repository: com.indoone.lobby.accounts.AccountRepository,
+    /**
+     * The signed-in person's Firebase ID token, or "" when there is no session.
+     *
+     * Used to hand the console a session it did not have to ask for. The token is short-lived and
+     * the console is our own page; it is injected into that page's memory, never put in a URL.
+     */
+    private suspend fun currentFirebaseIdToken(): String = withContext(Dispatchers.IO) {
+        runCatching {
+            val user = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser ?: return@runCatching ""
+            com.google.android.gms.tasks.Tasks.await(user.getIdToken(false)).token ?: ""
+        }.getOrDefault("")
+    }
+
     scope: kotlinx.coroutines.CoroutineScope,
     onSuccess: () -> Unit,
 ) {
