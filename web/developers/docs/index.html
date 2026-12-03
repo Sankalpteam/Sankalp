@@ -54,10 +54,10 @@
       <h2>Quickstart</h2>
       <p>Make a key in the console, then send this. The key is the only thing you have to keep
         secret.</p>
-      <pre><code>c&#117;rl https://sankalp.indoworkspace.in/v1/chat/completions \
+      <pre><code>c&#117;rl https://api.sankalp.indoworkspace.in/v1/chat/completions \
   -H &#34;Authoriz&#97;tion: Be&#97;rer YOUR_API_KEY&#34; \
   -H &#34;Content-Type: application/json&#34; \
-  -d &#39;{&#10;    "model": "sankalp-standard",&#10;    "messages": [{"role": "user", "content": "Say hello in one sentence."}]&#10;  }&#39;</code></pre>
+  -d &#39;{&#10;    "model": "sankalp-lite",&#10;    "messages": [{"role": "user", "content": "Say hello in one sentence."}]&#10;  }&#39;</code></pre>
       <p class="muted">The first request of a new account is free to try; a failed request is never
         charged.</p>
     </section>
@@ -96,17 +96,18 @@
 
     <section id="response">
       <h2>The response</h2>
-      <pre><code>{&#10;  "id": "req_8f21c4",&#10;  "model": "sankalp-standard",&#10;  "choices": [{&#10;    "message": {"role": "assistant", "content": "Hello! How can I help?"}&#10;  }],&#10;  "usage": {"input_tokens": 12, "output_tokens": 8}&#10;}</code></pre>
+      <pre><code>{&#10;  "id": "req_8f21c4",&#10;  "model": "sankalp-lite",&#10;  "choices": [{&#10;    "message": {"role": "assistant", "content": "Hello! How can I help?"}&#10;  }],&#10;  "usage": {"input_tokens": 12, "output_tokens": 8}&#10;}</code></pre>
       <p>The <code class="inline">usage</code> block is what the bill is made from. It is the same
         number the console shows, so a disagreement between them is a bug, not a rounding.</p>
     </section>
 
     <section id="streaming">
       <h2>Streaming</h2>
-      <p>With <code class="inline">"stream": true</code> the answer arrives as server-sent events, one
-        piece at a time, ending with <code class="inline">data: [DONE]</code>. The usage block is in
-        the last event before that.</p>
-      <pre><code>data: {"delta": "Hello"}&#10;data: {"delta": " there"}&#10;data: {"usage": {"input_tokens": 12, "output_tokens": 8}}&#10;data: [DONE]</code></pre>
+      <p><b>Not available yet.</b> A request with <code class="inline">"stream": true</code> is
+        answered with <b>400</b> and a message saying so, rather than one blob a streaming client
+        would wait on forever.</p>
+      <p>Send <code class="inline">"stream": false</code> or leave the field out. The answer arrives
+        whole, with its usage block, and works with any OpenAI-compatible client.</p>
     </section>
 
     <section id="errors">
@@ -144,11 +145,13 @@
       <table>
         <thead><tr><th>Route</th><th>Best for</th><th>Context</th><th class="r">Input / 1M</th><th class="r">Output / 1M</th></tr></thead>
         <tbody>
-          <tr><td><b>sankalp-mini</b></td><td>Short replies, classification, routing</td><td>32K</td><td class="r">₹8.00</td><td class="r">₹24.00</td></tr>
-          <tr><td><b>sankalp-lite</b></td><td>Everyday chat, summaries, drafting</td><td>64K</td><td class="r">₹15.00</td><td class="r">₹45.00</td></tr>
-          <tr><td><b>sankalp-standard</b></td><td>The default: general help, tools, long context</td><td>128K</td><td class="r">₹30.00</td><td class="r">₹90.00</td></tr>
-          <tr><td><b>sankalp-pro</b></td><td>Reasoning, code, multi-step work</td><td>128K</td><td class="r">₹60.00</td><td class="r">₹180.00</td></tr>
-          <tr><td><b>sankalp-max</b></td><td>The hardest tasks, where the answer matters most</td><td>200K</td><td class="r">₹120.00</td><td class="r">₹360.00</td></tr>
+          <!-- Three tiers, because three is what exists. This table used to list five, and a
+               developer who copied sankalp-max got "unknown model" - the page was advertising
+               rows nobody had inserted. The prices are the ones deploy/DEPLOY.md inserts; change
+               both together, or the page and the bill disagree. -->
+          <tr><td><b>sankalp-free</b></td><td>Free tier. Rate-limited, and the only tier a test key may use.</td><td>32K</td><td class="r">₹10.00</td><td class="r">₹40.00</td></tr>
+          <tr><td><b>sankalp-lite</b></td><td>Everyday chat, summaries, drafting</td><td>64K</td><td class="r">₹44.00</td><td class="r">₹264.00</td></tr>
+          <tr><td><b>sankalp-pro</b></td><td>Reasoning, code, multi-step work</td><td>128K</td><td class="r">₹132.00</td><td class="r">₹792.00</td></tr>
         </tbody>
       </table>
       <p class="muted">Prices are placeholders until the pricing is decided. The console, this page and
@@ -159,7 +162,7 @@
       <h2>Webhooks</h2>
       <p>Point an HTTPS address at us and we call it when something finishes, with a signature your
         server can check. The body carries ids and counts, not the conversation.</p>
-      <pre><code>{&#10;  "id": "evt_2f91c4a8",&#10;  "type": "chat.completed",&#10;  "data": {&#10;    "request_id": "req_8f21c4",&#10;    "model": "sankalp-standard",&#10;    "tokens": {"input": 412, "output": 96}&#10;  }&#10;}</code></pre>
+      <pre><code>{&#10;  "id": "evt_2f91c4a8",&#10;  "type": "chat.completed",&#10;  "data": {&#10;    "request_id": "req_8f21c4",&#10;    "model": "sankalp-lite",&#10;    "tokens": {"input": 412, "output": 96}&#10;  }&#10;}</code></pre>
       <p>Events: <code class="inline">chat.completed</code>, <code class="inline">chat.failed</code>,
         <code class="inline">wallet.low</code>, <code class="inline">key.created</code>,
         <code class="inline">key.revoked</code>. A delivery is retried with a growing gap for a day.</p>
