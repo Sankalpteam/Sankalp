@@ -4,6 +4,8 @@
 // tell what was saved, and one bad field would block every other change. save() is the one function
 // that will post to the gateway; today it says Saved and nothing leaves the page.
 (function () {
+  var API = window.SankalpConsole;
+
   var VIEWS = {
     account: 'stViewAccount',
     security: 'stViewSecurity',
@@ -77,10 +79,40 @@
     revoke.addEventListener('click', function () {
       var sure = window.confirm('Revoke every key? Every server using them stops until you make new ones.');
 
-      if (sure) {
-        revoke.textContent = 'Every key revoked';
-        revoke.disabled = true;
-      }
+      if (!sure) return;
+
+      // This said "Every key revoked" and revoked nothing. Someone who clicked it because a key
+      // had leaked would have been told they were safe while the key still worked - a lie in the
+      // one place a lie costs the most.
+      revoke.disabled = true;
+      revoke.textContent = 'Revoking…';
+
+      API.get('/v1/keys')
+        .then(function (body) {
+          var live = (body.data || []).filter(function (key) { return !key.revoked; });
+
+          return Promise.all(live.map(function (key) {
+            return API.post('/v1/keys/revoke', { key_id: key.id })
+              .then(function () { return true; })
+              .catch(function () { return false; });
+          })).then(function (results) {
+            var failed = results.filter(function (ok) { return !ok; }).length;
+
+            if (failed) {
+              revoke.textContent = failed + ' could not be revoked';
+              revoke.disabled = false;
+              return;
+            }
+
+            revoke.textContent = live.length
+              ? 'Every key revoked (' + live.length + ')'
+              : 'There were no live keys';
+          });
+        })
+        .catch(function (error) {
+          revoke.textContent = error && error.message ? error.message : 'Could not revoke';
+          revoke.disabled = false;
+        });
     });
   }
 
