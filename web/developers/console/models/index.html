@@ -33,7 +33,7 @@
         <div class="nav" data-console-nav></div>
       </div>
       <div class="main">
-        <div class="mainhead"><div><h3>Models</h3><small>Five models, priced per million tokens.</small></div>
+        <div class="mainhead"><div><h3>Models</h3><small>Priced per million tokens. <b>Not final.</b></small></div>
           <span class="pill ok">all available</span>
         </div>
 
@@ -55,48 +55,7 @@
               <th class="right">Status</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td class="key mono">sankalp-mini</td>
-              <td>Short replies, classification, routing</td>
-              <td class="mini">32K</td>
-              <td class="right mono">&#8377;8.00</td>
-              <td class="right mono">&#8377;24.00</td>
-              <td class="right"><span class="pill ok">available</span></td>
-            </tr>
-            <tr>
-              <td class="key mono">sankalp-lite</td>
-              <td>Everyday chat, summaries, drafting</td>
-              <td class="mini">64K</td>
-              <td class="right mono">&#8377;15.00</td>
-              <td class="right mono">&#8377;45.00</td>
-              <td class="right"><span class="pill ok">available</span></td>
-            </tr>
-            <tr>
-              <td class="key mono">sankalp-standard</td>
-              <td>The default: general help, tools, long context</td>
-              <td class="mini">128K</td>
-              <td class="right mono">&#8377;30.00</td>
-              <td class="right mono">&#8377;90.00</td>
-              <td class="right"><span class="pill ok">available</span></td>
-            </tr>
-            <tr>
-              <td class="key mono">sankalp-pro</td>
-              <td>Reasoning, code, multi-step work</td>
-              <td class="mini">128K</td>
-              <td class="right mono">&#8377;60.00</td>
-              <td class="right mono">&#8377;180.00</td>
-              <td class="right"><span class="pill ok">available</span></td>
-            </tr>
-            <tr>
-              <td class="key mono">sankalp-max</td>
-              <td>The hardest tasks, where the answer matters most</td>
-              <td class="mini">200K</td>
-              <td class="right mono">&#8377;120.00</td>
-              <td class="right mono">&#8377;360.00</td>
-              <td class="right"><span class="pill ok">available</span></td>
-            </tr>
-          </tbody>
+          <tbody id="mdRows"></tbody>
         </table>
 
         <p class="note">
@@ -107,5 +66,7 @@
       </div>
   </div>
 </main>
+<script src="../shared/api.js?v=20261203a"></script>
+<script src="models.js?v=20261203a"></script>
 </body>
 </html>

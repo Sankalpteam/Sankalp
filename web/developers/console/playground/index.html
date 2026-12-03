@@ -33,7 +33,7 @@
         <div class="nav" data-console-nav></div>
       </div>
       <div class="main">
-        <div class="mainhead"><div><h3>Playground</h3><small>Write a prompt, choose a model, see the answer.</small></div>
+        <div class="mainhead"><div><h3>Playground</h3><small>Write a prompt, choose a model, see the answer. <b>Prices are not final.</b></small></div>
           <span class="pill">sample output</span>
         </div>
 
@@ -44,11 +44,9 @@
             <div class="field">
               <label for="pgModel">Model</label>
               <select id="pgModel">
-                <option value="sankalp-mini">sankalp-mini &middot; 32K</option>
-                <option value="sankalp-lite">sankalp-lite &middot; 64K</option>
-                <option value="sankalp-standard" selected>sankalp-standard &middot; 128K</option>
-                <option value="sankalp-pro">sankalp-pro &middot; 128K</option>
-                <option value="sankalp-max">sankalp-max &middot; 200K</option>
+                <!-- Filled from /v1/models. The list was written by hand before there were
+                     aliases, and offered three that no row backs. -->
+                <option value="">Loading…</option>
               </select>
             </div>
 
@@ -91,7 +89,7 @@
             <div id="pgViewAnswer">
               <div class="answer" id="pgAnswer"><span class="placeholder">Press Run to see an answer.</span></div>
               <div class="meter">
-                <span>model <b id="pgMeterModel">sankalp-standard</b></span>
+                <span>model <b id="pgMeterModel">—</b></span>
                 <span>tokens <b id="pgMeterTokens">&ndash;</b></span>
                 <span>cost <b id="pgMeterCost">&ndash;</b></span>
               </div>
