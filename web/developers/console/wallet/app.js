@@ -43,6 +43,33 @@
     return `about ${days} ${days === 1 ? 'day' : 'days'} left at this rate`;
   }
 
+  /**
+   * The two buttons beside the balance.
+   *
+   * "Add money" and the amount beside it had no handler at all: a click did nothing and said
+   * nothing, which on a money screen reads as a payment that silently failed. Payments are not
+   * built yet, so the buttons say that, and the amount still selects - a button that lights up
+   * when pressed is a button that is working.
+   */
+  function wireTopUp() {
+    const amountButtons = document.querySelectorAll('.strip-right .amt');
+    const addMoney = document.querySelector('.strip-right .btn.primary');
+
+    amountButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        amountButtons.forEach((other) => other.classList.remove('on'));
+        button.classList.add('on');
+      });
+    });
+
+    if (!addMoney) return;
+
+    addMoney.disabled = true;
+    addMoney.textContent = 'Payments are not available yet';
+    addMoney.title = 'Top-ups open once payments are connected.';
+    addMoney.setAttribute('aria-disabled', 'true');
+  }
+
   function paint(data) {
     const wallet = (data && data.wallet) || { balancePaise: 0, ledger: {} };
     const balance = Number(wallet.balancePaise) || 0;
@@ -76,6 +103,8 @@
     note.textContent = message || '';
     note.className = `note ${kind || ''}`.trim();
   }
+
+  wireTopUp();
 
   API.onSignedIn((user) => {
     if (!user) {
