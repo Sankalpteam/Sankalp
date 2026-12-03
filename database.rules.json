@@ -23,6 +23,10 @@
         },
         "consent": {
           ".validate": "newData.hasChildren(['termsVersion','termsAcceptedAt','privacyVersion','privacyAcceptedAt','updatedAt']) && newData.child('termsVersion').isString() && newData.child('privacyVersion').isString() && newData.child('termsAcceptedAt').isNumber() && newData.child('privacyAcceptedAt').isNumber() && newData.child('updatedAt').isNumber() && newData.child('termsAcceptedAt').val() > 0 && newData.child('privacyAcceptedAt').val() > 0"
+        },
+        "console": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": false
         }
       }
     },
