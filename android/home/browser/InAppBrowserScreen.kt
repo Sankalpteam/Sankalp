@@ -54,6 +54,10 @@ fun InAppBrowserScreen(
     // caller that knows what it is opening should say so: the page's title is written for a
     // browser tab, not for a bar with three buttons beside it.
     title: String = "",
+    // A Firebase ID token the app already holds, for a page of ours that would otherwise ask the
+    // person to sign in again. Injected after the page loads, never in the URL: a token in an
+    // address bar is a token in history and in every log that touches it.
+    token: String = "",
 ) {
     var loading by remember { mutableStateOf(true) }
     var pageTitle by remember { mutableStateOf(title) }
@@ -146,6 +150,21 @@ fun InAppBrowserScreen(
 
                             override fun onPageFinished(view: WebView?, address: String?) {
                                 loading = false
+
+                                if (token.isNotBlank()) {
+                                    // Two names: the page reads the second, the first is what a
+                                    // console built before this change looked for.
+                                    view.evaluateJavascript(
+                                        "(function(){window.__sankalpConsoleToken=" +
+                                            org.json.JSONObject.quote(token) +
+                                            ";window.dispatchEvent(new Event('sankalp-console-token'));" +
+                                            "if(window.SankalpConsole&&window.SankalpConsole.adoptHandover)" +
+                                            "{window.SankalpConsole.adoptHandover();}" +
+                                            "if(window.SankalpConsole&&window.SankalpConsole.onSignedIn){}" +
+                                            "})()",
+                                        null,
+                                    )
+                                }
                             }
                         }
 
