@@ -25,7 +25,11 @@ object DeveloperConsole {
      * The trailing slash matters: the page is a directory index, and without it the server
      * answers with a redirect that the in-app browser follows into a second load.
      */
-    const val URL: String = "https://sankalp.indoworkspace.in/app/developers/console/"
+    /**
+     * inApp=1 tells the console it was opened from the app, so it does not put up a sign-in
+     * screen for someone the app has already signed in - it waits for the token instead.
+     */
+    const val URL: String = "https://sankalp.indoworkspace.in/app/developers/console/?inApp=1"
 
     /** The label on the menu row, and in the browser's title bar while it loads. */
     const val TITLE: String = "Developer console"

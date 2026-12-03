@@ -41,6 +41,27 @@
     return user ? String(user.uid || '') : '';
   }
 
+  /**
+   * A token handed over by the app.
+   *
+   * The console is a page of ours opened inside the app's browser. That browser has its own
+   * storage, so it has no Firebase session - and asking someone who is already signed in to sign
+   * in again, in a screen they can only reach by being signed in, is a question with one answer.
+   *
+   * So the app passes the ID token it already holds, in memory, after the page loads. With it the
+   * console reads the gateway - which is where the numbers come from anyway - instead of the copy
+   * in Realtime Database, and needs no session of its own.
+   */
+  var handedOver = '';
+
+  function setToken(token) {
+    handedOver = typeof token === 'string' ? token : '';
+  }
+
+  function hasToken() {
+    return Boolean(handedOver);
+  }
+
   function root() {
     const id = uid();
     if (!id) return null;
@@ -52,8 +73,76 @@
     return handle ? handle.ref(`users/${id}/console`) : null;
   }
 
+  /** The gateway's answer, shaped like the Realtime Database subtree the screens already read. */
+  function readFromGateway() {
+    return Promise.all([
+      get('/v1/keys').catch(() => ({ data: [] })),
+      get('/v1/wallet').catch(() => ({ balancePaise: 0, ledger: [] })),
+      get('/v1/usage').catch(() => ({ calls: 0, costPaise: 0, byAlias: [], recent: [], month: '' })),
+    ]).then(([keyBody, walletBody, usageBody]) => {
+      const keys = {};
+
+      (keyBody.data || []).forEach((key) => {
+        keys[key.id] = {
+          name: key.name,
+          prefix: key.prefix,
+          env: key.env,
+          createdAt: Number(key.created_at) * 1000 || 0,
+          lastUsedAt: key.last_used_at ? Number(key.last_used_at) * 1000 : null,
+          revokedAt: key.revoked_at ? Number(key.revoked_at) * 1000 : null,
+        };
+      });
+
+      const ledger = {};
+      (walletBody.ledger || []).forEach((entry, index) => {
+        ledger[entry.id || `entry-${index}`] = {
+          at: Number(entry.at) * 1000 || 0,
+          kind: entry.kind,
+          amountPaise: entry.amountPaise,
+          balanceAfterPaise: entry.balanceAfterPaise,
+          note: entry.note || '',
+          ref: entry.ref || '',
+        };
+      });
+
+      const month = usageBody.month || '';
+      const usage = {};
+
+      if (month) {
+        usage[month] = {
+          requests: Number(usageBody.calls) || 0,
+          inputTokens: (usageBody.byAlias || []).reduce((sum, a) => sum + (Number(a.inputTokens) || 0), 0),
+          outputTokens: (usageBody.byAlias || []).reduce((sum, a) => sum + (Number(a.outputTokens) || 0), 0),
+          spentPaise: Number(usageBody.costPaise) || 0,
+          byAlias: (usageBody.byAlias || []).reduce((acc, a) => {
+            acc[a.alias] = {
+              requests: Number(a.calls) || 0,
+              inputTokens: Number(a.inputTokens) || 0,
+              outputTokens: Number(a.outputTokens) || 0,
+              spentPaise: Number(a.costPaise) || 0,
+            };
+            return acc;
+          }, {}),
+        };
+      }
+
+      return normalise({
+        keys,
+        usage,
+        wallet: { balancePaise: walletBody.balancePaise, ledger },
+      });
+    });
+  }
+
+  // The app may have injected before this file ran.
+  adoptHandover();
+
   /** Resolve once with the whole console subtree, or EMPTY when signed out. */
   function readAll() {
+    // In the app, the gateway is the source: no session of its own is needed, and it is the same
+    // record the bill is made from.
+    if (hasToken()) return readFromGateway();
+
     const ref = root();
     if (!ref) return Promise.resolve(EMPTY);
     return ref
@@ -68,6 +157,25 @@
    * user's listener keeps the socket open.
    */
   function watchAll(onData, onError) {
+    // In the app there is no Realtime Database session, so root() is null and every screen would
+    // draw its empty state over data that exists. The gateway is read instead - once, and again
+    // when the page is asked to refresh, which is enough for a screen that is not the app.
+    if (hasToken()) {
+      let stopped = false;
+
+      const load = () => {
+        readFromGateway()
+          .then((data) => { if (!stopped) onData(data); })
+          .catch((error) => { if (!stopped && typeof onError === 'function') onError(error); });
+      };
+
+      load();
+
+      return function unsubscribe() {
+        stopped = true;
+      };
+    }
+
     const ref = root();
     if (!ref) {
       onData(EMPTY);
@@ -148,8 +256,12 @@
       );
     }
     const user = currentUser();
-    if (!user) return Promise.reject(new Error('Sign in to continue.'));
-    return user.getIdToken().then((token) =>
+
+    if (!handedOver && !user) return Promise.reject(new Error('Sign in to continue.'));
+
+    const sending = handedOver ? Promise.resolve(handedOver) : user.getIdToken();
+
+    return sending.then((token) =>
       fetch(`${BACKEND}${path}`, {
         method: 'POST',
         headers: {
@@ -179,8 +291,12 @@
       return Promise.reject(new Error('The API is not deployed yet.'));
     }
     const user = currentUser();
-    if (!user) return Promise.reject(new Error('Sign in to continue.'));
-    return user.getIdToken().then((token) =>
+
+    if (!handedOver && !user) return Promise.reject(new Error('Sign in to continue.'));
+
+    const sending = handedOver ? Promise.resolve(handedOver) : user.getIdToken();
+
+    return sending.then((token) =>
       fetch(`${BACKEND}${path}`, { headers: { Authorization: `Bearer ${token}` } })
         .then(async (response) => {
           const payload = await response.json().catch(() => ({}));
@@ -193,9 +309,42 @@
   }
 
   /** Render a screen only once we know who is signed in. */
+  /**
+   * Take a token from the app, if one is waiting.
+   *
+   * The app injects window.__sankalpConsoleToken after the page loads, then calls this. It is a
+   * function rather than a read at load time because the injection can land before or after this
+   * script, depending on how fast the page is.
+   */
+  function adoptHandover() {
+    const token = window.__sankalpConsoleToken;
+
+    if (typeof token === 'string' && token) {
+      setToken(token);
+      return true;
+    }
+
+    return false;
+  }
+
   function onSignedIn(callback) {
-    if (!window.firebase || !firebase.auth) return;
-    firebase.auth().onAuthStateChanged((user) => callback(user || null));
+    // In the app there is no Firebase user and there never will be: the token the app handed over
+    // is the session. Every screen waits on this callback before it draws, so without this branch
+    // the console would open and stay blank - the exact symptom this whole path exists to remove.
+    if (hasToken()) {
+      callback({ uid: '', handedOver: true });
+      return;
+    }
+
+    if (window.firebase && firebase.auth) {
+      firebase.auth().onAuthStateChanged((user) => callback(user || null));
+      return;
+    }
+
+    // A token may arrive after this script. Adopt it when it does.
+    window.addEventListener('sankalp-console-token', () => {
+      if (adoptHandover()) callback({ uid: '', handedOver: true });
+    });
   }
 
   window.SankalpConsole = {
@@ -207,6 +356,9 @@
     ledgerList,
     post,
     get,
+    setToken,
+    hasToken,
+    adoptHandover,
     onSignedIn,
     BACKEND,
     EMPTY,
