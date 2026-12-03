@@ -28,7 +28,7 @@
 <script src="../../../authentication/firebase-config.js"></script>
 <script src="../shared/format.js"></script>
 <script src="../shared/api.js?v=20261204a"></script>
-<script src="app.js?v=20261204c"></script>
+<script src="app.js?v=20261204e"></script>
 </head>
 <body>
 <header class="dev-top">
@@ -104,6 +104,11 @@
             </tr>
           </tbody>
         </table>
+
+        <!-- Where say() writes. Without it every message on this screen went to the console
+             instead of the page: "could not read", "sign in", "session expired" - all of them
+             invisible, which is why a failure here looked like the key table being empty. -->
+        <p class="note" id="keys-note" role="status" aria-live="polite"></p>
 
         <p class="note">
           The full key is shown once, when it is made. What is stored is a hash, and what you see

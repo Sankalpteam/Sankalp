@@ -28,7 +28,7 @@
 <script src="../../../authentication/firebase-config.js"></script>
 <script src="../shared/format.js"></script>
 <script src="../shared/api.js?v=20261204a"></script>
-<script src="app.js?v=20261204c"></script>
+<script src="app.js?v=20261204e"></script>
 </head>
 <body>
 <header class="dev-top">
@@ -144,6 +144,11 @@
             </tr>
           </tbody>
         </table>
+
+        <!-- Where say() writes. Without it every message on this screen went to the console
+             instead of the page: "could not read", "sign in", "session expired" - all of them
+             invisible, which is why a failure here looked like the usage figures being empty. -->
+        <p class="note" id="usage-note" role="status" aria-live="polite"></p>
 
         <p class="note">
           Which model is spending the money is the question this screen exists to answer, so it comes
