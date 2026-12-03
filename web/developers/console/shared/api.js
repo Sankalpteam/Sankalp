@@ -45,7 +45,11 @@
     const id = uid();
     if (!id) return null;
     const handle = db();
-    return handle ? handle.ref(`console/${id}`) : null;
+    // Under the user, not at the root. This read `console/<uid>` - a top-level tree that has
+    // no rule of its own, so every read was denied and every screen drew its empty state. The
+    // data shape doc has always said users/<uid>/console, where the owner check is already
+    // written once.
+    return handle ? handle.ref(`users/${id}/console`) : null;
   }
 
   /** Resolve once with the whole console subtree, or EMPTY when signed out. */
@@ -123,8 +127,15 @@
       .sort((a, b) => (Number(b.at) || 0) - (Number(a.at) || 0));
   }
 
-  /** The backend that writes this data. Empty until the gateway is deployed. */
-  const BACKEND = window.SANKALP_CONSOLE_BACKEND || '';
+  /**
+   * Where the gateway is.
+   *
+   * Empty here meant every write rejected with "The API is not deployed yet" - the console
+   * could read and never create a key. A page may still override it by setting
+   * window.SANKALP_CONSOLE_BACKEND before this file loads; this is the default every screen
+   * inherits, in one place rather than twelve.
+   */
+  const BACKEND = window.SANKALP_CONSOLE_BACKEND || 'https://api.sankalp.indoworkspace.in';
 
   /**
    * A write. There is exactly one of these on purpose: every write goes to the backend,
