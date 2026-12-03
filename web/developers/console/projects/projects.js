@@ -10,6 +10,22 @@
     return;
   }
 
+  /**
+   * Open and Rename on every card.
+   *
+   * Neither had a handler: six buttons that did nothing and said nothing. A project is not built
+   * yet, so they say that - and Rename says it in place, on the button that was pressed, rather
+   * than somewhere else on the page.
+   */
+  Array.prototype.forEach.call(document.querySelectorAll('.projcard .btn-sm'), function (button) {
+    button.addEventListener('click', function () {
+      var label = (button.textContent || '').trim();
+      button.textContent = label + ' is not available yet';
+
+      setTimeout(function () { button.textContent = label; }, 2400);
+    });
+  });
+
   create.addEventListener('click', function () {
     var value = (name && name.value || '').trim();
 

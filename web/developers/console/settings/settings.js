@@ -41,16 +41,61 @@
     if (tab) { tab.addEventListener('click', function () { showSection(key); }); }
   });
 
+  /**
+   * Save.
+   *
+   * It showed a tick and saved nothing, so someone who changed their spending limit and pressed
+   * Save saw confirmation for a change that had not happened - and would find the old value again
+   * on the next visit.
+   *
+   * There is no endpoint for these yet, so the value is kept on this device and the confirmation
+   * says exactly that. True, and better than losing it.
+   */
   Array.prototype.forEach.call(document.querySelectorAll('[data-save]'), function (button) {
     button.addEventListener('click', function () {
+      var section = button.closest('.panel, section, div');
       var mark = button.parentNode.querySelector('.saved');
 
+      if (section) {
+        var fields = {};
+
+        Array.prototype.forEach.call(section.querySelectorAll('input, select'), function (field) {
+          if (!field.id) return;
+          fields[field.id] = field.type === 'checkbox' ? field.checked : field.value;
+        });
+
+        try {
+          localStorage.setItem('consoleSettings', JSON.stringify(
+            Object.assign({}, JSON.parse(localStorage.getItem('consoleSettings') || '{}'), fields)
+          ));
+        } catch (error) {
+          if (mark) mark.textContent = 'This device would not store it';
+          return;
+        }
+      }
+
       if (mark) {
+        mark.textContent = 'Saved on this device only';
         mark.classList.add('on');
-        setTimeout(function () { mark.classList.remove('on'); }, 1800);
+        setTimeout(function () {
+          mark.classList.remove('on');
+          mark.textContent = 'Saved';
+        }, 2400);
       }
     });
   });
+
+  // Put back what was saved here last time.
+  try {
+    var stored = JSON.parse(localStorage.getItem('consoleSettings') || '{}');
+
+    Object.keys(stored).forEach(function (id) {
+      var field = document.getElementById(id);
+      if (!field) return;
+      if (field.type === 'checkbox') field.checked = Boolean(stored[id]);
+      else field.value = stored[id];
+    });
+  } catch (error) {}
 
   // The automatic top-up fields only mean anything when the switch is on.
   var auto = el('stAuto');
