@@ -14,12 +14,24 @@
     var value = (url && url.value || '').trim();
     var ok = /^https:\/\/.+/.test(value);
 
+    // "Test sent" was said and nothing was sent. A webhook that was never called looks exactly
+    // like one that was called and failed, and the difference is the whole reason to test.
     test.textContent = ok
-      ? 'Test sent - check the deliveries below'
+      ? 'Webhooks are not available yet'
       : 'Enter an https address first';
 
     setTimeout(function () { test.textContent = 'Send a test delivery'; }, 2600);
   });
+
+  // Rotate had no handler at all, so a secret that had leaked could not be rotated - and the
+  // button gave no sign of that.
+  var rotate = document.querySelector('.main .btn');
+
+  if (rotate && /rotate/i.test(rotate.textContent || '')) {
+    rotate.disabled = true;
+    rotate.textContent = 'Rotate is not available yet';
+    rotate.title = 'Webhook secrets cannot be rotated until webhooks are built.';
+  }
 
   // A switch that is off has no effect, so the row it belongs to fades with it.
   Array.prototype.forEach.call(document.querySelectorAll('.ev input'), function (box) {
