@@ -290,11 +290,9 @@ fun MenuDrawer(
                 DrawerItem(Icons.Outlined.DeleteOutline, "Trash", null) { showTrash = true }
 
                 DrawerSectionLabel("FOR DEVELOPERS")
-                DrawerItem(
-                    Icons.Outlined.Terminal,
-                    DeveloperConsole.TITLE,
-                    "API keys, usage and billing",
-                ) {
+                // The label and nothing else. A subtitle under it explained what the console
+                // contains, which is a thing to read once and then skip past every time.
+                DrawerItem(Icons.Outlined.Terminal, DeveloperConsole.TITLE, null) {
                     // The drawer closes first: the browser is a full screen, and leaving the
                     // drawer open underneath it means it is still there on the way back.
                     onDismiss()
