@@ -984,23 +984,25 @@ private fun FavoritesRoute(
     )
 }
 
+/**
+ * The signed-in person's Firebase ID token, or "" when there is no session.
+ *
+ * Used to hand the console a session it did not have to ask for. The token is short-lived and the
+ * console is our own page; it is injected into that page's memory, never put into a URL.
+ */
+private suspend fun currentFirebaseIdToken(): String = withContext(Dispatchers.IO) {
+    runCatching {
+        val user = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser
+            ?: return@runCatching ""
+
+        com.google.android.gms.tasks.Tasks.await(user.getIdToken(false)).token ?: ""
+    }.getOrDefault("")
+}
+
 private fun saveQrLikeAccount(
     viewModel: AccountDetailsViewModel,
     state: com.indoone.lobby.accounts.addaccount.scanqr.accountdetails.AccountDetailsState,
     repository: com.indoone.lobby.accounts.AccountRepository,
-    /**
-     * The signed-in person's Firebase ID token, or "" when there is no session.
-     *
-     * Used to hand the console a session it did not have to ask for. The token is short-lived and
-     * the console is our own page; it is injected into that page's memory, never put in a URL.
-     */
-    private suspend fun currentFirebaseIdToken(): String = withContext(Dispatchers.IO) {
-        runCatching {
-            val user = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser ?: return@runCatching ""
-            com.google.android.gms.tasks.Tasks.await(user.getIdToken(false)).token ?: ""
-        }.getOrDefault("")
-    }
-
     scope: kotlinx.coroutines.CoroutineScope,
     onSuccess: () -> Unit,
 ) {
