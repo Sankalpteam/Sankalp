@@ -44,6 +44,17 @@
 
     API.get('/v1/models')
       .then(function (body) { fill(body.data || []); })
-      .catch(function () { fill([]); });
+      .catch(function (error) {
+        var select = document.getElementById('pgModel');
+        fill([]);
+
+        if (select) {
+          select.innerHTML = '';
+          var option = document.createElement('option');
+          option.value = '';
+          option.textContent = error.message;
+          select.appendChild(option);
+        }
+      });
   });
 })();

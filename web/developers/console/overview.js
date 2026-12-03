@@ -146,12 +146,24 @@
 
   function start() {
     // Every read is separate, so one endpoint being down does not blank the other five.
+    function fallback(value) {
+      return function (error) {
+        // A session that has run out is not an account with nothing in it. Drawing zeros would say
+        // "you have never made a request", which is a different and false statement.
+        if (error && error.status === 401) throw error;
+        return value;
+      };
+    }
+
     Promise.all([
-      API.get('/v1/usage').catch(function () { return { calls: 0, costPaise: 0, byAlias: [], recent: [] }; }),
-      API.get('/v1/wallet').catch(function () { return { balancePaise: 0 }; }),
-      API.get('/v1/keys').catch(function () { return { data: [] }; }),
+      API.get('/v1/usage').catch(fallback({ calls: 0, costPaise: 0, byAlias: [], recent: [] })),
+      API.get('/v1/wallet').catch(fallback({ balancePaise: 0 })),
+      API.get('/v1/keys').catch(fallback({ data: [] })),
     ]).then(function (results) {
       draw(results[0], results[1], results[2]);
+    }).catch(function (error) {
+      var note = document.getElementById('ovBarsNote');
+      if (note) note.textContent = error.message;
     });
   }
 

@@ -70,6 +70,13 @@
 
     API.get('/v1/models')
       .then(function (body) { draw(body.data || []); })
-      .catch(function () { draw([]); });
+      .catch(function (error) {
+        draw([]);
+
+        // An empty list and a session that has run out look the same in a table. The note says
+        // which one it is.
+        var cell = document.querySelector('#mdRows td');
+        if (cell) cell.textContent = error.message;
+      });
   });
 })();

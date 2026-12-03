@@ -76,10 +76,10 @@
 
     API.get('/v1/limits')
       .then(draw)
-      .catch(function () {
+      .catch(function (error) {
         // Nothing to draw, and nothing invented: the note says why.
         var note = document.getElementById('lmNote');
-        if (note) note.textContent = 'Limits could not be read just now.';
+        if (note) note.textContent = error && error.message ? error.message : 'Limits could not be read just now.';
       });
   });
 })();
