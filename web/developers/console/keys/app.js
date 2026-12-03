@@ -129,7 +129,11 @@
       return;
     }
     say('');
-    unsubscribe = API.watchAll(render, (error) => say(`Could not read keys: ${error.message}`, 'warn'));
+    unsubscribe = API.watchAll(render, (error) => {
+      // An expired session already says what to do; wrapping it in "Could not read keys" buries
+      // the one sentence that helps.
+      say(error && error.status === 401 ? error.message : `Could not read keys: ${error.message}`, 'warn');
+    });
   });
 
   window.addEventListener('pagehide', () => {

@@ -73,12 +73,34 @@
     return handle ? handle.ref(`users/${id}/console`) : null;
   }
 
+  /**
+   * A refusal that is about the session, not about the data.
+   *
+   * The token the app handed over lasts an hour. When it runs out the gateway answers 401 - and if
+   * that were treated like any other failure, every screen would draw zeros: an account with no
+   * keys, no balance, no requests. Someone with a hundred keys would be told they had none.
+   */
+  function isSessionRefusal(error) {
+    return Boolean(error && error.status === 401);
+  }
+
+  function sessionExpired() {
+    const error = new Error(
+      'The console\'s session has expired. Close it and open it again from the menu.'
+    );
+    error.status = 401;
+    return error;
+  }
+
   /** The gateway's answer, shaped like the Realtime Database subtree the screens already read. */
   function readFromGateway() {
     return Promise.all([
-      get('/v1/keys').catch(() => ({ data: [] })),
-      get('/v1/wallet').catch(() => ({ balancePaise: 0, ledger: [] })),
-      get('/v1/usage').catch(() => ({ calls: 0, costPaise: 0, byAlias: [], recent: [], month: '' })),
+      get('/v1/keys').catch((error) => { if (isSessionRefusal(error)) throw error; return { data: [] }; }),
+      get('/v1/wallet').catch((error) => { if (isSessionRefusal(error)) throw error; return { balancePaise: 0, ledger: [] }; }),
+      get('/v1/usage').catch((error) => {
+        if (isSessionRefusal(error)) throw error;
+        return { calls: 0, costPaise: 0, byAlias: [], recent: [], month: '' };
+      }),
     ]).then(([keyBody, walletBody, usageBody]) => {
       const keys = {};
 
@@ -166,7 +188,13 @@
       const load = () => {
         readFromGateway()
           .then((data) => { if (!stopped) onData(data); })
-          .catch((error) => { if (!stopped && typeof onError === 'function') onError(error); });
+          .catch((error) => {
+            if (stopped) return;
+
+            // An expired session draws nothing rather than zeros: the screen says why, and the
+            // person reopens the console, which hands over a fresh token.
+            if (typeof onError === 'function') onError(error);
+          });
       };
 
       load();
@@ -272,7 +300,13 @@
       }).then(async (response) => {
         const payload = await response.json().catch(() => ({}));
         if (!response.ok) {
-          throw new Error(payload.detail || payload.error || `Request failed (${response.status})`);
+          if (response.status === 401) throw sessionExpired();
+
+          const failure = new Error(
+            payload.detail || payload.error || `Request failed (${response.status})`
+          );
+          failure.status = response.status;
+          throw failure;
         }
         return payload;
       })
@@ -301,7 +335,13 @@
         .then(async (response) => {
           const payload = await response.json().catch(() => ({}));
           if (!response.ok) {
-            throw new Error(payload.detail || payload.error?.message || `Request failed (${response.status})`);
+            if (response.status === 401) throw sessionExpired();
+
+            const failure = new Error(
+              payload.detail || payload.error?.message || `Request failed (${response.status})`
+            );
+            failure.status = response.status;
+            throw failure;
           }
           return payload;
         })
