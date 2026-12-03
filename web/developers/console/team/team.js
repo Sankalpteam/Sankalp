@@ -17,9 +17,9 @@
         return;
       }
 
-      invite.textContent = 'Invited ' + value.split('@')[0] + ' as ' + (role ? role.value : 'Developer');
-      if (email) email.value = '';
-
+      // It said "Invited X as Developer" and sent nothing, so the person added a teammate who
+      // was never told. Said plainly instead, until the gateway has a team endpoint.
+      invite.textContent = 'Team invites are not available yet';
       setTimeout(function () { invite.textContent = 'Invite'; }, 2600);
     });
   }
