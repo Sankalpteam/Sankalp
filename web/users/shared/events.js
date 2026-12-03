@@ -397,6 +397,28 @@
 
   window.loadFirebaseAccounts = loadFirebaseAccounts;
 
+  /**
+   * Where to go once the person is signed in, when they arrived asking for somewhere.
+   *
+   * The console sends someone here with ?next=console when it finds no session, and until now
+   * nothing read it: they signed in and landed on the app's home, having lost the screen they
+   * asked for. Only known destinations are honoured - a ?next= that could be a URL would let a
+   * link choose where this page sends people.
+   */
+  function nextDestination() {
+    let asked = '';
+
+    try {
+      asked = new URL(window.location.href).searchParams.get('next') || '';
+    } catch (error) {
+      return '';
+    }
+
+    if (asked === 'console') return 'developers/console/';
+
+    return '';
+  }
+
   async function showAuthOrHome(user) {
     if (authGateRunning) return;
 
@@ -450,6 +472,13 @@
         'indoone_authenticated_uid',
         persistedUid
       );
+
+      const destination = nextDestination();
+
+      if (destination) {
+        window.location.replace(destination);
+        return;
+      }
 
       await loadFirebaseAccounts();
       await restoreSavedPage();
