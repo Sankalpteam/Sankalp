@@ -462,7 +462,10 @@
       closeDrawer();
       // The console is a page of ours, so this is a navigation rather than a new window: the
       // person stays on the site, signed in, and Back brings them here.
-      window.location.href = '../developers/console/';
+      //
+      // Relative to /app/, because that is where the site builds the console - the root path
+      // is a 404, which is what a first tap used to land on.
+      window.location.href = 'developers/console/';
       return;
     }
 

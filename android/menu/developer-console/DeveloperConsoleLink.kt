@@ -19,10 +19,13 @@ object DeveloperConsole {
     /**
      * Where the console lives.
      *
+     * Under /app/, not at the root: the site serves the landing page at / and the app at /app/,
+     * and the console is built inside the app's tree - so the root path is a 404.
+     *
      * The trailing slash matters: the page is a directory index, and without it the server
      * answers with a redirect that the in-app browser follows into a second load.
      */
-    const val URL: String = "https://sankalp.indoworkspace.in/developers/console/"
+    const val URL: String = "https://sankalp.indoworkspace.in/app/developers/console/"
 
     /** The label on the menu row, and in the browser's title bar while it loads. */
     const val TITLE: String = "Developer console"
