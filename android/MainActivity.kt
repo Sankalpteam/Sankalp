@@ -135,6 +135,7 @@ class MainActivity : ComponentActivity() {
                 // The page the in-app browser is showing. A link in a reply opens here rather
                 // than leaving for whatever browser the phone has.
                 var browserUrl by remember { mutableStateOf("") }
+                var browserTitle by remember { mutableStateOf("") }
 
                 // The screens that show live authenticator codes are flagged secure, so the OS
                 // refuses screenshots and hides the app in the recents thumbnail. The web has
@@ -354,6 +355,7 @@ class MainActivity : ComponentActivity() {
                 when (route) {
                     AppRoute.BROWSER -> InAppBrowserScreen(
                         url = browserUrl,
+                        title = browserTitle,
                         onClose = { navigate(AppRoute.HOME) },
                     )
 
@@ -361,6 +363,7 @@ class MainActivity : ComponentActivity() {
                         onMenuClick = ::openMenu,
                         onOpenInAppBrowser = { url ->
                             browserUrl = url
+                            browserTitle = ""
                             navigate(AppRoute.BROWSER)
                         },
                         onLobbyClick = { navigate(AppRoute.LOBBY) },
@@ -915,6 +918,7 @@ class MainActivity : ComponentActivity() {
                             // door, and leaving the app through it was the thing this exists to
                             // avoid.
                             browserUrl = DeveloperConsole.URL
+                            browserTitle = DeveloperConsole.TITLE
                             navigate(AppRoute.BROWSER)
                         },
                     )

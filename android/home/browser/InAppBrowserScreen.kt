@@ -50,9 +50,13 @@ import androidx.compose.ui.viewinterop.AndroidView
 fun InAppBrowserScreen(
     url: String,
     onClose: () -> Unit,
+    // Shown until the page reports its own title, and used instead when it reports none. A
+    // caller that knows what it is opening should say so: the page's title is written for a
+    // browser tab, not for a bar with three buttons beside it.
+    title: String = "",
 ) {
     var loading by remember { mutableStateOf(true) }
-    var title by remember { mutableStateOf("") }
+    var pageTitle by remember { mutableStateOf(title) }
     var webView by remember { mutableStateOf<WebView?>(null) }
 
     // Back steps through the page's own history first, and leaves the browser only at its start -
@@ -91,7 +95,7 @@ fun InAppBrowserScreen(
             }
 
             Text(
-                text = title.ifBlank { url },
+                text = pageTitle.ifBlank { url },
                 modifier = Modifier.weight(1f).padding(horizontal = 10.dp),
                 color = Color(0xFF17151D),
                 fontSize = 14.sp,
@@ -146,8 +150,11 @@ fun InAppBrowserScreen(
                         }
 
                         webChromeClient = object : WebChromeClient() {
-                            override fun onReceivedTitle(view: WebView?, pageTitle: String?) {
-                                title = pageTitle.orEmpty()
+                            override fun onReceivedTitle(view: WebView?, reported: String?) {
+                                // Only replace a caller's title when the page has one of its
+                                // own; an empty report would otherwise blank the bar.
+                                val incoming = reported.orEmpty().trim()
+                                if (incoming.isNotEmpty()) pageTitle = incoming
                             }
                         }
 
