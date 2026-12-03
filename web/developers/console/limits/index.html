@@ -34,30 +34,30 @@
       </div>
       <div class="main">
         <div class="mainhead"><div><h3>Rate limits</h3><small>What this account may send, and what has been refused.</small></div>
-          <span class="pill">sample figures</span>
+          <span class="pill" id="lmMonth">—</span>
         </div>
 
         <div class="kpis">
-          <div class="kpi"><div class="k">requests / minute</div><div class="v">60</div><div class="d">per key</div></div>
-          <div class="kpi"><div class="k">tokens / minute</div><div class="v">90K</div><div class="d">input + output</div></div>
-          <div class="kpi"><div class="k">concurrent</div><div class="v">8</div><div class="d">open requests</div></div>
-          <div class="kpi"><div class="k">monthly tokens</div><div class="v">2M</div><div class="d">resets 1 Dec</div></div>
+          <div class="kpi"><div class="k">free tier</div><div class="v" id="lmFree">—</div><div class="d">requests / minute</div></div>
+          <div class="kpi"><div class="k">lite tier</div><div class="v" id="lmLite">—</div><div class="d">requests / minute</div></div>
+          <div class="kpi"><div class="k">pro tier</div><div class="v" id="lmPro">—</div><div class="d">requests / minute</div></div>
+          <div class="kpi"><div class="k">used this month</div><div class="v" id="lmUsed">0</div><div class="d">successful requests</div></div>
         </div>
+
+        <h2 class="section">Per tier</h2>
+        <table>
+          <thead><tr><th>Tier</th><th>Requests a minute</th><th>Test key may use it</th></tr></thead>
+          <tbody id="lmTiers"></tbody>
+        </table>
+
+        <p class="note" id="lmNote">Reading the limits…</p>
 
         <h2 class="section">Refused requests, last 24 hours</h2>
         <div class="events">
-          <div class="ev">
-            <span class="when">09:12:55</span>
-            <span class="what"><b>Production server</b> hit the token limit</span>
-            <span class="used mono">64K of 90K used</span>
-            <span class="code"><span class="pill bad">429</span></span>
-          </div>
-          <div class="ev">
-            <span class="when">08:55:31</span>
-            <span class="what"><b>Production server</b> hit requests a minute</span>
-            <span class="used mono">60 of 60 used</span>
-            <span class="code"><span class="pill bad">429</span></span>
-          </div>
+          <p class="note" style="margin:10px 0">No refused requests yet. A refusal appears here
+            with the limit that was hit and how much had been used, so it is clear which one to
+            raise.</p>
+
           <div class="ev">
             <span class="when">08:41:02</span>
             <span class="what"><b>Production server</b> hit concurrency</span>
@@ -74,5 +74,7 @@
       </div>
   </div>
 </main>
+<script src="../shared/api.js?v=20261203a"></script>
+<script src="limits.js?v=20261203a"></script>
 </body>
 </html>

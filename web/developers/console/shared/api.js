@@ -167,6 +167,31 @@
     );
   }
 
+  /**
+   * A read from the gateway, with the same token the writes use.
+   *
+   * The screens read their copy from Realtime Database; the figures on the overview are the
+   * gateway's own answer, because a copy can lag and a dashboard that lags is a dashboard that
+   * is wrong exactly when someone is looking at it.
+   */
+  function get(path) {
+    if (!BACKEND) {
+      return Promise.reject(new Error('The API is not deployed yet.'));
+    }
+    const user = currentUser();
+    if (!user) return Promise.reject(new Error('Sign in to continue.'));
+    return user.getIdToken().then((token) =>
+      fetch(`${BACKEND}${path}`, { headers: { Authorization: `Bearer ${token}` } })
+        .then(async (response) => {
+          const payload = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            throw new Error(payload.detail || payload.error?.message || `Request failed (${response.status})`);
+          }
+          return payload;
+        })
+    );
+  }
+
   /** Render a screen only once we know who is signed in. */
   function onSignedIn(callback) {
     if (!window.firebase || !firebase.auth) return;
@@ -181,6 +206,7 @@
     usageFor,
     ledgerList,
     post,
+    get,
     onSignedIn,
     BACKEND,
     EMPTY,

@@ -4,32 +4,15 @@
 // the filters, the row shape, the detail that opens under a row, and the paging. When the gateway
 // exists, fetchRows() is the one function that changes - it returns the same array.
 (function () {
+  // The three tiers that exist, at the rates deploy/DEPLOY.md inserts. This listed five,
+  // two of which no alias row backs - so the cost shown for a request could not have been
+  // charged for anything.
   var PRICES = {
-    'sankalp-mini': { input: 8, output: 24 },
-    'sankalp-lite': { input: 15, output: 45 },
-    'sankalp-standard': { input: 30, output: 90 },
-    'sankalp-pro': { input: 60, output: 180 },
-    'sankalp-max': { input: 120, output: 360 }
+    'sankalp-free': { input: 10, output: 40 },
+    'sankalp-lite': { input: 44, output: 264 },
+    'sankalp-pro': { input: 132, output: 792 }
   };
 
-  var SAMPLES = [
-    { id: 'req_8f21c4', at: '2026-11-18T09:41:12Z', model: 'sankalp-standard', in: 412, out: 96, ms: 1240, status: 200,
-      prompt: 'Summarise this email and tell me what it wants.', answer: 'It asks for the invoice copy by Friday.' },
-    { id: 'req_8f21b7', at: '2026-11-18T09:38:04Z', model: 'sankalp-mini', in: 88, out: 22, ms: 410, status: 200,
-      prompt: 'Classify: my order has not arrived.', answer: 'delivery_issue' },
-    { id: 'req_8f2188', at: '2026-11-18T09:12:55Z', model: 'sankalp-pro', in: 2140, out: 780, ms: 5310, status: 200,
-      prompt: 'Write a migration that renames the column and keeps the index.', answer: 'Here is the migration, with a rollback.' },
-    { id: 'req_8f2140', at: '2026-11-18T08:55:31Z', model: 'sankalp-max', in: 9800, out: 0, ms: 900, status: 429,
-      prompt: 'Plan the whole quarter for the team.', answer: '' },
-    { id: 'req_8f20f1', at: '2026-11-18T08:40:09Z', model: 'sankalp-lite', in: 640, out: 310, ms: 1980, status: 200,
-      prompt: 'Draft a short reply saying we will look into it.', answer: 'Thanks for flagging this - we are looking into it now.' },
-    { id: 'req_8f2090', at: '2026-11-18T08:12:44Z', model: 'sankalp-standard', in: 1520, out: 410, ms: 2760, status: 200,
-      prompt: 'Turn these notes into three bullets.', answer: '- Ship the key screen\n- Wire the gateway\n- Then the wallet' },
-    { id: 'req_8f2044', at: '2026-11-18T07:58:02Z', model: 'sankalp-mini', in: 120, out: 0, ms: 380, status: 401,
-      prompt: 'hello', answer: '' },
-    { id: 'req_8f1f02', at: '2026-11-18T07:30:18Z', model: 'sankalp-lite', in: 300, out: 140, ms: 1120, status: 200,
-      prompt: 'Is this sentence polite?', answer: 'Yes, though it is a little direct.' }
-  ];
 
   var state = { status: '', model: '', days: '1', search: '', page: 0, open: null };
   var PAGE_SIZE = 6;
@@ -41,7 +24,7 @@
   }
 
   function cost(row) {
-    var p = PRICES[row.model] || PRICES['sankalp-standard'];
+    var p = PRICES[row.model] || PRICES['sankalp-lite'];
     return rupees(row.in, p.input) + rupees(row.out, p.output);
   }
 
@@ -51,8 +34,37 @@
   }
 
   // The one place real rows will come from.
+  /**
+   * The real requests, from the gateway.
+   *
+   * The samples below were the whole screen until the gateway existed. They are kept only as
+   * the shape this function returns, and are not shown: a log of requests nobody made is worse
+   * than an empty one, because it looks like evidence.
+   */
   function fetchRows() {
-    return Promise.resolve(SAMPLES.slice());
+    var API = window.SankalpConsole;
+
+    if (!API || typeof API.get !== 'function') {
+      return Promise.resolve([]);
+    }
+
+    return API.get('/v1/usage')
+      .then(function (body) {
+        return (body.recent || []).map(function (row) {
+          return {
+            id: String(row.id || '').slice(0, 12),
+            at: new Date(Number(row.at || 0) * 1000).toISOString(),
+            model: row.alias || '—',
+            in: Number(row.inputTokens || 0),
+            out: Number(row.outputTokens || 0),
+            ms: 0,
+            status: row.status === 'ok' ? 200 : 502,
+            prompt: '',
+            answer: ''
+          };
+        });
+      })
+      .catch(function () { return []; });
   }
 
   function filtered(rows) {

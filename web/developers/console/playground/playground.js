@@ -3,12 +3,12 @@
 // One run produces three views of the same thing - the answer you read, the request you paste, and
 // the raw JSON - so the tabs never disagree: they are painted from one payload in one function.
 (function () {
+  // The three tiers that exist. This listed five, two of which no alias row backs, so the
+  // estimate under the box was for models nobody could call.
   var PRICES = {
-    'sankalp-mini': { input: 8, output: 24 },
-    'sankalp-lite': { input: 15, output: 45 },
-    'sankalp-standard': { input: 30, output: 90 },
-    'sankalp-pro': { input: 60, output: 180 },
-    'sankalp-max': { input: 120, output: 360 }
+    'sankalp-free': { input: 10, output: 40 },
+    'sankalp-lite': { input: 44, output: 264 },
+    'sankalp-pro': { input: 132, output: 792 }
   };
 
   var el = function (id) { return document.getElementById(id); };
@@ -52,7 +52,7 @@
   }
 
   function paintMeter(body, answer) {
-    var price = PRICES[body.model] || PRICES['sankalp-standard'];
+    var price = PRICES[body.model] || PRICES['sankalp-lite'];
     var inTokens = body.messages.reduce(function (sum, m) { return sum + estimate(m.content); }, 0);
     var outTokens = estimate(answer);
 
