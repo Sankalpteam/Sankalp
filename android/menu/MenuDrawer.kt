@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.Terminal
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Security
@@ -61,6 +62,7 @@ import androidx.compose.material.icons.outlined.AddComment
 import androidx.compose.material.icons.outlined.Apps
 import com.indoone.MainActivity
 import com.indoone.lobby.accounts.storage.AccountRepositoryProvider
+import com.indoone.menu.developerconsole.DeveloperConsole
 import com.indoone.menu.about.MenuAboutScreen
 import com.indoone.menu.privacypolicy.PrivacyPolicyScreen
 import com.indoone.menu.security.SecurityScreen
@@ -88,6 +90,7 @@ fun MenuDrawer(
     onLock: () -> Unit,
     onDangerZone: () -> Unit,
     onLogout: () -> Unit,
+    onDeveloperConsole: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val repository = remember(context) { AccountRepositoryProvider(context.applicationContext) }
@@ -285,6 +288,18 @@ fun MenuDrawer(
                 DrawerSectionLabel("ACCOUNTS")
                 DrawerItem(Icons.Outlined.StarBorder, "Favorites", null, onClick = onFavorites)
                 DrawerItem(Icons.Outlined.DeleteOutline, "Trash", null) { showTrash = true }
+
+                DrawerSectionLabel("FOR DEVELOPERS")
+                DrawerItem(
+                    Icons.Outlined.Terminal,
+                    DeveloperConsole.TITLE,
+                    "API keys, usage and billing",
+                ) {
+                    // The drawer closes first: the browser is a full screen, and leaving the
+                    // drawer open underneath it means it is still there on the way back.
+                    onDismiss()
+                    onDeveloperConsole()
+                }
 
                 DrawerSectionLabel("SECURITY & INFORMATION")
                 DrawerItem(Icons.Outlined.Security, "Security", null) { showSecurity = true }
