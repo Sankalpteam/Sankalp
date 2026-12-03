@@ -151,16 +151,17 @@ fun InAppBrowserScreen(
                             override fun onPageFinished(view: WebView?, address: String?) {
                                 loading = false
 
-                                if (token.isNotBlank()) {
-                                    // Two names: the page reads the second, the first is what a
-                                    // console built before this change looked for.
+                                // onPageFinished hands the view over nullable, and there is
+                                // nothing to inject into when it is null.
+                                if (token.isNotBlank() && view != null) {
+                                    // The page reads __sankalpConsoleToken, then is told, because
+                                    // its script may have run before this injection.
                                     view.evaluateJavascript(
                                         "(function(){window.__sankalpConsoleToken=" +
                                             org.json.JSONObject.quote(token) +
                                             ";window.dispatchEvent(new Event('sankalp-console-token'));" +
                                             "if(window.SankalpConsole&&window.SankalpConsole.adoptHandover)" +
                                             "{window.SankalpConsole.adoptHandover();}" +
-                                            "if(window.SankalpConsole&&window.SankalpConsole.onSignedIn){}" +
                                             "})()",
                                         null,
                                     )
