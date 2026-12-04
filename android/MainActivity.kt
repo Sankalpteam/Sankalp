@@ -318,11 +318,6 @@ class MainActivity : ComponentActivity() {
                     menuOpen = true
                 }
 
-                fun menuToast(message: String) {
-                    menuOpen = false
-                    Toast.makeText(this@MainActivity, message, Toast.LENGTH_SHORT).show()
-                }
-
                 fun loadAccounts() {
                     coroutineScope.launch {
                         runCatching {
