@@ -58,6 +58,7 @@ import com.indoone.lobby.accounts.search.SearchViewModel
 import com.indoone.lobby.accounts.storage.AccountRepositoryProvider
 import com.indoone.home.HomeScreen
 import com.indoone.home.browser.InAppBrowserScreen
+import com.indoone.menu.contactus.ContactUs
 import com.indoone.menu.developerconsole.DeveloperConsole
 import com.indoone.vibe.VibeScreen
 import com.indoone.menu.MenuDrawer
@@ -916,6 +917,12 @@ class MainActivity : ComponentActivity() {
                             // worst thing in this menu to be a placeholder.
                             settingsOpenLogout = true
                             navigate(AppRoute.SETTINGS)
+                        },
+                        onContactUs = {
+                            browserUrl = ContactUs.URL
+                            browserTitle = ContactUs.TITLE
+                            browserToken = ""
+                            navigate(AppRoute.BROWSER)
                         },
                         onDeveloperConsole = {
                             // In the app's own browser, not the phone's: the drawer row is a

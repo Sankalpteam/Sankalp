@@ -458,6 +458,14 @@
     event.preventDefault();
     event.stopPropagation();
     const action = item.dataset.action;
+    if (action === 'contact-us') {
+      closeDrawer();
+      // The contact section is on the landing page, which is this site's root - one step up from
+      // /app/. The fragment matters: without it the person lands at the top of the page.
+      window.location.href = '../#contact';
+      return;
+    }
+
     if (action === 'developer-console') {
       closeDrawer();
       // The console is a page of ours, so this is a navigation rather than a new window: the

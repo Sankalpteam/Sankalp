@@ -50,6 +50,7 @@ import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Terminal
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.MailOutline
 import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material.icons.outlined.Visibility
@@ -62,6 +63,7 @@ import androidx.compose.material.icons.outlined.AddComment
 import androidx.compose.material.icons.outlined.Apps
 import com.indoone.MainActivity
 import com.indoone.lobby.accounts.storage.AccountRepositoryProvider
+import com.indoone.menu.contactus.ContactUs
 import com.indoone.menu.developerconsole.DeveloperConsole
 import com.indoone.menu.about.MenuAboutScreen
 import com.indoone.menu.privacypolicy.PrivacyPolicyScreen
@@ -88,6 +90,7 @@ fun MenuDrawer(
     onLock: () -> Unit,
     onLogout: () -> Unit,
     onDeveloperConsole: () -> Unit = {},
+    onContactUs: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val repository = remember(context) { AccountRepositoryProvider(context.applicationContext) }
@@ -301,6 +304,11 @@ fun MenuDrawer(
                 DrawerItem(Icons.Outlined.Description, "Terms of Use", null) { showTerms = true }
                 DrawerItem(Icons.Outlined.Visibility, "Privacy Policy", null) { showPrivacy = true }
                 DrawerItem(Icons.Outlined.Info, "About Sankalp", null) { showAbout = true }
+                // Beside About, because it answers the next question: "and how do I reach them?"
+                DrawerItem(Icons.Outlined.MailOutline, ContactUs.TITLE, null) {
+                    onDismiss()
+                    onContactUs()
+                }
                 DrawerItem(Icons.Outlined.Lock, "Lock App", null) {
                     if (AppLockStore(context).isEnabled()) {
                         onDismiss()

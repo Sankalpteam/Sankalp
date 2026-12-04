@@ -229,6 +229,13 @@
       '<path d="M4.4 4.4 19.6 19.6"></path>'
     ].join(''),
 
+    // Icons.Outlined.MailOutline - an envelope. The row is "Contact us", and the app's own menu
+    // draws the same glyph for it; a broken-link icon would say the opposite of what it means.
+    mailOutline: [
+      '<rect x="3.2" y="5.4" width="17.6" height="13.2" rx="2"></rect>',
+      '<path d="m3.6 7.2 8.4 6 8.4-6"></path>'
+    ].join(''),
+
     // Icons.Outlined.Lock
     lock: [
       '<rect x="5.4" y="10.4" width="13.2" height="9.6" rx="2"></rect>',
