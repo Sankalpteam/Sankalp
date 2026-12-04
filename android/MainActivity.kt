@@ -135,6 +135,7 @@ class MainActivity : ComponentActivity() {
                 // The page the in-app browser is showing. A link in a reply opens here rather
                 // than leaving for whatever browser the phone has.
                 var browserUrl by remember { mutableStateOf("") }
+                var settingsOpenLogout by remember { mutableStateOf(false) }
                 var browserTitle by remember { mutableStateOf("") }
                 var browserToken by remember { mutableStateOf("") }
 
@@ -439,6 +440,8 @@ class MainActivity : ComponentActivity() {
                         onNotificationsClick = { navigate(AppRoute.NOTIFICATIONS) },
                         onCheckForUpdates = { checkForUpdates(showUpToDateMessage = true) },
                         startAtAppLock = settingsOpenAppLock,
+                        startAtLogout = settingsOpenLogout,
+                        onStartAtLogoutHandled = { settingsOpenLogout = false },
                         onStartAtAppLockHandled = { settingsOpenAppLock = false },
                     )
 
@@ -915,7 +918,13 @@ class MainActivity : ComponentActivity() {
                             navigate(AppRoute.SETTINGS)
                         },
                         onDangerZone = { menuToast("Danger Zone is coming next") },
-                        onLogout = { menuToast("Log out is coming next") },
+                        onLogout = {
+                            // This said "Log out is coming next" and left the session running:
+                            // on a phone that is handed to someone else, or lost, that is the
+                            // worst thing in this menu to be a placeholder.
+                            settingsOpenLogout = true
+                            navigate(AppRoute.SETTINGS)
+                        },
                         onDeveloperConsole = {
                             // In the app's own browser, not the phone's: the drawer row is a
                             // door, and leaving the app through it was the thing this exists to

@@ -95,6 +95,11 @@ fun SettingsScreen(
     onNotificationsClick: () -> Unit = {},
     onCheckForUpdates: () -> Unit = {},
     startAtAppLock: Boolean = false,
+    // Log out in the menu comes here rather than signing out on the spot: the log-out page is
+    // where the confirmation is, and one place that ends a session is easier to be sure of than
+    // two.
+    startAtLogout: Boolean = false,
+    onStartAtLogoutHandled: () -> Unit = {},
     onStartAtAppLockHandled: () -> Unit = {},
 ) {
     val context = LocalContext.current
@@ -117,6 +122,13 @@ fun SettingsScreen(
 
     // "Lock App" in the menu sends you here when no App PIN is set yet, so you land
     // straight on the App Lock setup rather than on the top of Settings.
+    LaunchedEffect(startAtLogout) {
+        if (startAtLogout) {
+            logoutPage = true
+            onStartAtLogoutHandled()
+        }
+    }
+
     LaunchedEffect(startAtAppLock) {
         if (startAtAppLock) {
             flow.sync(appLockStore.isEnabled())
