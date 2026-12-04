@@ -82,13 +82,10 @@ fun MenuDrawer(
     onDismiss: () -> Unit,
     onAccounts: () -> Unit,
     onFavorites: () -> Unit,
-    onTrash: () -> Unit,
     onSecurity: () -> Unit,
-    onTerms: () -> Unit,
     onPrivacy: () -> Unit,
     onAbout: () -> Unit,
     onLock: () -> Unit,
-    onDangerZone: () -> Unit,
     onLogout: () -> Unit,
     onDeveloperConsole: () -> Unit = {},
 ) {

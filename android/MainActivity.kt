@@ -908,16 +908,13 @@ class MainActivity : ComponentActivity() {
                         onDismiss = { menuOpen = false },
                         onAccounts = { navigate(AppRoute.LOBBY) },
                         onFavorites = { navigate(AppRoute.FAVORITES) },
-                        onTrash = { menuToast("Trash is coming next") },
                         onSecurity = { navigate(AppRoute.SECURITY) },
-                        onTerms = { menuToast("Terms of Use is coming next") },
                         onPrivacy = { navigate(AppRoute.PRIVACY_POLICY) },
                         onAbout = { navigate(AppRoute.SETTINGS) },
                         onLock = {
                             settingsOpenAppLock = true
                             navigate(AppRoute.SETTINGS)
                         },
-                        onDangerZone = { menuToast("Danger Zone is coming next") },
                         onLogout = {
                             // This said "Log out is coming next" and left the session running:
                             // on a phone that is handed to someone else, or lost, that is the
