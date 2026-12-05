@@ -277,36 +277,12 @@
     () => window.closeDrawer?.()
   );
 
-  $('drawer')?.addEventListener('click', event => {
-    const item = event.target.closest('[data-action]');
-    if (!item) return;
-
-    const action = item.dataset.action;
-
-    if (action === 'favorites') {
-      return window.showFavorites?.();
-    }
-
-    if (action === 'trash') {
-      return window.showTrash?.();
-    }
-
-    if (action === 'security') {
-      return window.showSecurity?.();
-    }
-
-    if (action === 'about') {
-      return window.openMenuFeature?.('about');
-    }
-
-    if (action === 'danger-zone') {
-      return window.showDangerZone?.();
-    }
-
-    if (action === 'logout') {
-      return window.showLogout?.();
-    }
-  });
+  // There was a second click handler on the drawer here, for favourites, trash, security, about,
+  // the danger zone and log out. It never ran: the menu's own handler sits on .drawer-panel, which
+  // is inside the drawer, so it runs first and calls stopPropagation - the event never reaches
+  // this one. The menu's handler falls back to openMenuFeature for exactly those names, and all six
+  // are in its map, so removing this changes nothing a person can see and stops a future reader
+  // from fixing a row here and finding it still does nothing.
 
   document.addEventListener('click', event => {
     const card = event.target.closest('.account');
