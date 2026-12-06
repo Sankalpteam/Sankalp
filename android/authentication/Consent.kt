@@ -68,9 +68,24 @@ object Consent {
             "updatedAt" to now,
         )
         if (ageConfirmed) values["ageConfirmedAt"] = now
-        return runCatching {
-            com.google.android.gms.tasks.Tasks.await(ref(database, uid).updateChildren(values))
-            true
-        }.getOrDefault(false)
+
+        // Tried twice. The first write can fail for a reason that fixes itself - a token that
+        // had not refreshed, a connection that was still waking - and a consent record that is
+        // missing while the account exists is the one kind of missing data with a legal shape.
+        repeat(2) { attempt ->
+            val written = runCatching {
+                com.google.android.gms.tasks.Tasks.await(ref(database, uid).updateChildren(values))
+                true
+            }.getOrDefault(false)
+
+            if (written) return true
+
+            if (attempt == 0) Thread.sleep(400)
+        }
+
+        // Both failed. The person is signed up either way; this is a record to reconcile, not a
+        // reason to keep them out of the app.
+        android.util.Log.w("SankalpConsent", "consent record could not be written for $uid")
+        return false
     }
 }
