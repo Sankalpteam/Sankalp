@@ -172,18 +172,23 @@ object AppUpdateManager {
                 val versionCode = tag.removePrefix(RELEASE_TAG_PREFIX).toLongOrNull() ?: continue
                 val assets = release.optJSONArray("assets") ?: continue
 
-                for (assetIndex in 0 until assets.length()) {
-                    val asset = assets.optJSONObject(assetIndex) ?: continue
-                    val assetName = asset.optString("name")
-                    if (assetName != APK_ASSET_NAME && assetName != LEGACY_APK_ASSET_NAME) continue
+                // The new name first, and only then the old one. A release carries both files,
+                // and GitHub lists them alphabetically - indoone-terminal.apk before
+                // sankalp-terminal.apk - so accepting either and taking the first match
+                // downloaded the file that still has the old name on it.
+                for (wanted in listOf(APK_ASSET_NAME, LEGACY_APK_ASSET_NAME)) {
+                    for (assetIndex in 0 until assets.length()) {
+                        val asset = assets.optJSONObject(assetIndex) ?: continue
+                        if (asset.optString("name") != wanted) continue
 
-                    val downloadUrl = asset.optString("browser_download_url")
-                    if (versionCode > installedVersionCode && downloadUrl.isNotBlank()) {
-                        return@withContext UpdateInfo(
-                            versionCode = versionCode,
-                            downloadUrl = downloadUrl,
-                            sizeBytes = asset.optLong("size"),
-                        )
+                        val downloadUrl = asset.optString("browser_download_url")
+                        if (versionCode > installedVersionCode && downloadUrl.isNotBlank()) {
+                            return@withContext UpdateInfo(
+                                versionCode = versionCode,
+                                downloadUrl = downloadUrl,
+                                sizeBytes = asset.optLong("size"),
+                            )
+                        }
                     }
                 }
             }
