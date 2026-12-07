@@ -348,6 +348,23 @@
     );
   }
 
+
+  /**
+   * Put the signed-in person's name where every screen's header shows it.
+   *
+   * Every page was written with the owner's own name hardcoded - <b>Yashwanth</b> - so anybody who
+   * signed in saw it. The name comes from the session now; when the app hands a token over there
+   * is no Firebase user to read a name from, and the header says "Signed in" instead of inventing
+   * one.
+   */
+  function paintWho(user) {
+    const name = (user && (user.displayName || user.email)) || 'Signed in';
+    const initial = (name.trim()[0] || 'S').toUpperCase();
+
+    document.querySelectorAll('.who b').forEach((node) => { node.textContent = name; });
+    document.querySelectorAll('.who .avatar').forEach((node) => { node.textContent = initial; });
+  }
+
   /** Render a screen only once we know who is signed in. */
   /**
    * Take a token from the app, if one is waiting.
@@ -372,18 +389,25 @@
     // is the session. Every screen waits on this callback before it draws, so without this branch
     // the console would open and stay blank - the exact symptom this whole path exists to remove.
     if (hasToken()) {
+      paintWho(null);
       callback({ uid: '', handedOver: true });
       return;
     }
 
     if (window.firebase && firebase.auth) {
-      firebase.auth().onAuthStateChanged((user) => callback(user || null));
+      firebase.auth().onAuthStateChanged((user) => {
+        paintWho(user);
+        callback(user || null);
+      });
       return;
     }
 
     // A token may arrive after this script. Adopt it when it does.
     window.addEventListener('sankalp-console-token', () => {
-      if (adoptHandover()) callback({ uid: '', handedOver: true });
+      if (adoptHandover()) {
+        paintWho(null);
+        callback({ uid: '', handedOver: true });
+      }
     });
   }
 
@@ -396,6 +420,7 @@
     ledgerList,
     post,
     get,
+    paintWho,
     setToken,
     hasToken,
     adoptHandover,
