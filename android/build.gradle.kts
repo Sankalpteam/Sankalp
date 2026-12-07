@@ -16,7 +16,7 @@ android {
         minSdk = 23
         targetSdk = 37
         versionCode = System.getenv("INDOONE_BUILD_VERSION_CODE")?.toIntOrNull() ?: 4
-        versionName = "2.1.25"
+        versionName = "2.1.26"
 
         val channel = when (System.getenv("GITHUB_REF_NAME")) {
             "develop" -> "develop"
