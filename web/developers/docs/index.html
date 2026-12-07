@@ -96,7 +96,7 @@
 
     <section id="response">
       <h2>The response</h2>
-      <pre><code>{&#10;  "id": "req_8f21c4",&#10;  "model": "sankalp-lite",&#10;  "choices": [{&#10;    "message": {"role": "assistant", "content": "Hello! How can I help?"}&#10;  }],&#10;  "usage": {"input_tokens": 12, "output_tokens": 8}&#10;}</code></pre>
+      <pre>{&#10;  &quot;id&quot;: &quot;chatcmpl_8f21c4a8e1b0&quot;,&#10;  &quot;object&quot;: &quot;chat.completion&quot;,&#10;  &quot;created&quot;: 1796683153,&#10;  &quot;model&quot;: &quot;sankalp-lite&quot;,&#10;  &quot;choices&quot;: [{&#10;    &quot;index&quot;: 0,&#10;    &quot;message&quot;: {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;Hello! How can I help?&quot;},&#10;    &quot;finish_reason&quot;: &quot;stop&quot;&#10;  }],&#10;  &quot;usage&quot;: {&quot;prompt_tokens&quot;: 12, &quot;completion_tokens&quot;: 7, &quot;total_tokens&quot;: 19}&#10;}</pre>
       <p>The <code class="inline">usage</code> block is what the bill is made from. It is the same
         number the console shows, so a disagreement between them is a bug, not a rounding.</p>
     </section>
