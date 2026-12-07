@@ -64,3 +64,5 @@ pre .copy:hover{color:#fff;border-color:#3a3f4a}
   .docnav{position:static;display:flex;flex-wrap:wrap;gap:4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
   .doc h1{font-size:26px}
 }
+
+/* touched to rebuild */
