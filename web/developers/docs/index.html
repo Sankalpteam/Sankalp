@@ -122,8 +122,16 @@
             threshold.</td></tr>
           <tr><td><b>429</b></td><td>A limit was hit.</td><td>Wait for <code class="inline">Retry-After</code>
             and try again.</td></tr>
-          <tr><td><b>500</b></td><td>Something on our side failed.</td><td>Retry once; if it repeats,
-            send us the request id.</td></tr>
+          <tr><td><b>403</b></td><td>This key is not allowed to use that route.</td>
+            <td>Use a route the key's tier allows.</td></tr>
+          <tr><td><b>404</b></td><td>There is no route with that name.</td>
+            <td>Check the spelling against the table above.</td></tr>
+          <tr><td><b>413</b></td><td>The attachment is larger than the limit.</td>
+            <td>Images are capped at 5 MB, documents at 8 MB.</td></tr>
+          <tr><td><b>415</b></td><td>That file type is not accepted.</td>
+            <td>Send a JPEG, PNG, WebP, PDF or DOCX.</td></tr>
+          <tr><td><b>502</b></td><td>The model behind the route did not answer.</td>
+            <td>Retry once; if it repeats, send us the request id.</td></tr>
         </tbody>
       </table>
     </section>
@@ -133,8 +141,11 @@
       <p>Limits belong to the key, so one runaway script cannot stop your other keys. Every response
         carries the state of the window:</p>
       <pre><code>X-RateLimit-Limit: 60&#10;X-RateLimit-Remaining: 12&#10;X-RateLimit-Reset: 34</code></pre>
+      <!-- The screen shows the limits in force; it does not list refusals. Nothing records a
+           refusal - the 429 is returned and forgotten - so a sentence promising a list of them was
+           promising a feature that does not exist. -->
       <p>When a limit is reached the answer is <b>429</b> with <code class="inline">Retry-After</code>
-        in seconds. The console's Rate limits screen lists every refusal with the limit that caused it.</p>
+        in seconds. The console's Rate limits screen shows the limits in force on each route.</p>
     </section>
 
     <section id="models">
