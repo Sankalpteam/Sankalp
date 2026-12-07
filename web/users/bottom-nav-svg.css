@@ -268,7 +268,7 @@
        so the corners come off and the left edge carries the line instead */
     border-radius: 0 !important;
     border: 0 !important;
-    border-left: 1px solid #eeeaf2 !important;
+    border-left: 1px solid #e3dfe8 !important;
     /* the app's background, not a flat white one. This is the tray gradient
        from AppBottomNav: Color(0xFFFAF8FF), 0xFFF5F0FA, 0xFFEEE7F7. Painting
        it white here is what made the tabs look washed out. */

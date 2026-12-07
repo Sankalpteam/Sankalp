@@ -1,7 +1,7 @@
 /* About Sankalp - android/settings/about/AboutScreen.kt.
  *
  * The app draws this as a sheet: the title at 21sp bold in #201C25, a 35dp
- * close box in #F5F2F8 with a #5D5666 ×, 37dp meta rows over an #EEE8F4
+ * close box in #F5F2F8 with a #5D5666 ×, 37dp meta rows over an #e3dfe8
  * divider, and a full-width Done button on the #6330DB to #9147ED gradient at
  * 44dp with 13dp corners. The web renders menu features as pages, so the same
  * values are applied to the page.
@@ -43,7 +43,7 @@
   height:37px;
   padding:0;
   border:0;
-  border-top:1px solid #eee8f4;
+  border-top:1px solid #e3dfe8;
   background:transparent;
   text-align:left;
   font:inherit;
