@@ -54,7 +54,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 18px 18px 8px;
-  border-bottom: 1px solid #f0eef5;
+  border-bottom: 1px solid #e3dfe8;
   background: #fff;
 }
 
@@ -210,7 +210,7 @@ body {
   align-items: center;
   gap: 12px;
   padding: 13px;
-  border: 1px solid #ece9f0;
+  border: 1px solid #e3dfe8;
   border-radius: 18px;
   background: #fff;
   box-shadow: 0 6px 20px #2b19520b;
@@ -360,7 +360,7 @@ body {
   bottom: 0;
   height: 67px;
   background: #fff;
-  border-top: 1px solid #eeeaf2;
+  border-top: 1px solid #e3dfe8;
   display: flex;
   justify-content: space-around;
   align-items: center;
@@ -984,7 +984,7 @@ body {
   justify-content: space-between;
   gap: 15px;
   padding: 16px 0;
-  border-bottom: 1px solid #eeeaf1;
+  border-bottom: 1px solid #e3dfe8;
 }
 
 .settings-row:last-child {
@@ -1341,7 +1341,7 @@ html, body { height: 100%; }
   .drawer-panel {
     width: 100%;
     transform: none;
-    border-right: 1px solid #f0eef5;
+    border-right: 1px solid #e3dfe8;
     box-shadow: none;
   }
 
@@ -1366,7 +1366,7 @@ html, body { height: 100%; }
     margin-left: var(--menu-w) !important;
     margin-right: var(--nav-w) !important;
     box-shadow: none;
-    border-left: 1px solid #f0eef5;
+    border-left: 1px solid #e3dfe8;
   }
 
   /* the page is the full width of the window minus the menu; keep the reading
