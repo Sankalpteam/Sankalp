@@ -165,8 +165,12 @@
 
     <section id="webhooks">
       <h2>Webhooks</h2>
-      <p>Point an HTTPS address at us and we call it when something finishes, with a signature your
-        server can check. The body carries ids and counts, not the conversation.</p>
+      <p>Webhooks are not available yet. When they are, you will point an HTTPS address at us and we will
+        call it when something finishes, with a signature your server can check. The body will carry
+        ids and counts, never the conversation.
+
+        The shape below is what that delivery will look like. Nothing is sent today, so do not build
+        against it yet.</p>
       <pre><code>{&#10;  "id": "evt_2f91c4a8",&#10;  "type": "chat.completed",&#10;  "data": {&#10;    "request_id": "req_8f21c4",&#10;    "model": "sankalp-lite",&#10;    "tokens": {"input": 412, "output": 96}&#10;  }&#10;}</code></pre>
       <p>Events: <code class="inline">chat.completed</code>, <code class="inline">chat.failed</code>,
         <code class="inline">wallet.low</code>, <code class="inline">key.created</code>,
