@@ -41,21 +41,21 @@
       </div>
       <div class="main">
         <div class="mainhead"><div><h3>Webhooks</h3><small>A message to your server when something finishes.</small></div>
-          <span class="pill">sample deliveries</span>
+          <span class="pill">not available yet</span>
         </div>
 
         <div class="panel">
           <h4>Endpoint</h4>
           <div class="field">
             <label for="whUrl">HTTPS address</label>
-            <input id="whUrl" type="url" value="https://example.com/sankalp/webhook" placeholder="https://your-server/hook">
+            <input id="whUrl" type="url" value="" placeholder="https://your-server/hook" disabled>
           </div>
           <div class="field">
             <label>Signing secret</label>
-            <div class="secretline"><span>whsec_&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;3f7a</span>
-              <button class="btn btn-sm" type="button">Rotate</button></div>
-            <span class="hintline">Every delivery carries a signature made with this secret, so your
-              server can prove the call came from us. Shown once, then never again.</span>
+            <div class="secretline"><span>No signing secret yet</span></div>
+            <span class="hintline">Webhooks are not available yet. When they are, every delivery
+              will carry a signature made with this secret, so your server can prove the call came
+              from us - shown once, then never again.</span>
           </div>
           <button class="btn primary" id="whTest" type="button">Send a test delivery</button>
         </div>
