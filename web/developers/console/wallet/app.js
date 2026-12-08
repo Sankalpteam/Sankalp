@@ -14,6 +14,10 @@
   const F = window.SankalpFormat;
   const API = window.SankalpConsole;
   const balanceNode = document.querySelector('.mainhead b, .bal b, .balance b');
+
+  // The markup's empty state says ₹0.00. Until the gateway answers, say it is loading instead: a
+  // balance that reads zero and then a real number looks like money arriving from nowhere.
+  if (balanceNode && API) balanceNode.textContent = 'Loading…';
   const runwayNode = balanceNode ? balanceNode.parentElement.querySelector('small') : null;
   const ledgerRows = document.querySelector('.main table tbody');
   if (!API) return;

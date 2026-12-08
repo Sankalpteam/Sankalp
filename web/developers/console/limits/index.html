@@ -61,17 +61,11 @@
 
         <h2 class="section">Refused requests, last 24 hours</h2>
         <div class="events">
-          <p class="note" style="margin:10px 0">No refused requests yet. A refusal appears here
-            with the limit that was hit and how much had been used, so it is clear which one to
-            raise.</p>
-
-          <div class="ev">
-            <span class="when">08:41:02</span>
-            <span class="what"><b>Production server</b> hit concurrency</span>
-            <span class="used mono">8 of 8 open</span>
-            <span class="code"><span class="pill bad">429</span></span>
-          </div>
-        </div>
+          <!-- Nothing records a refusal, so there is nothing to list. The page used to say
+               "no refused requests yet" and then show one. -->
+          <p class="note" style="margin:10px 0">Refusals are not recorded yet, so nothing is listed
+            here. When they are, each will show the limit that was hit and how much had been used,
+            so it is clear which one to raise.</p></div>
 
         <p class="note">
           Every refusal with what was hit and how much was used. A count alone tells you that it
