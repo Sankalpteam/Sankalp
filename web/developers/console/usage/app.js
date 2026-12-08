@@ -11,6 +11,8 @@
 
   const F = window.SankalpFormat;
   const API = window.SankalpConsole;
+  if (API) API.markLoading('.kpis .kpi .v');
+
   const kpis = document.querySelectorAll('.kpis .kpi .v');
   const modelRows = document.querySelector('.main table tbody');
   const subHeadings = document.querySelectorAll('.sub');
@@ -29,6 +31,7 @@
     const usage = API.usageFor(data, monthKey);
 
     // The four blocks, in the order the page draws them: requests, input, output, spent.
+    // The markup's empty state is a row of zeros; say it is loading until the answer arrives.
     kpis[0].textContent = F.formatCount(usage.requests);
     kpis[1].textContent = F.formatTokens(usage.inputTokens);
     kpis[2].textContent = F.formatTokens(usage.outputTokens);

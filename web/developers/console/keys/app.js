@@ -16,6 +16,10 @@
   const createButton = document.querySelector('.mainhead .btn.primary');
   if (!tbody || !API) return;
 
+  // Same reason as the wallet: the table's own empty state reads as "you have no keys" while the
+  // answer is still on its way.
+  tbody.innerHTML = '<tr><td colspan="9" class="muted">Loading…</td></tr>';
+
   let unsubscribe = null;
   let latest = API.EMPTY;
 

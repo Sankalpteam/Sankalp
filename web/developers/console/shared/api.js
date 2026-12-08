@@ -376,6 +376,21 @@
     document.querySelectorAll('.who .avatar').forEach((node) => { node.textContent = initial; });
   }
 
+
+  /**
+   * Say the screen is waiting, before it draws anything.
+   *
+   * Every screen's HTML starts with its empty state - a balance of ₹0.00, no keys - and the data
+   * arrives a moment later. On a slow connection that moment is long enough to read, and a wallet
+   * that says ₹0.00 and then ₹500 is worse than one that says it is loading.
+   */
+  function markLoading(selector, text) {
+    document.querySelectorAll(selector).forEach((node) => {
+      node.textContent = text || 'Loading…';
+      node.setAttribute('data-loading', '1');
+    });
+  }
+
   /** Render a screen only once we know who is signed in. */
   /**
    * Take a token from the app, if one is waiting.
@@ -432,6 +447,7 @@
     post,
     get,
     paintWho,
+    markLoading,
     setToken,
     hasToken,
     adoptHandover,
