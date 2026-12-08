@@ -95,11 +95,22 @@
   /** The gateway's answer, shaped like the Realtime Database subtree the screens already read. */
   function readFromGateway() {
     return Promise.all([
-      get('/v1/keys').catch((error) => { if (isSessionRefusal(error)) throw error; return { data: [] }; }),
-      get('/v1/wallet').catch((error) => { if (isSessionRefusal(error)) throw error; return { balancePaise: 0, ledger: [] }; }),
+      // A 401 means the session is gone and the screen has to say so; anything else that is not a
+      // 404 means the gateway could not answer. Turning that into an empty wallet drew a balance of
+      // ₹0.00 and no keys for an account that has both - which reads as "your money is gone".
+      get('/v1/keys').catch((error) => {
+        if (error && error.status === 404) return { data: [] };
+        throw error;
+      }),
+      get('/v1/wallet').catch((error) => {
+        if (error && error.status === 404) return { balancePaise: 0, ledger: [] };
+        throw error;
+      }),
       get('/v1/usage').catch((error) => {
-        if (isSessionRefusal(error)) throw error;
-        return { calls: 0, costPaise: 0, byAlias: [], recent: [], month: '' };
+        if (error && error.status === 404) {
+          return { calls: 0, costPaise: 0, byAlias: [], recent: [], month: '' };
+        }
+        throw error;
       }),
     ]).then(([keyBody, walletBody, usageBody]) => {
       const keys = {};
