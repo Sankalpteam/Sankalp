@@ -93,8 +93,10 @@
     // and the email screen sits under email/gmail, not email - so those two
     // used to resolve to folders with no index.html and the screens never
     // opened.
-    'plugins/zoho_mail': 'initMenuPluginZohoMail',
-    'plugins/email/gmail': 'initMenuPluginEmail'
+    'plugins/zoho_mail': 'initMenuPluginZohoMail'
+    // Gmail's used to be listed here too, and it was the same kind of stub as GitHub's: a page
+    // that only showed a toast saying to use the Plugins list. The app has no Gmail screen either -
+    // it connects and disconnects inline in the list - so the page is gone and the two now match.
   };
 
   const createSvg = paths => {
