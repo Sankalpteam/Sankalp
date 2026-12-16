@@ -321,7 +321,7 @@
     });
   }
 
-  window.IndooneAddAccount = {
+  window.SankalpVibeAddAccount = {
     render,
     showMenu,
     showFeature,
@@ -342,7 +342,7 @@
   window.showAccountsPage = backToHome;
 
   window.showManual = function (prefill = {}) {
-    return window.IndooneAddAccount.showManual({
+    return window.SankalpVibeAddAccount.showManual({
       push: true,
       id: Number(prefill.id || 0),
       prefill
@@ -356,7 +356,7 @@
   };
 
   window.importOtpUri = function () {
-    return window.IndooneAddAccount.showFeature(
+    return window.SankalpVibeAddAccount.showFeature(
       'import',
       {
         push: true
@@ -366,7 +366,7 @@
 
   window.IndooneQrScanner = {
     start() {
-      return window.IndooneAddAccount.showFeature(
+      return window.SankalpVibeAddAccount.showFeature(
         'qr',
         {
           push: true
@@ -392,5 +392,5 @@
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpAddAccount = window.IndooneAddAccount;
+window.SankalpAddAccount = window.SankalpVibeAddAccount;
 window.SankalpQrScanner = window.IndooneQrScanner;

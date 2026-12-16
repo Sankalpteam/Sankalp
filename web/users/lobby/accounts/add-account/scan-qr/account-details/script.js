@@ -244,7 +244,7 @@
       ) || null;
 
       stop();
-      window.IndooneAddAccount?.showManual?.({
+      window.SankalpVibeAddAccount?.showManual?.({
         push: true,
         prefill: {
           name:
@@ -474,7 +474,7 @@
 
   function backToMenu() {
     stop();
-    window.IndooneAddAccount?.showMenu?.({
+    window.SankalpVibeAddAccount?.showMenu?.({
       push: true
     });
   }

@@ -147,7 +147,7 @@
   }
 
   function loadAddFeature() {
-    if (window.IndooneAddAccount?.render) {
+    if (window.SankalpVibeAddAccount?.render) {
       return Promise.resolve();
     }
 
@@ -266,7 +266,7 @@
 
     try {
       await loadAddFeature();
-      await window.IndooneAddAccount.render(subPage);
+      await window.SankalpVibeAddAccount.render(subPage);
     } catch (error) {
       subPage.innerHTML = `
         <section class="add-account-page">

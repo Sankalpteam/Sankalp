@@ -17,13 +17,13 @@
         });
       }
 
-      if (!window.IndooneAddAccount?.showManual) {
+      if (!window.SankalpVibeAddAccount?.showManual) {
         throw new Error(
           'Edit account feature is unavailable.'
         );
       }
 
-      return await window.IndooneAddAccount.showManual({
+      return await window.SankalpVibeAddAccount.showManual({
         push: true,
         id: account.id,
         prefill: account

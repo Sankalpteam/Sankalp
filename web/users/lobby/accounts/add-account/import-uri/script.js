@@ -48,7 +48,7 @@
       .querySelector('[data-import-action="back"]')
       ?.addEventListener('click', event => {
         event.preventDefault();
-        window.IndooneAddAccount?.showMenu?.({
+        window.SankalpVibeAddAccount?.showMenu?.({
           push: true
         });
       });
@@ -80,7 +80,7 @@
               parsed.label
             ) || null;
 
-          window.IndooneAddAccount?.showManual?.({
+          window.SankalpVibeAddAccount?.showManual?.({
             push: true,
             prefill: {
               name:

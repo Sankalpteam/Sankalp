@@ -111,7 +111,7 @@
 
         await SankalpVibeCloudAccounts.save(account);
         await IndooneTotpController.refreshAll();
-        window.IndooneAddAccount?.goHome?.();
+        window.SankalpVibeAddAccount?.goHome?.();
         toast('Account updated and synced');
         return;
       }
@@ -147,7 +147,7 @@
       await SankalpVibeCloudAccounts.save(account);
       indooneState.accounts.push(account);
       await IndooneTotpController.refreshAll();
-      window.IndooneAddAccount?.goHome?.();
+      window.SankalpVibeAddAccount?.goHome?.();
       toast('Account saved to Firebase');
     } catch (error) {
       toast(error?.message || 'Could not save account');
@@ -181,7 +181,7 @@
       .querySelector('[data-manual-action="back"]')
       ?.addEventListener('click', event => {
         event.preventDefault();
-        window.IndooneAddAccount?.showMenu?.({ push: true });
+        window.SankalpVibeAddAccount?.showMenu?.({ push: true });
       });
 
     root
