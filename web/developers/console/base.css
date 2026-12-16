@@ -157,3 +157,33 @@ border-color:var(--blue)}
   table{font-size:12.5px}
   td,th{padding-left:8px;padding-right:8px}
 }
+
+/* The console sidebar. The container existed on every page and nothing filled it, so these are
+   the styles for the links that now go in it. */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.navlink {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.3;
+  opacity: 0.75;
+}
+
+.navlink:hover {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.12);
+}
+
+.navlink.on {
+  opacity: 1;
+  font-weight: 600;
+  background: rgba(127, 127, 127, 0.16);
+}
