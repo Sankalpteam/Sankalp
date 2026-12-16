@@ -6,22 +6,7 @@
 <title>Sankalp console - team</title>
 <link rel="stylesheet" href="../base.css?v=20261118a">
 <link rel="stylesheet" href="style.css?v=20261118b">
-<script>
-  // The console is for a signed-in account, and it is the app's own session - the same sign-in,
-  // no second account. Without one, back to it.
-  try {
-    if (
-      !localStorage.getItem('indoone_otp_verified_uid') &&
-      // The app passes inApp=1 and hands over the token it already holds, so someone who can
-      // only reach this row by being signed in is not asked to sign in again. Without the token
-      // the gateway answers 401 and the screen shows nothing, so this is not a way in - it is a
-      // way to skip a question whose answer is already known.
-      !new URL(window.location.href).searchParams.get('inApp')
-    ) {
-      window.location.replace('../../../index.html?next=console');
-    }
-  } catch (error) {}
-</script>
+<script src="../shared/guard.js" data-back="../../../index.html"></script>
 </head>
 <body>
 <header class="dev-top">
