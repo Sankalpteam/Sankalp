@@ -60,10 +60,21 @@
     lfo.stop(at + lengthSeconds + 0.02);
   }
 
+  // "trr trr trr trr", not one long trrrrrr.
+  //
+  // A continuous warble reads as a machine holding a note. A ring is pulses: a short burst, a gap,
+  // again - which is what the ear hears as trr trr trr rather than trrrrrr.
   function once() {
     const ctx = audio();
     if (!ctx) return;
-    warble(ctx.currentTime, 2);
+
+    const start = ctx.currentTime;
+    const burst = 0.32;
+    const gap = 0.18;
+
+    for (let index = 0; index < 4; index += 1) {
+      warble(start + index * (burst + gap), burst);
+    }
   }
 
   // A ring that outlives its screen is a sound with no source.
@@ -91,9 +102,9 @@
       if (!ctx) return;
       if (ctx.state === 'suspended') ctx.resume().catch(function () {});
 
-      // Two seconds ringing, four seconds quiet - the rhythm of a ringback tone.
+      // Four pulses, then quiet, then again - the rhythm of a ringback tone.
       once();
-      timer = setInterval(once, 6000);
+      timer = setInterval(once, 4200);
     },
 
     stop: function () {
