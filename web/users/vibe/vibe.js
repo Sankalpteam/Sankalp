@@ -1,6 +1,6 @@
 // The Vibe screen - the counterpart of VibeScreen.kt.
 //
-// It runs the same live session the native app runs, through IndooneVibeLive:
+// It runs the same live session the native app runs, through SankalpVibeVibeLive:
 // the same /api/vibe/session, the same Gemini Live model, raw audio both ways.
 // The words on the screen are the app's own, read from VibeScreen.kt and
 // VibeSessionService.kt:
@@ -176,9 +176,9 @@
     setHint('Speak naturally');
     paintMute();
     paintSpeaker();
-    window.IndooneVibeLive?.setSpeaker?.(speakerOn);
+    window.SankalpVibeVibeLive?.setSpeaker?.(speakerOn);
 
-    void window.IndooneVibeLive?.open?.(onEvent, onFailure, onPermissionDenied);
+    void window.SankalpVibeVibeLive?.open?.(onEvent, onFailure, onPermissionDenied);
   }
 
   function close() {
@@ -187,7 +187,7 @@
     listening = false;
     thinking = false;
 
-    window.IndooneVibeLive?.close?.();
+    window.SankalpVibeVibeLive?.close?.();
 
     screen?.setAttribute('hidden', '');
     setState(PAUSED);
@@ -202,10 +202,10 @@
     paintMute();
 
     // While muted the worklet stops sending, so the model hears nothing.
-    window.IndooneVibeLive?.setSpeaking?.(listening);
+    window.SankalpVibeVibeLive?.setSpeaking?.(listening);
 
     if (listening) {
-      window.IndooneVibeLive?.stopPlayback?.();
+      window.SankalpVibeVibeLive?.stopPlayback?.();
     }
 
     paintState();
@@ -233,7 +233,7 @@
       speakerOn = !speakerOn;
       paintSpeaker();
       // and actually silence it, as the app does
-      window.IndooneVibeLive?.setSpeaker?.(speakerOn);
+      window.SankalpVibeVibeLive?.setSpeaker?.(speakerOn);
     });
 
     end?.addEventListener('click', close);
