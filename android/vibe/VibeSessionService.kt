@@ -117,7 +117,10 @@ class VibeSessionService : Service() {
 
     private fun createSession() {
         scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
-        client = VibeClient(scope)
+        client = VibeClient(
+            scope = scope,
+            language = VibeLanguage.stored(this),
+        )
         audioEngine = VibeAudioEngine(
             context = applicationContext,
             onCapturedPcm = { pcm -> client.sendAudio(pcm) },

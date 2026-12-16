@@ -17,6 +17,10 @@ import java.util.concurrent.TimeUnit
 
 class VibeClient(
     private val scope: CoroutineScope,
+    // The language to greet in. The native app authenticates with a header rather than an opening
+    // message, so this rides along as a header - the same two facts the web sends, by the only route
+    // a native socket has.
+    private val language: String = "en-IN",
 ) {
     private val client = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
@@ -44,6 +48,11 @@ class VibeClient(
                     .url(buildWebSocketUrl())
                     .header("Authorization", "Bearer $token")
                     .header("X-Indoone-Vibe-Protocol", "indoone.vibe.v1")
+                    .header("X-Sankalp-Language", language.trim().ifBlank { "en-IN" })
+                    .header(
+                        "X-Sankalp-Name",
+                        (user.displayName ?: "").trim().take(60),
+                    )
                     .build()
 
                 socket?.close(1000, "reconnect")
