@@ -53,7 +53,7 @@
     }
 
     try {
-      if (window.IndooneAuthUI?.showLogin) {
+      if (window.SankalpVibeAuthUI?.showLogin) {
         const overlayNode = $('overlay');
         const modal = $('modal');
         const authOpen = document.body.classList.contains('auth-open');
@@ -80,7 +80,7 @@
           return true;
         }
 
-        window.IndooneAuthUI.showLogin();
+        window.SankalpVibeAuthUI.showLogin();
         markAuthReady();
         return true;
       }
@@ -446,7 +446,7 @@
       // closes it, but a session that is simply restored never went through the
       // OTP flow - so the backdrop stayed up over the app, which is the panel of
       // colour in the bug report. Close it here, before anything else runs.
-      window.IndooneAuthUI?.close?.();
+      window.SankalpVibeAuthUI?.close?.();
 
       if (!persistedUid || persistedUid !== user.uid) {
         clearAuthKeys();
@@ -521,7 +521,7 @@
 
         if (overlayNode?.classList.contains('hidden')) return;
 
-        window.IndooneAuthUI?.close?.();
+        window.SankalpVibeAuthUI?.close?.();
         overlayNode?.classList.remove('indoone-auth-screen');
         overlayNode?.classList.add('hidden');
         document.body.classList.remove('auth-open', 'auth-pending');

@@ -250,7 +250,7 @@
   // The caret-safe filter lives in auth-page.js, which both screens already reach for. A
   // copy here was a second place for the same rule to be got wrong.
   function setFilteredValue(input, next) {
-    const shared = window.IndooneAuthUI?.setFilteredValue;
+    const shared = window.SankalpVibeAuthUI?.setFilteredValue;
     if (shared) return shared(input, next);
     if (input && input.value !== next) input.value = next;
   }
@@ -541,7 +541,7 @@
       stopTyping();
     },
     startResendCooldown,
-    show: () => window.IndooneAuthUI?.showSignup?.()
+    show: () => window.SankalpVibeAuthUI?.showSignup?.()
   };
 })();
 

@@ -361,7 +361,7 @@
       otpInput.dataset.digitFilterBound = 'true';
       otpInput.addEventListener('input', () => {
         const digits = otpInput.value.replace(/\D/g, '').slice(0, 6);
-        const shared = window.IndooneAuthUI?.setFilteredValue;
+        const shared = window.SankalpVibeAuthUI?.setFilteredValue;
         if (shared) {
           shared(otpInput, digits);
         } else if (otpInput.value !== digits) {
@@ -493,7 +493,7 @@
     applyRules,
     startResendCooldown,
     stopWelcome,
-    show: () => window.IndooneAuthUI?.showLogin?.()
+    show: () => window.SankalpVibeAuthUI?.showLogin?.()
   };
 })();
 

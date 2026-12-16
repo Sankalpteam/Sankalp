@@ -558,7 +558,7 @@
   // Publish the one implementation on both names, so any code that still
   // reaches for either gets the same object.
   window.__indooneCanonicalAuthUI = api;
-  window.IndooneAuthUI = api;
+  window.SankalpVibeAuthUI = api;
 
   function init() {
     // An explicit ?screen= is a request from a person, not a default. The landing page links
@@ -590,4 +590,4 @@
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpAuthUI = window.IndooneAuthUI;
+window.SankalpAuthUI = window.SankalpVibeAuthUI;

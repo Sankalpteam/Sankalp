@@ -343,7 +343,7 @@
       setAuthSession(user.uid);
       writePending(LOGIN_PENDING_KEY, null);
       window.__indooneAuthPending = false;
-      window.IndooneAuthUI?.close?.();
+      window.SankalpVibeAuthUI?.close?.();
 
       if (typeof window.loadFirebaseAccounts === 'function') {
         await window.loadFirebaseAccounts();
@@ -411,7 +411,7 @@
       // screen, and writing one for them would be a consent record that says something that
       // did not happen. The two signup paths record it; login checks it.
       window.__indooneAuthPending = false;
-      window.IndooneAuthUI?.close?.();
+      window.SankalpVibeAuthUI?.close?.();
 
       if (typeof window.loadFirebaseAccounts === 'function') {
         await window.loadFirebaseAccounts();
@@ -568,7 +568,7 @@
       await window.SankalpConsent?.recordConsent?.({ ageConfirmed: true }).catch(() => {});
       writePending(SIGNUP_PENDING_KEY, null);
       window.__indooneAuthPending = false;
-      window.IndooneAuthUI?.close?.();
+      window.SankalpVibeAuthUI?.close?.();
 
       if (typeof window.loadFirebaseAccounts === 'function') {
         await window.loadFirebaseAccounts();
@@ -643,7 +643,7 @@
       // This is the first moment there is a uid to write it against.
       await window.SankalpConsent?.recordConsent?.({ ageConfirmed: true }).catch(() => {});
       window.__indooneAuthPending = false;
-      window.IndooneAuthUI?.close?.();
+      window.SankalpVibeAuthUI?.close?.();
 
       if (typeof window.loadFirebaseAccounts === 'function') {
         await window.loadFirebaseAccounts();
