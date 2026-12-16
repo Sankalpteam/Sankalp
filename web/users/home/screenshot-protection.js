@@ -14,7 +14,7 @@
 
   function setNative(enabled) {
     try {
-      window.IndooneNative?.setSecureScreen?.(!!enabled);
+      window.SankalpVibeNative?.setSecureScreen?.(!!enabled);
     } catch (error) {
       console.warn(
         'Sankalp screenshot protection native bridge unavailable:',

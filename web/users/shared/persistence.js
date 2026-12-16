@@ -69,19 +69,19 @@ window.SankalpVibePersistence = (() => {
       return false;
     }
 
-    IndooneSecureSession.unlock(pin);
+    SankalpVibeSecureSession.unlock(pin);
     unlocked = true;
 
     return true;
   }
 
   function isUnlocked() {
-    return unlocked && !IndooneSecureSession.isLocked();
+    return unlocked && !SankalpVibeSecureSession.isLocked();
   }
 
   function lock() {
     unlocked = false;
-    IndooneSecureSession.lock();
+    SankalpVibeSecureSession.lock();
     window.indooneState.accounts = [];
 
     if (typeof renderAccounts === 'function') {
@@ -104,7 +104,7 @@ window.SankalpVibePersistence = (() => {
     clear: () => {
       localStorage.removeItem(PIN_KEY);
       unlocked = false;
-      IndooneSecureSession.lock();
+      SankalpVibeSecureSession.lock();
     },
     storageKey: PIN_KEY
   };

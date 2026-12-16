@@ -91,7 +91,7 @@
       });
   }
 
-  window.IndooneNavigationIcons = {
+  window.SankalpVibeNavigationIcons = {
     apply,
     icons: ICONS
   };
@@ -126,4 +126,4 @@
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpNavigationIcons = window.IndooneNavigationIcons;
+window.SankalpNavigationIcons = window.SankalpVibeNavigationIcons;

@@ -13,9 +13,9 @@
   var THREE_BUTTON_CLASS = 'indoone-three-button-nav';
   var THREE_BUTTON_MIN_INSET_PX = 32;
 
-  window.IndooneSafeLayout = window.IndooneSafeLayout || {};
+  window.SankalpVibeSafeLayout = window.SankalpVibeSafeLayout || {};
 
-  window.IndooneSafeLayout.getInsets = function () {
+  window.SankalpVibeSafeLayout.getInsets = function () {
     var root = document.documentElement;
     var styles = window.getComputedStyle(root);
 
@@ -88,4 +88,4 @@
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpSafeLayout = window.IndooneSafeLayout;
+window.SankalpSafeLayout = window.SankalpVibeSafeLayout;

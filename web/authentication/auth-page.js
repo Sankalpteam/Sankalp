@@ -306,13 +306,13 @@
 
     const scope = root();
 
-    if (!window.IndooneForgotPassword?.load) {
+    if (!window.SankalpVibeForgotPassword?.load) {
       setStatus('Forgot Password page is unavailable.', true);
       return;
     }
 
     try {
-      await window.IndooneForgotPassword.load(scope);
+      await window.SankalpVibeForgotPassword.load(scope);
 
       scope
         .querySelector('#forgotPasswordBack')

@@ -133,7 +133,7 @@
 // colours, so they live with the screen that shows them rather than in the app's
 // icon set. Both are traced from the app's drawables - github_logo.xml and
 // zoho_mail_logo.xml - at the same viewBox the app uses.
-window.IndoonePluginMarks = {
+window.SankalpVibePluginMarks = {
   // The Gmail mark itself, traced from the app's own drawable
   // (android/src/main/res/drawable/gmail_logo.xml) path for path, at the same 24x24 viewBox.
   //
@@ -232,7 +232,7 @@ window.initMenuPlugins = function () {
   }
 
   function mark(provider) {
-    return window.IndoonePluginMarks?.[provider.id] || '';
+    return window.SankalpVibePluginMarks?.[provider.id] || '';
   }
 
   function moreMenu(provider) {
@@ -389,7 +389,7 @@ window.initMenuPlugins = function () {
     if (checking) checking.hidden = !loading;
 
     // the icons are drawn after the markup is in the page
-    window.IndooneIcons?.redraw?.();
+    window.SankalpVibeIcons?.redraw?.();
   }
 
   // read a value out of an answer by the path the app reads it by, so a nested
@@ -574,4 +574,4 @@ window.initMenuPlugins = function () {
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
 window.SankalpPlugins = window.SankalpVibePlugins;
-window.SankalpPluginMarks = window.IndoonePluginMarks;
+window.SankalpPluginMarks = window.SankalpVibePluginMarks;

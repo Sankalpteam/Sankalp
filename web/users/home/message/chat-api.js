@@ -308,7 +308,7 @@
     return final;
   }
 
-  window.IndooneChatApi = {
+  window.SankalpVibeChatApi = {
     send,
     streamMessage,
     uploadFile,
@@ -318,4 +318,4 @@
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpChatApi = window.IndooneChatApi;
+window.SankalpChatApi = window.SankalpVibeChatApi;

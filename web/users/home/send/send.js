@@ -21,7 +21,7 @@
     window.SankalpVibeMessages?.render(document.getElementById('chatList'), messages, activity ?? null);
     welcome?.toggleAttribute('hidden', messages.length > 0);
     // A redraw, not a reply arriving: the bottom is where the newest thing is.
-    window.IndooneChatScroll?.toBottom?.({ force: true });
+    window.SankalpVibeChatScroll?.toBottom?.({ force: true });
   }
 
   function clearActivity() {
@@ -145,7 +145,7 @@
         ],
         null
       );
-      window.IndooneChatScroll?.toBottom?.({ force: true });
+      window.SankalpVibeChatScroll?.toBottom?.({ force: true });
       return;
     }
 
@@ -158,7 +158,7 @@
         ],
         null
       );
-      window.IndooneChatScroll?.toBottom?.();
+      window.SankalpVibeChatScroll?.toBottom?.();
       return;
     }
 
@@ -309,7 +309,7 @@
     });
 
     try {
-      const api = window.IndooneChatApi;
+      const api = window.SankalpVibeChatApi;
 
       if (!api) {
         throw new Error('Sankalp is not reachable right now.');
@@ -360,7 +360,7 @@
                     streamedMessage = store.add({ text: latestText, mine: false });
                     paint(null);
                     streamedElement = lastReplyTextNode();
-                    window.IndooneChatScroll?.toBottom?.();
+                    window.SankalpVibeChatScroll?.toBottom?.();
                   }, THINKING_MIN_MS - waited);
                   latestText = full;
                   return;
@@ -387,7 +387,7 @@
                 streamedElement = lastReplyTextNode();
               }
 
-              window.IndooneChatScroll?.toBottom?.();
+              window.SankalpVibeChatScroll?.toBottom?.();
             }
           });
         } catch (error) {
@@ -514,7 +514,7 @@
         clearActivity();
         const messages = store.getMessages();
         document.getElementById('chatWelcome')?.toggleAttribute('hidden', messages.length > 0);
-        window.IndooneChatScroll?.toBottom?.();
+        window.SankalpVibeChatScroll?.toBottom?.();
         window.SankalpVibeChatHome?.syncComposer?.();
       }
     }

@@ -4,7 +4,7 @@
     // Where the backend lives, before anything that talks to it. Five files used to each
     // hold their own copy of that address.
     'config.js?v=20261115a',
-    // chat-api.js was written but never listed here, so window.IndooneChatApi
+    // chat-api.js was written but never listed here, so window.SankalpVibeChatApi
     // was undefined and both the composer and Vibe threw the moment they tried
     // to send. It goes first, because the others call it.
     'home/message/chat-api.js?v=20261115a',
@@ -406,9 +406,9 @@
       return;
     }
 
-    window.IndooneChatScroll = { toBottom: scrollToBottom };
-    window.IndoonePlusSheet?.init(document.getElementById('plusSheet'));
-    window.IndooneVibe?.init();
+    window.SankalpVibeChatScroll = { toBottom: scrollToBottom };
+    window.SankalpVibePlusSheet?.init(document.getElementById('plusSheet'));
+    window.SankalpVibeVibe?.init();
 
     bindQuickPrompts();
     paintWelcome();
@@ -420,7 +420,7 @@
     document
       .getElementById('plusBtn')
       ?.addEventListener('click', () => {
-        const sheet = window.IndoonePlusSheet;
+        const sheet = window.SankalpVibePlusSheet;
 
         if (sheet?.isOpen?.()) {
           sheet.close();
@@ -431,7 +431,7 @@
 
     document
       .getElementById('voiceBtn')
-      ?.addEventListener('click', () => window.IndooneVoice?.toggle?.());
+      ?.addEventListener('click', () => window.SankalpVibeVoice?.toggle?.());
 
     document
       .getElementById('sendBtn')
@@ -480,5 +480,5 @@
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpChatScroll = window.IndooneChatScroll;
+window.SankalpChatScroll = window.SankalpVibeChatScroll;
 window.SankalpChatHome = window.SankalpVibeChatHome;

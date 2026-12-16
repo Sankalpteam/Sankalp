@@ -118,7 +118,7 @@
 
       const prefill = options.prefill || {};
       const zoho =
-        window.IndooneZoho?.detect(
+        window.SankalpVibeZoho?.detect(
           prefill.provider || '',
           prefill.email || email
         ) || null;
@@ -280,9 +280,9 @@
     }
   }
 
-  window.IndooneAddAccountManual = { render };
+  window.SankalpVibeAddAccountManual = { render };
 })();
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpAddAccountManual = window.IndooneAddAccountManual;
+window.SankalpAddAccountManual = window.SankalpVibeAddAccountManual;

@@ -17,7 +17,7 @@
   const SIGNUP_PENDING_KEY = 'sankalp_signup_pending';
 
   const getFirebase = () => window.SankalpVibeFirebase;
-  const getVerification = () => window.IndooneIndoVerification;
+  const getVerification = () => window.SankalpVibeIndoVerification;
 
   const cleanEmail = value => String(value || '').trim().toLowerCase();
 

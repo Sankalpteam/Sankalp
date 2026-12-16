@@ -282,7 +282,7 @@
   bindClick($('menuBtn'), () => window.toggleMenu?.());
   bindClick($('addBtn'), () => window.showAdd?.());
   bindClick($('emptyAddBtn'), () => window.showAdd?.());
-  bindClick($('clearSearch'), () => window.IndooneHomeSearch?.clear?.());
+  bindClick($('clearSearch'), () => window.SankalpVibeHomeSearch?.clear?.());
   bindClick($('brandBtn'), showHome);
   bindClick($('homeNav'), showHome);
   bindClick($('settingsNav'), showSettingsPanel);
@@ -293,7 +293,7 @@
   window.showSettingsPanel = showSettingsPanel;
   window.showLobbyPanel = showLobbyPanel;
   // Vibe keeps the button it has on Home: same call, same screen.
-  bindClick($('vibeNav'), () => window.IndooneVibe?.open?.());
+  bindClick($('vibeNav'), () => window.SankalpVibeVibe?.open?.());
   bindClick(
     $('sortBtn'),
     () => window.handleSortAccounts?.()
@@ -350,7 +350,7 @@
     }
 
     if (event.target.closest('[data-camera]')) {
-      return window.IndooneQrScanner?.start?.();
+      return window.SankalpVibeQrScanner?.start?.();
     }
 
     if (event.target.closest('[data-save-account]')) {
@@ -383,7 +383,7 @@
     }
 
     if (event.target.closest('[data-stop-scan]')) {
-      window.IndooneQrScanner?.stop?.();
+      window.SankalpVibeQrScanner?.stop?.();
       return window.closeModal?.();
     }
   });

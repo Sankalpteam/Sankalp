@@ -184,7 +184,7 @@
     });
   }
 
-  window.IndooneChatActions = { shareThread, renameThread };
+  window.SankalpVibeChatActions = { shareThread, renameThread };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', wire);
@@ -195,4 +195,4 @@
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpChatActions = window.IndooneChatActions;
+window.SankalpChatActions = window.SankalpVibeChatActions;

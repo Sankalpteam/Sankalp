@@ -109,9 +109,9 @@
     recognition.start();
   }
 
-  window.IndooneVoice = { start, stop, toggle, available: Boolean(SpeechRecognition) };
+  window.SankalpVibeVoice = { start, stop, toggle, available: Boolean(SpeechRecognition) };
 })();
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpVoice = window.IndooneVoice;
+window.SankalpVoice = window.SankalpVibeVoice;

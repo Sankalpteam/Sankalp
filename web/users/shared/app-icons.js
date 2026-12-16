@@ -313,7 +313,7 @@
     apply(element.parentNode || element);
   }
 
-  window.IndooneIcons = { make, apply, redraw, names: Object.keys(ICONS) };
+  window.SankalpVibeIcons = { make, apply, redraw, names: Object.keys(ICONS) };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => apply(), { once: true });
@@ -345,4 +345,4 @@
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpIcons = window.IndooneIcons;
+window.SankalpIcons = window.SankalpVibeIcons;

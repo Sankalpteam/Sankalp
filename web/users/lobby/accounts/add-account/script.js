@@ -8,17 +8,17 @@
     qr: {
       script:
         'lobby/accounts/add-account/scan-qr/account-details/script.js?v=20261018j',
-      globalName: 'IndooneAddAccountQr'
+      globalName: 'SankalpVibeAddAccountQr'
     },
     manual: {
       script:
         'lobby/accounts/add-account/enter-setup-key/script.js?v=20261018r',
-      globalName: 'IndooneAddAccountManual'
+      globalName: 'SankalpVibeAddAccountManual'
     },
     import: {
       script:
         'lobby/accounts/add-account/import-uri/script.js?v=20261018j',
-      globalName: 'IndooneAddAccountImport'
+      globalName: 'SankalpVibeAddAccountImport'
     }
   };
 
@@ -136,7 +136,7 @@
   }
 
   function goHome() {
-    window.IndooneAddAccountQr?.stop?.();
+    window.SankalpVibeAddAccountQr?.stop?.();
     history.replaceState(
       {},
       '',
@@ -175,7 +175,7 @@
       return;
     }
 
-    window.IndooneAddAccountQr?.stop?.();
+    window.SankalpVibeAddAccountQr?.stop?.();
 
     if (push) {
       pushHash(baseHash(), 'add-account');
@@ -221,7 +221,7 @@
     }
 
     if (name !== 'qr') {
-      window.IndooneAddAccountQr?.stop?.();
+      window.SankalpVibeAddAccountQr?.stop?.();
     }
 
     try {
@@ -364,7 +364,7 @@
     );
   };
 
-  window.IndooneQrScanner = {
+  window.SankalpVibeQrScanner = {
     start() {
       return window.SankalpVibeAddAccount.showFeature(
         'qr',
@@ -375,7 +375,7 @@
     },
 
     stop() {
-      window.IndooneAddAccountQr?.stop?.();
+      window.SankalpVibeAddAccountQr?.stop?.();
     }
   };
 
@@ -393,4 +393,4 @@
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
 window.SankalpAddAccount = window.SankalpVibeAddAccount;
-window.SankalpQrScanner = window.IndooneQrScanner;
+window.SankalpQrScanner = window.SankalpVibeQrScanner;

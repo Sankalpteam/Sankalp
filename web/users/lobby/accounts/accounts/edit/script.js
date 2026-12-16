@@ -233,7 +233,7 @@
       return;
     }
 
-    return window.IndooneAccountEdit?.open?.(
+    return window.SankalpVibeAccountEdit?.open?.(
       account
     );
   }
@@ -265,11 +265,11 @@
   window.editCurrent = editCurrent;
   window.copyCurrentCode = copyCurrentCode;
 
-  window.IndooneHomeAccount = {
+  window.SankalpVibeHomeAccount = {
     open
   };
 })();
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpHomeAccount = window.IndooneHomeAccount;
+window.SankalpHomeAccount = window.SankalpVibeHomeAccount;

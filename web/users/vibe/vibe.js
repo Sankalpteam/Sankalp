@@ -69,7 +69,7 @@
       // redraw, not apply. apply() skips anything it has already drawn, so
       // changing the name alone left the old icon in place - which is why the
       // button looked the same whether it was muted or not.
-      window.IndooneIcons?.redraw?.(muteIcon);
+      window.SankalpVibeIcons?.redraw?.(muteIcon);
     }
   }
 
@@ -81,7 +81,7 @@
     // is muted. The icon was left on volumeUp whatever the state.
     if (speakerIcon) {
       speakerIcon.dataset.appIcon = speakerOn ? 'volumeUp' : 'volumeOff';
-      window.IndooneIcons?.redraw?.(speakerIcon);
+      window.SankalpVibeIcons?.redraw?.(speakerIcon);
     }
   }
 
@@ -239,9 +239,9 @@
     end?.addEventListener('click', close);
   }
 
-  window.IndooneVibe = { init, open, close };
+  window.SankalpVibeVibe = { init, open, close };
 })();
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpVibe = window.IndooneVibe;
+window.SankalpVibe = window.SankalpVibeVibe;

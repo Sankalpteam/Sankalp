@@ -1,4 +1,4 @@
-window.IndooneForgotPassword = (() => {
+window.SankalpVibeForgotPassword = (() => {
   const MARKUP_URL = 'authentication/forgot-password/index.html?v=20261018b';
   let state = {
     email: '',
@@ -56,7 +56,7 @@ window.IndooneForgotPassword = (() => {
   async function requestOtp(root, button) {
     const input = root.querySelector('#forgotPasswordEmail');
     const raw = String(input?.value || '').trim();
-    const verification = window.IndooneIndoVerification;
+    const verification = window.SankalpVibeIndoVerification;
 
     if (!raw) {
       setStatus(root, 'Enter your email or mobile number.', true);
@@ -137,7 +137,7 @@ window.IndooneForgotPassword = (() => {
   async function verifyOtp(root, button) {
     const input = root.querySelector('#forgotPasswordOtp');
     const otp = String(input?.value || '').replace(/\D/g, '').slice(0, 6);
-    const verification = window.IndooneIndoVerification;
+    const verification = window.SankalpVibeIndoVerification;
 
     if (!state.email || !state.challengeId) {
       setStatus(root, 'Please request a new OTP first.', true);
@@ -193,7 +193,7 @@ window.IndooneForgotPassword = (() => {
   async function resetPassword(root, button) {
     const newPasswordInput = root.querySelector('#forgotPasswordNewPassword');
     const confirmPasswordInput = root.querySelector('#forgotPasswordConfirmPassword');
-    const verification = window.IndooneIndoVerification;
+    const verification = window.SankalpVibeIndoVerification;
     const newPassword = String(newPasswordInput?.value || '');
     const confirmPassword = String(confirmPasswordInput?.value || '');
 
@@ -302,7 +302,7 @@ window.IndooneForgotPassword = (() => {
     setStatus(root);
 
     try {
-      const verification = window.IndooneIndoVerification;
+      const verification = window.SankalpVibeIndoVerification;
       const result = await verification.requestForgotPasswordOtp(state.email);
 
       if (!result?.challengeId) {
@@ -401,4 +401,4 @@ window.IndooneForgotPassword = (() => {
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpForgotPassword = window.IndooneForgotPassword;
+window.SankalpForgotPassword = window.SankalpVibeForgotPassword;

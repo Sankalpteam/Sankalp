@@ -48,7 +48,7 @@
   let quietTimer = null;
 
   function backendBase() {
-    return window.IndooneChatApi?.backendUrl || backendBase();
+    return window.SankalpVibeChatApi?.backendUrl || backendBase();
   }
 
   function sessionUrl() {

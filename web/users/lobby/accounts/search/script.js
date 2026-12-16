@@ -75,7 +75,7 @@
     }
   }
 
-  window.IndooneHomeSearch = {
+  window.SankalpVibeHomeSearch = {
     show,
     clear,
     filter: applyFilter,
@@ -91,4 +91,4 @@
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpHomeSearch = window.IndooneHomeSearch;
+window.SankalpHomeSearch = window.SankalpVibeHomeSearch;

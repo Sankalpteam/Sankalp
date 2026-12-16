@@ -57,7 +57,7 @@
   }
 
   function requestCameraPermission() {
-    if (!window.IndooneNative?.requestCameraPermission) {
+    if (!window.SankalpVibeNative?.requestCameraPermission) {
       return Promise.resolve(true);
     }
 
@@ -76,7 +76,7 @@
     };
 
     try {
-      window.IndooneNative.requestCameraPermission();
+      window.SankalpVibeNative.requestCameraPermission();
     } catch (_) {
       permissionWaiter = null;
       return Promise.resolve(true);
@@ -238,7 +238,7 @@
         throw new Error('Missing TOTP secret.');
       }
 
-      const zoho = window.IndooneZoho?.detect(
+      const zoho = window.SankalpVibeZoho?.detect(
         parsed.issuer,
         parsed.label
       ) || null;
@@ -536,7 +536,7 @@
     handleCameraPermission
   );
 
-  window.IndooneAddAccountQr = {
+  window.SankalpVibeAddAccountQr = {
     render,
     start,
     stop
@@ -545,4 +545,4 @@
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpAddAccountQr = window.IndooneAddAccountQr;
+window.SankalpAddAccountQr = window.SankalpVibeAddAccountQr;
