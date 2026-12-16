@@ -459,14 +459,12 @@
         return;
       }
 
-      sessionStorage.setItem(
-        'indoone_otp_verified_uid',
-        persistedUid
-      );
-      sessionStorage.setItem(
-        'indoone_authenticated_uid',
-        persistedUid
-      );
+      // Both names, through the same list the reads and the clear use. This restore path wrote
+      // only the old pair, so a reloaded page put the session back under the previous brand's
+      // name and the new one never appeared.
+      for (const key of [...AUTH_KEYS, ...AUTH_UID_KEYS]) {
+        sessionStorage.setItem(key, persistedUid);
+      }
 
       const destination = nextDestination();
 
