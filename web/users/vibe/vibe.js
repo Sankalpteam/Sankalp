@@ -39,6 +39,13 @@
   const PLACEHOLDER = 'Your live conversation will appear here.';
 
   function setState(text) {
+    // The ring belongs to the wait, not to the conversation: it starts when the session is being
+    // reached and stops the moment anything else is true.
+    if (window.SankalpVibeRing) {
+      if (text === CONNECTING) window.SankalpVibeRing.start();
+      else window.SankalpVibeRing.stop();
+    }
+
     if (state) {
       state.textContent = text;
     }

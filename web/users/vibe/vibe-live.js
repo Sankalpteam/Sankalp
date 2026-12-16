@@ -293,7 +293,28 @@
     socket = new WebSocket(sessionUrl());
 
     socket.onopen = () => {
-      socket.send(JSON.stringify({ type: 'auth', token }));
+      // The name and the language go with the token, so the model can open the conversation the way
+      // a person expects: by name, in the language they chose. English when nothing has been chosen,
+      // because a greeting in a language nobody picked is worse than one in the app's own.
+      let name = '';
+      try {
+        name = String(window.firebase?.auth?.().currentUser?.displayName || '').trim();
+      } catch (error) {}
+
+      let language = '';
+      try {
+        language = String(localStorage.getItem('sankalp_default_language') || '').trim();
+      } catch (error) {}
+
+      socket.send(
+        JSON.stringify({
+          type: 'auth',
+          token,
+          // Optional on the wire: a server that ignores these greets exactly as it does today.
+          name: name || 'Sankalp User',
+          language: language || 'en-IN',
+        })
+      );
     };
 
     socket.onmessage = event => {

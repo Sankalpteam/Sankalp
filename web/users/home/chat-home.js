@@ -22,7 +22,9 @@
     'home/plus/photos/photos.js?v=20261018b',
     'home/plus/files/files.js?v=20261018b',
     'vibe/vibe-live.js?v=20261023a',
-    'vibe/vibe.js?v=20261023a'
+    // Before vibe.js, because vibe.js calls it the first time the state becomes Connecting.
+    'vibe/vibe-ring.js?v=20261216a',
+    'vibe/vibe.js?v=20261216a'
   ];
 
   // The app alternates these two, every two seconds.

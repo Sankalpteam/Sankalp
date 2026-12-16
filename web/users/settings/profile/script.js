@@ -169,3 +169,31 @@
     return true;
   };
 })();
+
+// The default language, kept on this device.
+//
+// Sankalp Vibe greets a person by name when it connects, and it should greet them in their own
+// language. Nothing else in the product stores a language, so this is the one place it is set and
+// the one place it is read. English is the default when it has never been chosen, because a
+// greeting in a language someone did not pick is worse than one in the language the app already
+// speaks.
+const LANGUAGE_KEY = 'sankalp_default_language';
+const LANGUAGE_DEFAULT = 'en-IN';
+
+(function () {
+  const field = document.getElementById('profileLanguage');
+  if (!field) return;
+
+  let stored = '';
+  try { stored = localStorage.getItem(LANGUAGE_KEY) || ''; } catch (error) {}
+
+  field.value = stored || LANGUAGE_DEFAULT;
+
+  field.addEventListener('change', function () {
+    try {
+      localStorage.setItem(LANGUAGE_KEY, field.value);
+    } catch (error) {
+      return;
+    }
+  });
+})();
