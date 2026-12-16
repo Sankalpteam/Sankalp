@@ -42,3 +42,7 @@
 
   window.IndoonePlusSheet = { init, open, close, isOpen };
 })();
+
+// Sankalp is the name now. The old name is kept as an alias so a page still loading a
+// cached script of the previous version keeps working while the callers move across.
+window.SankalpPlusSheet = window.IndoonePlusSheet;
