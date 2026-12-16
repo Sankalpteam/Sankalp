@@ -1,5 +1,9 @@
 // The ringing tone while Sankalp Vibe connects.
 //
+// The sound itself is the file you sent, not something I synthesize: a real ring was authored and
+// tested on a phone, and an approximation of it is worse than the thing. The generated warble stays
+// underneath as a fallback, for the case where the file does not load.
+//
 // A silent "Connecting" looks like nothing is happening. A phone rings while it is connecting, and
 // that is the sound people already understand: something is being reached for. This is that ring -
 // two short tones, a pause, again - generated rather than loaded, so there is no audio file to
@@ -64,7 +68,51 @@
   //
   // A continuous warble reads as a machine holding a note. A ring is pulses: a short burst, a gap,
   // again - which is what the ear hears as trr trr trr rather than trrrrrr.
+  const RING_FILE = 'vibe/telephone_ring.mp3';
+
+  let element = null;
+  let fileBroken = false;
+
+  function ringElement() {
+    if (element || fileBroken) return element;
+
+    try {
+      element = new Audio(RING_FILE);
+      element.preload = 'auto';
+      element.loop = false;
+      // If the file is missing or the browser refuses it, fall back rather than staying silent.
+      element.addEventListener('error', function () {
+        fileBroken = true;
+        element = null;
+      });
+    } catch (error) {
+      fileBroken = true;
+      element = null;
+    }
+
+    return element;
+  }
+
   function once() {
+    const player = ringElement();
+
+    if (player) {
+      try {
+        player.currentTime = 0;
+        const started = player.play();
+        if (started && typeof started.catch === 'function') {
+          started.catch(function () {
+            fileBroken = true;
+            element = null;
+          });
+        }
+        return;
+      } catch (error) {
+        fileBroken = true;
+        element = null;
+      }
+    }
+
     const ctx = audio();
     if (!ctx) return;
 
@@ -87,6 +135,13 @@
       clearInterval(timer);
       timer = null;
     }
+
+    if (element) {
+      try {
+        element.pause();
+        element.currentTime = 0;
+      } catch (error) {}
+    }
   }
 
   window.addEventListener('pagehide', stopOnLeave);
@@ -102,16 +157,14 @@
       if (!ctx) return;
       if (ctx.state === 'suspended') ctx.resume().catch(function () {});
 
-      // Four pulses, then quiet, then again - the rhythm of a ringback tone.
+      // The file is about three and a half seconds; it plays once, then a gap, then again - which
+      // is what a ringing phone does rather than a loop with no breath in it.
       once();
-      timer = setInterval(once, 4200);
+      timer = setInterval(once, 5200);
     },
 
     stop: function () {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
+      stopOnLeave();
     },
   };
 })();
