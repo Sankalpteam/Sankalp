@@ -329,7 +329,7 @@
     const send = document.getElementById('sendBtn');
     const listening = document.getElementById('listeningCard');
     const mic = document.getElementById('voiceBtn');
-    const pending = window.IndooneSend?.getPending?.() || [];
+    const pending = window.SankalpVibeSend?.getPending?.() || [];
     const hasText = Boolean((input?.value || '').trim());
     const showSend = hasText || pending.length > 0;
     const isListening = Boolean(listening && !listening.hasAttribute('hidden'));
@@ -435,7 +435,7 @@
 
     document
       .getElementById('sendBtn')
-      ?.addEventListener('click', () => window.IndooneSend?.send?.());
+      ?.addEventListener('click', () => window.SankalpVibeSend?.send?.());
 
     const input = document.getElementById('chatInput');
 
@@ -447,7 +447,7 @@
     input?.addEventListener('keydown', event => {
       if (event.key === 'Enter' && !event.shiftKey) {
         event.preventDefault();
-        void window.IndooneSend?.send?.();
+        void window.SankalpVibeSend?.send?.();
       }
     });
 

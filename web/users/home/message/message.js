@@ -389,7 +389,7 @@
   // are in the store, so the thread does not grow a duplicate turn.
   function retryLast(messages) {
     const store = window.SankalpVibeChatStore;
-    const send = window.IndooneSend;
+    const send = window.SankalpVibeSend;
 
     if (!store || !send || !Array.isArray(messages) || !messages.length) {
       return;
@@ -625,7 +625,7 @@
 
         input.value = action;
         input.dispatchEvent(new Event('input', { bubbles: true }));
-        window.IndooneSend?.send?.();
+        window.SankalpVibeSend?.send?.();
       });
 
       row.appendChild(button);

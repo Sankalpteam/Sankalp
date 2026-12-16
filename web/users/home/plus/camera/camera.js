@@ -11,7 +11,7 @@
       const file = (input.files || [])[0];
 
       if (file) {
-        window.IndooneSend?.attach?.(file);
+        window.SankalpVibeSend?.attach?.(file);
       }
     });
 
@@ -67,7 +67,7 @@
 
       canvas.toBlob(blob => {
         if (blob) {
-          window.IndooneSend?.attach?.(
+          window.SankalpVibeSend?.attach?.(
             new File([blob], `photo-${Date.now()}.jpg`, {
               type: 'image/jpeg'
             })

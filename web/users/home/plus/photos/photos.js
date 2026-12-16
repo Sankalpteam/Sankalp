@@ -12,7 +12,7 @@
       const files = Array.from(input.files || []).slice(0, MAX_IMAGES);
 
       files.forEach(file => {
-        window.IndooneSend?.attach?.(file);
+        window.SankalpVibeSend?.attach?.(file);
       });
     });
 

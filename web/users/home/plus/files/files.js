@@ -11,7 +11,7 @@
       const files = Array.from(input.files || []).slice(0, MAX_FILES);
 
       files.forEach(file => {
-        window.IndooneSend?.attach?.(file);
+        window.SankalpVibeSend?.attach?.(file);
       });
     });
 
