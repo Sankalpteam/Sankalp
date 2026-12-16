@@ -20,35 +20,50 @@
     return context;
   }
 
-  function beep(at, lengthMs, frequency) {
+  // A ring, not a beep.
+  //
+  // What I wrote first was two sine tones a second apart - a doorbell. A phone ring is a warble: two
+  // close frequencies alternating about twenty times a second, which the ear hears as a trill rather
+  // than two notes. Then the cadence of a ringback: two seconds of that, four seconds of silence.
+  function warble(at, lengthSeconds) {
     const ctx = audio();
     if (!ctx) return;
 
     const oscillator = ctx.createOscillator();
     const gain = ctx.createGain();
+    const lfo = ctx.createOscillator();
+    const lfoDepth = ctx.createGain();
 
     oscillator.type = 'sine';
-    oscillator.frequency.value = frequency;
+    oscillator.frequency.value = 440;
 
-    // Quiet and soft-edged. A ring that clips is a ring people turn off.
+    // The trill: a slow oscillator swinging the pitch between roughly 440 and 480 Hz.
+    lfo.type = 'sine';
+    lfo.frequency.value = 20;
+    lfoDepth.gain.value = 20;
+    lfo.connect(lfoDepth);
+    lfoDepth.connect(oscillator.frequency);
+
+    // Soft edges and a modest level. A ring that clips is a ring people turn off.
+    const peak = 0.16;
     gain.gain.setValueAtTime(0.0001, at);
-    gain.gain.exponentialRampToValueAtTime(0.09, at + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, at + lengthMs / 1000);
+    gain.gain.exponentialRampToValueAtTime(peak, at + 0.06);
+    gain.gain.setValueAtTime(peak, at + lengthSeconds - 0.06);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + lengthSeconds);
 
     oscillator.connect(gain);
     gain.connect(ctx.destination);
+
     oscillator.start(at);
-    oscillator.stop(at + lengthMs / 1000 + 0.02);
+    lfo.start(at);
+    oscillator.stop(at + lengthSeconds + 0.02);
+    lfo.stop(at + lengthSeconds + 0.02);
   }
 
   function once() {
     const ctx = audio();
     if (!ctx) return;
-
-    // Two tones then a pause - the rhythm of a ringing phone, not a notification.
-    const now = ctx.currentTime;
-    beep(now, 380, 440);
-    beep(now + 0.5, 380, 480);
+    warble(ctx.currentTime, 2);
   }
 
   // A ring that outlives its screen is a sound with no source.
@@ -76,8 +91,9 @@
       if (!ctx) return;
       if (ctx.state === 'suspended') ctx.resume().catch(function () {});
 
+      // Two seconds ringing, four seconds quiet - the rhythm of a ringback tone.
       once();
-      timer = setInterval(once, 2400);
+      timer = setInterval(once, 6000);
     },
 
     stop: function () {
