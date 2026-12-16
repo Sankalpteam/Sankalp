@@ -103,7 +103,14 @@
         throw error;
       }),
       get('/v1/wallet').catch((error) => {
-        if (error && error.status === 404) return { balancePaise: 0, ledger: [] };
+        // A missing wallet endpoint is not an empty wallet.
+        //
+        // The comment two lines up already says why that is the wrong answer - "it reads as your
+        // money is gone" - and this line still did it. The endpoint has never existed, so every
+        // developer saw a balance of zero on a screen about their money.
+        if (error && error.status === 404) {
+          return { balancePaise: null, ledger: [], unavailable: true };
+        }
         throw error;
       }),
       get('/v1/usage').catch((error) => {

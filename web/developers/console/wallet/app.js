@@ -75,7 +75,21 @@
   }
 
   function paint(data) {
-    const wallet = (data && data.wallet) || { balancePaise: 0, ledger: {} };
+    const wallet = (data && data.wallet) || {};
+
+    // A wallet endpoint that does not exist is not a balance of zero. Showing zero on a screen
+    // about someone's money reads as "your money is gone", and there is no wallet endpoint yet -
+    // so the honest answer is a dash and a sentence.
+    if (wallet.unavailable || wallet.balancePaise === null || wallet.balancePaise === undefined) {
+      if (balanceNode) balanceNode.textContent = '—';
+      if (runwayNode) runwayNode.textContent = 'The wallet is not available yet.';
+      if (ledgerRows) {
+        ledgerRows.innerHTML =
+          '<tr><td colspan="4" class="muted">No ledger yet — payments are not connected.</td></tr>';
+      }
+      return;
+    }
+
     const balance = Number(wallet.balancePaise) || 0;
 
     if (balanceNode) balanceNode.textContent = F.formatPaise(balance);
