@@ -136,7 +136,7 @@
     cache();
   }
 
-  window.IndooneChatStore = {
+  window.SankalpVibeChatStore = {
     load,
     replace,
     add,
@@ -154,4 +154,4 @@
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpChatStore = window.IndooneChatStore;
+window.SankalpChatStore = window.SankalpVibeChatStore;

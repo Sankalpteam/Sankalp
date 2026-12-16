@@ -15,7 +15,7 @@
   // sent, and disappeared when the reply arrived. The app removes it the moment you send. One
   // product, two behaviours, and the web's was the wrong one.
   function paint(activity) {
-    const messages = window.IndooneChatStore?.getMessages?.() || [];
+    const messages = window.SankalpVibeChatStore?.getMessages?.() || [];
     const welcome = document.getElementById('chatWelcome');
 
     window.IndooneMessages?.render(document.getElementById('chatList'), messages, activity ?? null);
@@ -135,7 +135,7 @@
       window.IndooneMessages?.render(
         document.getElementById('chatList'),
         [
-          ...(window.IndooneChatStore?.getMessages?.() || []),
+          ...(window.SankalpVibeChatStore?.getMessages?.() || []),
           {
             text: mimeType.startsWith('image/')
               ? 'This attachment exceeds the 5 MB limit.'
@@ -153,7 +153,7 @@
       window.IndooneMessages?.render(
         document.getElementById('chatList'),
         [
-          ...(window.IndooneChatStore?.getMessages?.() || []),
+          ...(window.SankalpVibeChatStore?.getMessages?.() || []),
           { text: 'You can attach up to 10 files per message.', mine: false }
         ],
         null
@@ -241,7 +241,7 @@
     const input = document.getElementById('chatInput');
     const text = (input?.value || '').trim();
     const attachments = pending.slice();
-    const store = window.IndooneChatStore;
+    const store = window.SankalpVibeChatStore;
 
     if (!store || sending || (!text && !attachments.length)) {
       return;

@@ -65,8 +65,8 @@ window.initMenuChatHistory = function () {
       const conversation = await window.IndooneCloudChat?.loadConversation?.(id);
 
       if (conversation) {
-        window.IndooneChatStore?.setConversationId?.(id);
-        window.IndooneChatStore?.replace?.(
+        window.SankalpVibeChatStore?.setConversationId?.(id);
+        window.SankalpVibeChatStore?.replace?.(
           conversation.messages.map(item => ({
             text: item.content,
             mine: item.role === 'user'
@@ -89,8 +89,8 @@ window.initMenuChatHistory = function () {
       // If the conversation being deleted is the one the chat screen is holding, the screen
       // has to let go of it. Without this the next message is appended to a thread that no
       // longer exists and sent with its id, so the assistant answers the deleted question.
-      if (window.IndooneChatStore?.getConversationId?.() === id) {
-        window.IndooneChatStore?.clear?.();
+      if (window.SankalpVibeChatStore?.getConversationId?.() === id) {
+        window.SankalpVibeChatStore?.clear?.();
         window.IndooneChatHome?.refresh?.();
       }
 

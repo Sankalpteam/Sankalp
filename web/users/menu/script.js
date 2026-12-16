@@ -488,7 +488,7 @@
     if (action === 'new-chat') {
       closeDrawer();
       window.IndooneMessages?.stopSpeaking?.();
-      window.IndooneChatStore?.clear?.();
+      window.SankalpVibeChatStore?.clear?.();
       window.showHome?.();
       window.IndooneChatHome?.refresh?.();
       return;

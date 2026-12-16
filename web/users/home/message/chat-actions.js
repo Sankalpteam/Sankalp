@@ -32,7 +32,7 @@
   }
 
   function currentThread() {
-    return String(window.IndooneChatStore?.getConversationId?.() || '').trim();
+    return String(window.SankalpVibeChatStore?.getConversationId?.() || '').trim();
   }
 
   async function call(path, options) {
@@ -162,7 +162,7 @@
 
     rename?.addEventListener('click', () => {
       closeMenu();
-      const store = window.IndooneChatStore;
+      const store = window.SankalpVibeChatStore;
       const first = store?.getMessages?.().find(message => message.mine);
       input.value = String(first?.text || '').trim().slice(0, 120);
       dialog?.removeAttribute('hidden');

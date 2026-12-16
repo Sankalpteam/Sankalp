@@ -388,7 +388,7 @@
   // the reply and the question it answered - because send() adds the question back. Both
   // are in the store, so the thread does not grow a duplicate turn.
   function retryLast(messages) {
-    const store = window.IndooneChatStore;
+    const store = window.SankalpVibeChatStore;
     const send = window.IndooneSend;
 
     if (!store || !send || !Array.isArray(messages) || !messages.length) {
@@ -453,7 +453,7 @@
     }
 
     if (Array.isArray(messages) && index >= 0 && index < messages.length) {
-      window.IndooneChatStore?.replace(messages.slice(0, index));
+      window.SankalpVibeChatStore?.replace(messages.slice(0, index));
     }
 
     input.value = text;

@@ -219,8 +219,8 @@
       );
 
       if (conversation) {
-        window.IndooneChatStore?.setConversationId?.(conversationId);
-        window.IndooneChatStore?.replace?.(
+        window.SankalpVibeChatStore?.setConversationId?.(conversationId);
+        window.SankalpVibeChatStore?.replace?.(
           conversation.messages.map(item => ({
             text: item.content,
             mine: item.role === 'user'
@@ -254,7 +254,7 @@
     }
 
     // The thread already on screen is not something to go back to.
-    const currentId = window.IndooneChatStore?.getConversationId?.();
+    const currentId = window.SankalpVibeChatStore?.getConversationId?.();
     chats = chats.filter(chat => chat.id !== currentId).slice(0, 2);
 
     list.textContent = '';
@@ -285,7 +285,7 @@
 
   function paintThread() {
     const list = document.getElementById('chatList');
-    const store = window.IndooneChatStore;
+    const store = window.SankalpVibeChatStore;
     const welcome = document.getElementById('chatWelcome');
     const messages = store ? store.getMessages() : [];
 
@@ -455,7 +455,7 @@
     showHistorySpinner(true);
 
     try {
-      await window.IndooneChatStore?.load?.();
+      await window.SankalpVibeChatStore?.load?.();
     } finally {
       showHistorySpinner(false);
     }
