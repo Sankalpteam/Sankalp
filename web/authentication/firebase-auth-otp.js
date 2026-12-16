@@ -11,8 +11,10 @@
 // who had already typed their password, which is not how the app works.
 (() => {
   const APP_NAME = 'Sankalp user';
-  const LOGIN_PENDING_KEY = 'indoone_login_pending';
-  const SIGNUP_PENDING_KEY = 'indoone_signup_pending';
+  // Renamed with the brand. Safe to rename outright: this only lives during a sign-in attempt,
+  // so the worst case is that someone mid-attempt has to start it again.
+  const LOGIN_PENDING_KEY = 'sankalp_login_pending';
+  const SIGNUP_PENDING_KEY = 'sankalp_signup_pending';
 
   const getFirebase = () => window.IndooneFirebase;
   const getVerification = () => window.IndooneIndoVerification;
@@ -76,6 +78,15 @@
   }
 
   function setAuthSession(uid) {
+    // Both names, on purpose. The old one carries the previous brand, and it is what seventeen
+    // pages read to decide whether a developer is verified - so dropping it logs out everyone who
+    // is signed in now. Writing both means a new session is already branded Sankalp while an old
+    // session keeps working, and the reads can move across one at a time.
+    localStorage.setItem('sankalp_otp_verified_uid', uid);
+    localStorage.setItem('sankalp_authenticated_uid', uid);
+    sessionStorage.setItem('sankalp_otp_verified_uid', uid);
+    sessionStorage.setItem('sankalp_authenticated_uid', uid);
+
     localStorage.setItem('indoone_otp_verified_uid', uid);
     localStorage.setItem('indoone_authenticated_uid', uid);
     sessionStorage.setItem('indoone_otp_verified_uid', uid);
@@ -83,6 +94,13 @@
   }
 
   function clearAuthSession() {
+    // Both names, or signing out leaves the new one behind - and the console would go on treating
+    // a signed-out developer as verified, which is the one thing this key must never do.
+    localStorage.removeItem('sankalp_otp_verified_uid');
+    localStorage.removeItem('sankalp_authenticated_uid');
+    sessionStorage.removeItem('sankalp_otp_verified_uid');
+    sessionStorage.removeItem('sankalp_authenticated_uid');
+
     localStorage.removeItem('indoone_otp_verified_uid');
     localStorage.removeItem('indoone_authenticated_uid');
     sessionStorage.removeItem('indoone_otp_verified_uid');
