@@ -132,7 +132,7 @@
       return;
     }
 
-    window.IndooneHome?.backToHome();
+    window.SankalpVibeHome?.backToHome();
   }
 
   function goHome() {

@@ -182,7 +182,7 @@
     });
 
     el('emptyAddBtn')?.addEventListener('click', () => {
-      window.IndooneHome?.showAddAccount?.();
+      window.SankalpVibeHome?.showAddAccount?.();
     });
   }
 

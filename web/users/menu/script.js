@@ -425,7 +425,7 @@
     document.getElementById('content')?.setAttribute('hidden', '');
     document.getElementById('addBtn')?.setAttribute('hidden', '');
     document.getElementById('searchWrap')?.setAttribute('hidden', '');
-    window.IndooneHome?.restoreHome?.();
+    window.SankalpVibeHome?.restoreHome?.();
 
     // One timer, on the screen that shows the codes.
     window.IndooneTotpController?.stop?.();

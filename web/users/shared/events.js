@@ -142,7 +142,7 @@
     $('lobbyNav')?.classList.remove('active');
     $('settingsNav')?.classList.remove('active');
 
-    window.IndooneHome?.restoreHome?.();
+    window.SankalpVibeHome?.restoreHome?.();
   }
 
   // The menu's Accounts row means the accounts page. It used to click the Home
@@ -194,7 +194,7 @@
     $('homeNav')?.classList.remove('active');
     $('settingsNav')?.classList.remove('active');
 
-    window.IndooneHome?.restoreHome?.();
+    window.SankalpVibeHome?.restoreHome?.();
   }
 
   function clearStaleAddAccountRoute() {
@@ -225,7 +225,7 @@
     if (hash.startsWith(ADD_ROUTE_PREFIX)) {
       if (savedPage === 'add-account') {
         try {
-          await window.IndooneHome?.showAddAccount?.({
+          await window.SankalpVibeHome?.showAddAccount?.({
             push: false
           });
           return;
@@ -263,7 +263,7 @@
 
 
       case 'add-account':
-        await window.IndooneHome?.showAddAccount?.({
+        await window.SankalpVibeHome?.showAddAccount?.({
           push: false
         });
         break;
@@ -584,12 +584,12 @@
       'DOMContentLoaded',
       () => {
         restoreTab();
-        window.IndooneHome?.init?.();
+        window.SankalpVibeHome?.init?.();
       },
       { once: true }
     );
   } else {
     restoreTab();
-    window.IndooneHome?.init?.();
+    window.SankalpVibeHome?.init?.();
   }
 })();

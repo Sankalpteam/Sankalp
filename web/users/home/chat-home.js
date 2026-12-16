@@ -348,7 +348,7 @@
     input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
   }
 
-  // home/home.js loads first and publishes IndooneHome with its own init, and
+  // home/home.js loads first and publishes SankalpVibeHome with its own init, and
   // events.js calls that one. This file's init - the one that loads chat-api,
   // cloud-chat, chat-store and the rest of the chat - was never published and
   // never called, so none of those modules ever loaded. Nothing could send, and

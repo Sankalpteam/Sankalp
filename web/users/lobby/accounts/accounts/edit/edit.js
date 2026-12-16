@@ -11,8 +11,8 @@
       window.closeModal?.();
 
       // Make sure the Home sub-page mount is visible before rendering Manual Edit.
-      if (window.IndooneHome?.showAddAccount) {
-        await window.IndooneHome.showAddAccount({
+      if (window.SankalpVibeHome?.showAddAccount) {
+        await window.SankalpVibeHome.showAddAccount({
           push: false
         });
       }
