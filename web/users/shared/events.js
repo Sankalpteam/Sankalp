@@ -1,3 +1,30 @@
+
+  // The session key is written under both names while the console pages move across, so reading
+  // one name and clearing one name is how a signed-out developer stays verified. Every read here
+  // accepts either, and every clear removes both.
+  const AUTH_KEYS = [
+    'sankalp_otp_verified_uid',
+    'indoone_otp_verified_uid',
+  ];
+  const AUTH_UID_KEYS = [
+    'sankalp_authenticated_uid',
+    'indoone_authenticated_uid',
+  ];
+
+  function authUid() {
+    for (const key of AUTH_KEYS) {
+      const value = localStorage.getItem(key);
+      if (value) return value;
+    }
+    return null;
+  }
+
+  function clearAuthKeys() {
+    for (const key of [...AUTH_KEYS, ...AUTH_UID_KEYS]) {
+      localStorage.removeItem(key);
+      sessionStorage.removeItem(key);
+    }
+  }
 (() => {
   const $ = id => document.getElementById(id);
   const overlay = $('overlay');
@@ -248,7 +275,7 @@
     }
   }
 
-  if (!localStorage.getItem('indoone_otp_verified_uid')) {
+  if (!authUid()) {
     renderLoginNow();
   }
 
@@ -403,17 +430,12 @@
     try {
       if (window.__indooneAuthPending) return;
 
-      const persistedUid = localStorage.getItem(
-        'indoone_otp_verified_uid'
-      );
+      const persistedUid = authUid();
 
       if (!user) {
         if (persistedUid && !authStateResolved) return;
 
-        localStorage.removeItem('indoone_otp_verified_uid');
-        localStorage.removeItem('indoone_authenticated_uid');
-        sessionStorage.removeItem('indoone_otp_verified_uid');
-        sessionStorage.removeItem('indoone_authenticated_uid');
+        clearAuthKeys();
         renderLoginNow();
         return;
       }
@@ -427,10 +449,7 @@
       window.IndooneAuthUI?.close?.();
 
       if (!persistedUid || persistedUid !== user.uid) {
-        localStorage.removeItem('indoone_otp_verified_uid');
-        localStorage.removeItem('indoone_authenticated_uid');
-        sessionStorage.removeItem('indoone_otp_verified_uid');
-        sessionStorage.removeItem('indoone_authenticated_uid');
+        clearAuthKeys();
 
         await window.IndooneFirebase?.auth?.signOut?.().catch(
           () => {}
@@ -524,10 +543,7 @@
       setTimeout(() => {
         if (authStateResolved || auth.currentUser) return;
 
-        localStorage.removeItem('indoone_otp_verified_uid');
-        localStorage.removeItem('indoone_authenticated_uid');
-        sessionStorage.removeItem('indoone_otp_verified_uid');
-        sessionStorage.removeItem('indoone_authenticated_uid');
+        clearAuthKeys();
         renderLoginNow();
       }, 5000);
     } else {
