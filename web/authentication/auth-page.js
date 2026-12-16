@@ -261,7 +261,7 @@
   }
 
   function showSignup(step = 'details') {
-    const feature = window.IndooneSignupFeature;
+    const feature = window.SankalpVibeSignupFeature;
 
     if (!renderScreen('signup', feature?.html?.() || fallbackSignupHtml())) {
       return;
@@ -369,7 +369,7 @@
       // Leaving signup throws the attempt away, password and all, and stops the title timer
       // that would otherwise tick against a screen that is no longer there.
       window.SankalpVibeFirebaseAuth?.clearSignupPending?.();
-      window.IndooneSignupFeature?.stop?.();
+      window.SankalpVibeSignupFeature?.stop?.();
       return showLogin();
     }
     if (action === 'forgot-password') return showForgotPassword();
@@ -416,16 +416,16 @@
       } else if (action === 'signup-submit') {
         button.textContent = 'Sending OTP…';
         const email = await auth.startSignup(
-          window.IndooneSignupFeature?.values?.(scope) || {}
+          window.SankalpVibeSignupFeature?.values?.(scope) || {}
         );
-        window.IndooneSignupFeature?.otpEmail?.(email, scope);
+        window.SankalpVibeSignupFeature?.otpEmail?.(email, scope);
         showSignup('otp');
         // An OTP just went out, so the resend button waits a minute.
-        window.IndooneSignupFeature?.startResendCooldown?.(scope);
+        window.SankalpVibeSignupFeature?.startResendCooldown?.(scope);
       } else if (action === 'signup-password') {
         button.textContent = 'Creating account…';
         await auth.createSignupWithPassword(
-          window.IndooneSignupFeature?.values?.(scope) || {}
+          window.SankalpVibeSignupFeature?.values?.(scope) || {}
         );
       } else if (action === 'signup-verify') {
         button.textContent = 'Verifying…';
@@ -435,9 +435,9 @@
       } else if (action === 'signup-resend') {
         button.textContent = 'Sending…';
         const email = await auth.resendSignupOtp();
-        window.IndooneSignupFeature?.otpEmail?.(email, scope);
+        window.SankalpVibeSignupFeature?.otpEmail?.(email, scope);
         setStatus('New OTP sent to your email.');
-        window.IndooneSignupFeature?.startResendCooldown?.(scope);
+        window.SankalpVibeSignupFeature?.startResendCooldown?.(scope);
       }
     } catch (error) {
       // The shared mapper first: a Firebase error object carries a code, and the code has a
@@ -459,7 +459,7 @@
 
       busy = false;
       window.IndooneLoginFeature?.applyRules?.(scope);
-      window.IndooneSignupFeature?.applyRules?.(scope);
+      window.SankalpVibeSignupFeature?.applyRules?.(scope);
     }
   }
 
@@ -482,7 +482,7 @@
   function close() {
     // Signup was the screen on display, so its timers stop with it. Closing straight after a
     // successful signup is the common case and it used to leave the title interval running.
-    window.IndooneSignupFeature?.stop?.();
+    window.SankalpVibeSignupFeature?.stop?.();
 
     $('overlay')?.classList.remove(AUTH_CLASS);
     $('overlay')?.classList.add('hidden');
