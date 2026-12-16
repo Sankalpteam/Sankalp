@@ -18,7 +18,7 @@
 
   restorePersistentSession();
 
-  const auth = window.IndooneFirebaseAuth;
+  const auth = window.SankalpVibeFirebaseAuth;
   if (!auth || auth.__persistentSessionWrapped) return;
 
   const wrap = name => {

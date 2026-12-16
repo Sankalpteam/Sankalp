@@ -35,7 +35,7 @@
   }
 
   function currentUser() {
-    return window.IndooneFirebase?.auth?.currentUser || null;
+    return window.SankalpVibeFirebase?.auth?.currentUser || null;
   }
 
   // The app's sentence, word for word, from the status answer.
@@ -104,7 +104,7 @@
     }
 
     try {
-      const db = window.IndooneFirebase?.database;
+      const db = window.SankalpVibeFirebase?.database;
 
       if (!db) {
         return;
@@ -115,7 +115,7 @@
         .once('value');
 
       const mobile =
-        window.IndooneFirebaseAuthBase?.normalizeMobile?.(
+        window.SankalpVibeFirebaseAuthBase?.normalizeMobile?.(
           snapshot.val() || ''
         ) || String(snapshot.val() || '');
 

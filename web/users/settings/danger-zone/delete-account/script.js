@@ -1,6 +1,6 @@
 window.initMenuDeleteAccount = function () {
-  const auth = window.IndooneFirebase?.auth;
-  const db = window.IndooneFirebase?.database;
+  const auth = window.SankalpVibeFirebase?.auth;
+  const db = window.SankalpVibeFirebase?.database;
   const user = auth?.currentUser;
 
   if (!user) {

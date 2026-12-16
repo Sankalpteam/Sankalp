@@ -1,6 +1,6 @@
 window.IndooneCloudAccounts = (() => {
   const currentUser = () => {
-    const user = window.IndooneFirebase?.auth?.currentUser;
+    const user = window.SankalpVibeFirebase?.auth?.currentUser;
     if (!user) {
       throw new Error('Please login first.');
     }
@@ -8,17 +8,17 @@ window.IndooneCloudAccounts = (() => {
   };
 
   const accountsPath = () =>
-    window.IndooneFirebase.database.ref(
+    window.SankalpVibeFirebase.database.ref(
       `users/${currentUser().uid}/accounts`
     );
 
   const trashPath = () =>
-    window.IndooneFirebase.database.ref(
+    window.SankalpVibeFirebase.database.ref(
       `users/${currentUser().uid}/trash`
     );
 
   const userPath = () =>
-    window.IndooneFirebase.database.ref(
+    window.SankalpVibeFirebase.database.ref(
       `users/${currentUser().uid}`
     );
 
@@ -27,7 +27,7 @@ window.IndooneCloudAccounts = (() => {
       .trim()
       .toLowerCase();
 
-    return window.IndooneFirebase.database
+    return window.SankalpVibeFirebase.database
       .ref('users')
       .orderByChild('profile/email')
       .equalTo(email);
@@ -256,7 +256,7 @@ window.IndooneCloudAccounts = (() => {
     const updates = {};
 
     try {
-      const usersSnapshot = await window.IndooneFirebase.database
+      const usersSnapshot = await window.SankalpVibeFirebase.database
         .ref('users')
         .orderByChild('profile/email')
         .equalTo(email)
@@ -282,7 +282,7 @@ window.IndooneCloudAccounts = (() => {
 
     // Remove every matching copy in one atomic update so the account cannot
     // reappear later when accounts are merged across the same email.
-    await window.IndooneFirebase.database.ref().update(updates);
+    await window.SankalpVibeFirebase.database.ref().update(updates);
 
     if (window.indooneState?.trash) {
       window.indooneState.trash = window.indooneState.trash.filter(

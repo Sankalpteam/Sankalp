@@ -85,7 +85,7 @@ window.initMenuProfile = function () {
   }
 
   // The account's own email, which the hero shows under the name.
-  const account = window.IndooneFirebase?.auth?.currentUser;
+  const account = window.SankalpVibeFirebase?.auth?.currentUser;
 
   if (email) {
     // The account's own email. With none it keeps the line the screen had.

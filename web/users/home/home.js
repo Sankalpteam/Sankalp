@@ -95,7 +95,7 @@
       window.location.hash.startsWith(`${ADD_HASH}/`)
     ) return false;
 
-    const user = window.IndooneFirebase?.auth?.currentUser;
+    const user = window.SankalpVibeFirebase?.auth?.currentUser;
     if (!user) return false;
 
     if (accountLoadPromise) return accountLoadPromise;

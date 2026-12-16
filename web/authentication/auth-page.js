@@ -361,14 +361,14 @@
     if (!button || busy || button.disabled) return;
 
     const action = button.dataset.authAction;
-    const auth = window.IndooneFirebaseAuth;
+    const auth = window.SankalpVibeFirebaseAuth;
     const scope = root();
 
     if (action === 'signup') return showSignup();
     if (action === 'login') {
       // Leaving signup throws the attempt away, password and all, and stops the title timer
       // that would otherwise tick against a screen that is no longer there.
-      window.IndooneFirebaseAuth?.clearSignupPending?.();
+      window.SankalpVibeFirebaseAuth?.clearSignupPending?.();
       window.IndooneSignupFeature?.stop?.();
       return showLogin();
     }
@@ -576,7 +576,7 @@
     // it asynchronously - so events.js would take it down again, and the right place to not
     // put it up is here.
     if (localStorage.getItem('indoone_otp_verified_uid')) return;
-    if (window.IndooneFirebase?.auth?.currentUser) return;
+    if (window.SankalpVibeFirebase?.auth?.currentUser) return;
 
     showLogin();
   }

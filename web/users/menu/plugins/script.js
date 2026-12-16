@@ -76,7 +76,7 @@
   // here and the page says plainly when there is no session rather than
   // sending nothing.
   function currentUser() {
-    const user = window.IndooneFirebase?.auth?.currentUser;
+    const user = window.SankalpVibeFirebase?.auth?.currentUser;
 
     if (!user?.uid) {
       throw new Error('Please sign in again.');

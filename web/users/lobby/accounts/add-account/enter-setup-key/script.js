@@ -65,7 +65,7 @@
       return;
     }
 
-    if (!window.IndooneFirebase?.auth?.currentUser) {
+    if (!window.SankalpVibeFirebase?.auth?.currentUser) {
       toast('Please login first');
       return;
     }

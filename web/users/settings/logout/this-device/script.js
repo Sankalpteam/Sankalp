@@ -39,7 +39,7 @@ window.initMenuLogoutThisDevice = function () {
     async () => {
       try {
         clearLocalSession();
-        await window.IndooneFirebase?.auth?.signOut?.();
+        await window.SankalpVibeFirebase?.auth?.signOut?.();
         closeModal();
         window.location.reload();
       } catch (error) {

@@ -16,7 +16,7 @@
   const LOGIN_PENDING_KEY = 'sankalp_login_pending';
   const SIGNUP_PENDING_KEY = 'sankalp_signup_pending';
 
-  const getFirebase = () => window.IndooneFirebase;
+  const getFirebase = () => window.SankalpVibeFirebase;
   const getVerification = () => window.IndooneIndoVerification;
 
   const cleanEmail = value => String(value || '').trim().toLowerCase();
@@ -54,7 +54,7 @@
   // wrong password read "Email or password is incorrect." here and "That email or password is
   // not correct." in the shared mapper, and 'auth/user-disabled' was missing from two of them.
   function errorMessage(error) {
-    const base = window.IndooneFirebaseAuthBase?.errorMessage;
+    const base = window.SankalpVibeFirebaseAuthBase?.errorMessage;
     if (typeof base === 'function') return base(error);
     return window.sankalpError?.fromError(error) || 'Authentication failed.';
   }
@@ -660,7 +660,7 @@
     }
   }
 
-  window.IndooneFirebaseAuth = {
+  window.SankalpVibeFirebaseAuth = {
     // Forget a signup that is being abandoned. The pending record holds the password in clear
     // in sessionStorage; leaving it there for the life of the tab is not something a signup
     // that was cancelled should do.
@@ -681,4 +681,4 @@
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpFirebaseAuth = window.IndooneFirebaseAuth;
+window.SankalpFirebaseAuth = window.SankalpVibeFirebaseAuth;

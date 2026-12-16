@@ -1,5 +1,5 @@
 (() => {
-  const getFirebase = () => window.IndooneFirebase;
+  const getFirebase = () => window.SankalpVibeFirebase;
   const cleanEmail = value => String(value || '').trim().toLowerCase();
   const normalizeMobile = value => String(value || '').replace(/[^0-9+]/g, '').replace(/^00/, '+');
 
@@ -56,8 +56,8 @@
   }
 
   // This module only exposes shared Firebase helpers. The OTP-aware auth
-  // implementation in firebase-auth-otp.js owns window.IndooneFirebaseAuth.
-  window.IndooneFirebaseAuthBase = {
+  // implementation in firebase-auth-otp.js owns window.SankalpVibeFirebaseAuth.
+  window.SankalpVibeFirebaseAuthBase = {
     getFirebase,
     cleanEmail,
     normalizeMobile,
@@ -70,4 +70,4 @@
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpFirebaseAuthBase = window.IndooneFirebaseAuthBase;
+window.SankalpFirebaseAuthBase = window.SankalpVibeFirebaseAuthBase;

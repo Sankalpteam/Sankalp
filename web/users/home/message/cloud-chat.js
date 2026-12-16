@@ -8,7 +8,7 @@
   const COLLECTION = 'conversations';
 
   function firebase() {
-    return window.IndooneFirebase;
+    return window.SankalpVibeFirebase;
   }
 
   function uid() {

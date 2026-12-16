@@ -47,7 +47,7 @@
     // used to call showLogin() whenever the overlay was not already showing an
     // .auth-page, which put the beige backdrop back over the app after a
     // restored session - the half-page of colour in the bug report.
-    if (window.IndooneFirebase?.auth?.currentUser) {
+    if (window.SankalpVibeFirebase?.auth?.currentUser) {
       markAuthReady();
       return false;
     }
@@ -451,7 +451,7 @@
       if (!persistedUid || persistedUid !== user.uid) {
         clearAuthKeys();
 
-        await window.IndooneFirebase?.auth?.signOut?.().catch(
+        await window.SankalpVibeFirebase?.auth?.signOut?.().catch(
           () => {}
         );
 
@@ -489,7 +489,7 @@
   }
 
   window.addEventListener('load', async () => {
-    const auth = window.IndooneFirebase?.auth;
+    const auth = window.SankalpVibeFirebase?.auth;
 
     window.__indooneAuthPending = false;
 
@@ -499,7 +499,7 @@
 
     try {
       await (
-        window.IndooneFirebase?.persistenceReady ||
+        window.SankalpVibeFirebase?.persistenceReady ||
         Promise.resolve()
       );
     } catch (error) {

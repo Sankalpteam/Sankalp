@@ -23,7 +23,7 @@ window.IndooneForgotPassword = (() => {
   // at all, so a wrong password on recovery said something different from a wrong password
   // on sign-in.
   function errorMessage(error) {
-    const base = window.IndooneFirebaseAuthBase?.errorMessage;
+    const base = window.SankalpVibeFirebaseAuthBase?.errorMessage;
     if (typeof base === 'function') return base(error);
     return window.sankalpError?.fromError(error) || 'Unable to continue password recovery.';
   }
@@ -71,7 +71,7 @@ window.IndooneForgotPassword = (() => {
     // the account is filed under.
     let email = '';
     try {
-      const resolver = window.IndooneFirebaseAuth?.resolveLoginEmail;
+      const resolver = window.SankalpVibeFirebaseAuth?.resolveLoginEmail;
       email = resolver
         ? await resolver(raw)
         : String(raw).trim().toLowerCase();

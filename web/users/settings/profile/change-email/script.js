@@ -16,8 +16,8 @@ window.initMenuChangeEmail = function () {
     return false;
   }
 
-  const auth = window.IndooneFirebase?.auth;
-  const db = window.IndooneFirebase?.database;
+  const auth = window.SankalpVibeFirebase?.auth;
+  const db = window.SankalpVibeFirebase?.database;
   const user = auth?.currentUser;
 
   const currentValue = document.getElementById('currentEmailValue');
@@ -109,7 +109,7 @@ window.initMenuChangeEmail = function () {
 
       if (profile.mobile) {
         const mobile =
-          window.IndooneFirebaseAuthBase?.normalizeMobile?.(
+          window.SankalpVibeFirebaseAuthBase?.normalizeMobile?.(
             profile.mobile
           ) || profile.mobile;
 

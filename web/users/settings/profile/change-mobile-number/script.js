@@ -16,12 +16,12 @@ window.initMenuChangeMobile = function () {
     return false;
   }
 
-  const auth = window.IndooneFirebase?.auth;
-  const db = window.IndooneFirebase?.database;
+  const auth = window.SankalpVibeFirebase?.auth;
+  const db = window.SankalpVibeFirebase?.database;
   const user = auth?.currentUser;
 
   const normalizeMobile =
-    window.IndooneFirebaseAuthBase?.normalizeMobile ||
+    window.SankalpVibeFirebaseAuthBase?.normalizeMobile ||
     (value => {
       const raw = String(value || '').trim();
       const digits = raw.replace(/\D/g, '');
@@ -115,7 +115,7 @@ window.initMenuChangeMobile = function () {
       }
 
       // Prove it is the owner, the way the app asks for the password.
-      const credential = window.IndooneFirebase?.auth?.EmailAuthProvider
+      const credential = window.SankalpVibeFirebase?.auth?.EmailAuthProvider
         ?.credential?.(user.email || profile.email || '', password);
 
       if (credential) {
