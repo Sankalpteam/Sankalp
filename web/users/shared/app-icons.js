@@ -147,6 +147,13 @@
       '<path d="M12 7.6V12l3 1.8"></path>'
     ].join(''),
 
+    // Icons.Outlined.Insights - a rising line over bars
+    insights: [
+      '<path d="M4 17.5 9 12l3.2 3.2L20 6.4"></path>',
+      '<path d="M15.4 6.4H20v4.6"></path>',
+      '<path d="M4 20h16"></path>'
+    ].join(''),
+
     // Icons.Outlined.PrivacyTip - a shield with a person in it
     privacyTip: [
       '<path d="M12 3.2 5 6v5.4c0 4.2 2.9 7.3 7 8.4 4.1-1.1 7-4.2 7-8.4V6Z"></path>',

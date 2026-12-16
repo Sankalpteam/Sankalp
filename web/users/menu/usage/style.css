@@ -1,0 +1,152 @@
+/* The Usage screen.
+   One number, its limit, when it resets, and the plans. Nothing else: a usage screen that explains
+   itself in paragraphs is a screen people stop opening. */
+.usage-page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 18px 48px;
+}
+
+.usage-title {
+  margin: 0 0 18px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #201b28;
+}
+
+.usage-card {
+  border: 1px solid #e3dfe8;
+  border-radius: 18px;
+  padding: 18px;
+  background: #fbfaff;
+}
+
+.usage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.usage-label {
+  font-size: 13px;
+  color: #6e6777;
+}
+
+.usage-plan-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5b3ea8;
+  background: #f0e9ff;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.usage-count {
+  margin: 12px 0 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: #201b28;
+  line-height: 1.1;
+}
+
+.usage-of {
+  font-size: 15px;
+  font-weight: 500;
+  color: #8b8496;
+  margin: 0 4px;
+}
+
+.usage-track {
+  margin-top: 14px;
+  height: 8px;
+  border-radius: 999px;
+  background: #ece7f4;
+  overflow: hidden;
+}
+
+.usage-bar {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8b6fd6, #5b3ea8);
+  transition: width 240ms ease;
+}
+
+.usage-bar.is-full {
+  background: linear-gradient(90deg, #d68080, #b03a3a);
+}
+
+.usage-reset {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: #6e6777;
+}
+
+.usage-status {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #6e6777;
+  min-height: 18px;
+}
+
+.usage-status.is-warn {
+  color: #b03a3a;
+}
+
+.usage-subtitle {
+  margin: 28px 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #201b28;
+}
+
+.usage-plans {
+  display: grid;
+  gap: 10px;
+}
+
+.usage-plan {
+  border: 1px solid #e3dfe8;
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: #fff;
+}
+
+.usage-plan.is-current {
+  border-color: #cdb8f5;
+  background: #fbf8ff;
+}
+
+.usage-plan h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #201b28;
+}
+
+.usage-plan-price {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #5b3ea8;
+}
+
+.usage-plan-limit {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #6e6777;
+}
+
+.usage-plan-tag {
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5b3ea8;
+}
+
+.usage-empty {
+  margin: 0;
+  font-size: 13px;
+  color: #8b8496;
+}
