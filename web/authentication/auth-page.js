@@ -250,7 +250,7 @@
   }
 
   function showLogin(step = 'identifier') {
-    const feature = window.IndooneLoginFeature;
+    const feature = window.SankalpVibeLoginFeature;
 
     if (!renderScreen('login', feature?.html?.() || fallbackLoginHtml())) {
       return;
@@ -392,10 +392,10 @@
       if (action === 'login-continue-otp') {
         button.textContent = 'Sending…';
         const email = await auth.startLoginOtp(readLoginIdentifier());
-        window.IndooneLoginFeature?.otpEmail?.(email, scope);
+        window.SankalpVibeLoginFeature?.otpEmail?.(email, scope);
         showLogin('otp');
         // One went out just now, so the resend button waits a minute before offering another.
-        window.IndooneLoginFeature?.startResendCooldown?.(scope);
+        window.SankalpVibeLoginFeature?.startResendCooldown?.(scope);
       } else if (action === 'login-continue-password') {
         showLogin('password');
       } else if (action === 'login-verify') {
@@ -404,9 +404,9 @@
       } else if (action === 'login-resend') {
         button.textContent = 'Sending…';
         const email = await auth.resendLoginOtp();
-        window.IndooneLoginFeature?.otpEmail?.(email, scope);
+        window.SankalpVibeLoginFeature?.otpEmail?.(email, scope);
         setStatus('New OTP sent to your email.');
-        window.IndooneLoginFeature?.startResendCooldown?.(scope);
+        window.SankalpVibeLoginFeature?.startResendCooldown?.(scope);
       } else if (action === 'login-complete') {
         button.textContent = 'Logging in…';
         await auth.loginWithPassword(
@@ -458,7 +458,7 @@
       }
 
       busy = false;
-      window.IndooneLoginFeature?.applyRules?.(scope);
+      window.SankalpVibeLoginFeature?.applyRules?.(scope);
       window.SankalpVibeSignupFeature?.applyRules?.(scope);
     }
   }
