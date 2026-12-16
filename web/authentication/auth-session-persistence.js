@@ -1,20 +1,20 @@
 (() => {
-  const VERIFIED_KEY = 'indoone_otp_verified_uid';
-  const AUTH_KEY = 'indoone_authenticated_uid';
+  // Every name the session lives under. The auth module writes both while the console pages move
+  // across, and this file copied only the old pair - so the new names never reached sessionStorage,
+  // and anything reading them there found nothing. A third file with the same two literals.
+  const VERIFIED_KEYS = ['sankalp_otp_verified_uid', 'indoone_otp_verified_uid'];
+  const AUTH_KEYS = ['sankalp_authenticated_uid', 'indoone_authenticated_uid'];
 
-  const copyVerifiedSessionToLocal = () => {
-    const verifiedUid = sessionStorage.getItem(VERIFIED_KEY);
-    const authUid = sessionStorage.getItem(AUTH_KEY);
-    if (verifiedUid) localStorage.setItem(VERIFIED_KEY, verifiedUid);
-    if (authUid) localStorage.setItem(AUTH_KEY, authUid);
+  const copyAcross = (from, to) => {
+    for (const key of [...VERIFIED_KEYS, ...AUTH_KEYS]) {
+      const value = from.getItem(key);
+      if (value) to.setItem(key, value);
+    }
   };
 
-  const restorePersistentSession = () => {
-    const verifiedUid = localStorage.getItem(VERIFIED_KEY);
-    const authUid = localStorage.getItem(AUTH_KEY);
-    if (verifiedUid) sessionStorage.setItem(VERIFIED_KEY, verifiedUid);
-    if (authUid) sessionStorage.setItem(AUTH_KEY, authUid);
-  };
+  const copyVerifiedSessionToLocal = () => copyAcross(sessionStorage, localStorage);
+
+  const restorePersistentSession = () => copyAcross(localStorage, sessionStorage);
 
   restorePersistentSession();
 
