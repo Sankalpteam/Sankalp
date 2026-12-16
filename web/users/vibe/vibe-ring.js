@@ -51,6 +51,24 @@
     beep(now + 0.5, 380, 480);
   }
 
+  // A ring that outlives its screen is a sound with no source.
+  //
+  // setState stops it on every other state, but leaving the page never calls setState - so the
+  // interval kept running after the tab was gone, and on a slow unload the ring carried on into
+  // whatever came next.
+  function stopOnLeave() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  window.addEventListener('pagehide', stopOnLeave);
+  window.addEventListener('beforeunload', stopOnLeave);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopOnLeave();
+  });
+
   window.SankalpVibeRing = {
     start: function () {
       if (timer) return;
