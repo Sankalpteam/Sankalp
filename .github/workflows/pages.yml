@@ -21,7 +21,11 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  # Not true. A Pages deployment cancelled part-way leaves the artifact and the deployment out of
+  # step, and the next run then reports "Found 0 artifact(s)" for an artifact that exists - which is
+  # exactly what this workflow has been failing with, on every commit, while the build stayed green.
+  # GitHub's own Pages guidance is to let a deployment finish.
+  cancel-in-progress: false
 
 jobs:
   deploy:
