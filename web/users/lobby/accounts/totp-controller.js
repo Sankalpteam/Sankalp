@@ -33,9 +33,9 @@ window.SankalpVibeTotpController = (() => {
     await Promise.all(indooneState.accounts.map(refreshAccount));
     renderAccounts();
 
-    if (IndoonePersistence.isUnlocked()) {
+    if (SankalpVibePersistence.isUnlocked()) {
       try {
-        await IndoonePersistence.persistCurrent();
+        await SankalpVibePersistence.persistCurrent();
       } catch (_) {}
     }
   }
@@ -43,7 +43,7 @@ window.SankalpVibeTotpController = (() => {
   function start() {
     clearInterval(timerId);
 
-    if (!IndoonePersistence.isUnlocked()) return;
+    if (!SankalpVibePersistence.isUnlocked()) return;
 
     refreshAll();
     timerId = setInterval(refreshAll, 1000);

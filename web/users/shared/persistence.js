@@ -1,4 +1,4 @@
-window.IndoonePersistence = (() => {
+window.SankalpVibePersistence = (() => {
   const PIN_KEY = 'indoone.app.lock.pin.v1';
   let unlocked = false;
 
@@ -112,4 +112,4 @@ window.IndoonePersistence = (() => {
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpPersistence = window.IndoonePersistence;
+window.SankalpPersistence = window.SankalpVibePersistence;

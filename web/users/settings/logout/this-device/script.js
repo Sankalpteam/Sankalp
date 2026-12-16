@@ -23,11 +23,11 @@ window.initMenuLogoutThisDevice = function () {
     } catch (_) {}
 
     try {
-      window.IndoonePersistence?.lock?.();
+      window.SankalpVibePersistence?.lock?.();
     } catch (_) {}
 
     try {
-      window.IndoonePersistence?.clear?.();
+      window.SankalpVibePersistence?.clear?.();
     } catch (_) {}
 
     try {
