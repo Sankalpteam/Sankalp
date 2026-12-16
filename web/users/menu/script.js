@@ -428,7 +428,7 @@
     window.SankalpVibeHome?.restoreHome?.();
 
     // One timer, on the screen that shows the codes.
-    window.IndooneTotpController?.stop?.();
+    window.SankalpVibeTotpController?.stop?.();
   });
   document.getElementById('settingsNav')?.addEventListener('click', closeMenuPage);
 

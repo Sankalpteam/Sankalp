@@ -3,9 +3,9 @@
  *
  * Everything around this was already here and only the drawing was missing: the section is in
  * index.html (#content), style.css carries the card, the icon tile, the code, the timer ring and
- * the star, SankalpVibeCloudAccounts fills window.indooneState.accounts, and IndooneTotpController
+ * the star, SankalpVibeCloudAccounts fills window.indooneState.accounts, and SankalpVibeTotpController
  * keeps account.code and account.seconds up to date. Both home.js and the search screen call
- * renderAccounts() and refreshAccountCodes(), and IndooneTotpController.refreshAll() calls
+ * renderAccounts() and refreshAccountCodes(), and SankalpVibeTotpController.refreshAll() calls
  * renderAccounts() once a second - none of which existed, so the calls either did nothing or
  * threw.
  *
@@ -105,7 +105,7 @@
   }
 
   async function refreshAccountCodes() {
-    const controller = window.IndooneTotpController;
+    const controller = window.SankalpVibeTotpController;
 
     if (!controller?.refreshAccount) return;
 
@@ -214,7 +214,7 @@
     bind();
     renderAccounts();
     void refreshAccountCodes();
-    window.IndooneTotpController?.start?.();
+    window.SankalpVibeTotpController?.start?.();
   }
 
   window.renderAccounts = renderAccounts;
