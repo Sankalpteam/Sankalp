@@ -361,13 +361,13 @@
   // answered - and a system bubble has no styling of its own, so the honest signal is
   // the text back in the box where the user left it.
   function restoreInflightTurn() {
-    const record = window.IndooneInflight?.pending?.();
+    const record = window.SankalpVibeInflight?.pending?.();
 
     if (!record) {
       return;
     }
 
-    window.IndooneInflight?.finish?.();
+    window.SankalpVibeInflight?.finish?.();
 
     const input = document.getElementById('chatInput');
 

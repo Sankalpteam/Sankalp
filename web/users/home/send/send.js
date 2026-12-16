@@ -302,7 +302,7 @@
       ?.appendMessage?.(conversationId, 'user', text || message)
       .catch(error => console.warn('Sankalp chat save failed:', error));
 
-    window.IndooneInflight?.begin({
+    window.SankalpVibeInflight?.begin({
       conversationId,
       text: message,
       hadAttachments: sentAttachments.length > 0
@@ -423,7 +423,7 @@
       }
 
       store.setConversationId(result.conversationId);
-      window.IndooneInflight?.finish();
+      window.SankalpVibeInflight?.finish();
 
       // A reply that is missing or empty is not an answer. Without this the thread got a
       // bubble with nothing in it - or the word "undefined" - and no way to tell it apart from
@@ -464,12 +464,12 @@
         // otherwise, and the next page load found it and put the message the person had
         // already sent - and then stopped - back into the composer with a "Message restored"
         // toast, as though it had never gone out.
-        window.IndooneInflight?.finish();
+        window.SankalpVibeInflight?.finish();
         return;
       }
 
       console.error('Sankalp chat send failed:', error);
-      window.IndooneInflight?.finish();
+      window.SankalpVibeInflight?.finish();
 
       // A stream that died halfway leaves the words it managed to produce. The fallback path
       // already removes its partial bubble before retrying; this is the same rule for the path
