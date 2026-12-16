@@ -282,7 +282,17 @@
    * window.SANKALP_CONSOLE_BACKEND before this file loads; this is the default every screen
    * inherits, in one place rather than twelve.
    */
-  const BACKEND = window.SANKALP_CONSOLE_BACKEND || 'https://api.sankalp.indoworkspace.in';
+  // One place, and the same place the rest of the web uses.
+  //
+  // This defaulted to https://api.sankalp.indoworkspace.in, a host that does not resolve. So every
+  // console page - keys, usage, wallet, models, limits - failed at DNS before a request was made,
+  // and the screen showed a generic failure rather than saying the address was wrong.
+  //
+  // It reads the shared config now, and when nothing has set one it says so instead of reaching for
+  // a host that is not there. A page can still override it with SANKALP_CONSOLE_BACKEND.
+  const BACKEND = String(
+    window.SANKALP_CONSOLE_BACKEND || window.SANKALP_BACKEND || ''
+  ).replace(/\/+$/, '');
 
   /**
    * A write. There is exactly one of these on purpose: every write goes to the backend,
@@ -291,7 +301,10 @@
   function post(path, body) {
     if (!BACKEND) {
       return Promise.reject(
-        new Error('The API is not deployed yet. Keys will be creatable once the gateway is live.')
+        new Error(
+          'This console does not know where the API is. Set window.SANKALP_BACKEND (see config.js) ' +
+          'to the backend address.'
+        )
       );
     }
     const user = currentUser();
