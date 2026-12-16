@@ -389,13 +389,13 @@
   });
 
   async function loadFirebaseAccounts() {
-    if (!window.IndooneCloudAccounts?.load) {
+    if (!window.SankalpVibeCloudAccounts?.load) {
       throw new Error(
         'Firebase account storage is unavailable.'
       );
     }
 
-    return window.IndooneCloudAccounts.load();
+    return window.SankalpVibeCloudAccounts.load();
   }
 
   window.loadFirebaseAccounts = loadFirebaseAccounts;

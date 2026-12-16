@@ -3,7 +3,7 @@
  *
  * Everything around this was already here and only the drawing was missing: the section is in
  * index.html (#content), style.css carries the card, the icon tile, the code, the timer ring and
- * the star, IndooneCloudAccounts fills window.indooneState.accounts, and IndooneTotpController
+ * the star, SankalpVibeCloudAccounts fills window.indooneState.accounts, and IndooneTotpController
  * keeps account.code and account.seconds up to date. Both home.js and the search screen call
  * renderAccounts() and refreshAccountCodes(), and IndooneTotpController.refreshAll() calls
  * renderAccounts() once a second - none of which existed, so the calls either did nothing or
@@ -131,7 +131,7 @@
     account.favorite = !before;
 
     try {
-      await window.IndooneCloudAccounts?.save?.(account);
+      await window.SankalpVibeCloudAccounts?.save?.(account);
     } catch (error) {
       account.favorite = before;
       console.warn('Sankalp: favourite could not be saved', error);

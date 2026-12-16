@@ -1,6 +1,6 @@
 window.initMenuTrash = async function () {
   const modal = document.getElementById('modal');
-  const cloud = window.IndooneCloudAccounts;
+  const cloud = window.SankalpVibeCloudAccounts;
 
   const escapeHtml = value => String(value ?? '')
     .replace(/&/g, '&amp;')

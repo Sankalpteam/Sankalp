@@ -176,7 +176,7 @@
         updatedAt: Date.now()
       };
 
-      await window.IndooneCloudAccounts?.save?.(saved);
+      await window.SankalpVibeCloudAccounts?.save?.(saved);
       account.favorite = next;
       renderAccounts();
       toast(
@@ -203,7 +203,7 @@
     }
 
     try {
-      await window.IndooneCloudAccounts?.remove?.(id);
+      await window.SankalpVibeCloudAccounts?.remove?.(id);
 
       window.indooneState.accounts =
         window.indooneState.accounts.filter(

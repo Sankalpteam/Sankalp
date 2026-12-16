@@ -2,8 +2,8 @@ window.showFavorites = async function () {
   closeModal?.();
 
   try {
-    if (window.IndooneCloudAccounts?.load) {
-      await window.IndooneCloudAccounts.load();
+    if (window.SankalpVibeCloudAccounts?.load) {
+      await window.SankalpVibeCloudAccounts.load();
     }
 
     const favorites = (

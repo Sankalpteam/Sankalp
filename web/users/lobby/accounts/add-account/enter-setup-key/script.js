@@ -70,7 +70,7 @@
       return;
     }
 
-    if (!window.IndooneCloudAccounts) {
+    if (!window.SankalpVibeCloudAccounts) {
       toast('Cloud storage is unavailable');
       return;
     }
@@ -109,7 +109,7 @@
           updatedAt: Date.now()
         });
 
-        await IndooneCloudAccounts.save(account);
+        await SankalpVibeCloudAccounts.save(account);
         await IndooneTotpController.refreshAll();
         window.IndooneAddAccount?.goHome?.();
         toast('Account updated and synced');
@@ -144,7 +144,7 @@
         code: '------'
       };
 
-      await IndooneCloudAccounts.save(account);
+      await SankalpVibeCloudAccounts.save(account);
       indooneState.accounts.push(account);
       await IndooneTotpController.refreshAll();
       window.IndooneAddAccount?.goHome?.();

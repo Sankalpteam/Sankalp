@@ -15,7 +15,7 @@ window.initMenuFavorites = async function () {
   }
 
   try {
-    const cloud = window.IndooneCloudAccounts;
+    const cloud = window.SankalpVibeCloudAccounts;
 
     if (!cloud?.load) {
       throw new Error('Account storage is unavailable.');

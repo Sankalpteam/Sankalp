@@ -87,7 +87,7 @@
   async function ensureAccountsLoaded() {
     if (
       !homeView ||
-      !window.IndooneCloudAccounts?.load
+      !window.SankalpVibeCloudAccounts?.load
     ) return false;
 
     if (
@@ -102,7 +102,7 @@
 
     accountLoadPromise = (async () => {
       try {
-        await window.IndooneCloudAccounts.load();
+        await window.SankalpVibeCloudAccounts.load();
 
         if (typeof renderAccounts === 'function') {
           renderAccounts();
