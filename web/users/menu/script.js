@@ -490,7 +490,7 @@
       window.IndooneMessages?.stopSpeaking?.();
       window.SankalpVibeChatStore?.clear?.();
       window.showHome?.();
-      window.IndooneChatHome?.refresh?.();
+      window.SankalpVibeChatHome?.refresh?.();
       return;
     }
 

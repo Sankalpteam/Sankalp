@@ -60,7 +60,7 @@
 
     if (!pending.length) {
       host.setAttribute('hidden', '');
-      window.IndooneChatHome?.syncComposer?.();
+      window.SankalpVibeChatHome?.syncComposer?.();
       return;
     }
 
@@ -115,7 +115,7 @@
       host.appendChild(wrap);
     });
 
-    window.IndooneChatHome?.syncComposer?.();
+    window.SankalpVibeChatHome?.syncComposer?.();
   }
 
   function attach(file) {
@@ -196,7 +196,7 @@
       spinner.hidden = !busy;
     }
 
-    window.IndooneChatHome?.syncComposer?.();
+    window.SankalpVibeChatHome?.syncComposer?.();
   }
 
   // The text node of the last reply on screen, so a streaming answer can be written into it
@@ -515,7 +515,7 @@
         const messages = store.getMessages();
         document.getElementById('chatWelcome')?.toggleAttribute('hidden', messages.length > 0);
         window.IndooneChatScroll?.toBottom?.();
-        window.IndooneChatHome?.syncComposer?.();
+        window.SankalpVibeChatHome?.syncComposer?.();
       }
     }
   }

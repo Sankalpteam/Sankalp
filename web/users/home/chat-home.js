@@ -231,7 +231,7 @@
       console.warn('Sankalp chat could not be opened:', error);
     }
 
-    window.IndooneChatHome?.refresh?.();
+    window.SankalpVibeChatHome?.refresh?.();
   }
 
   // "Pick up where you left off" - the two most recent conversations, read
@@ -469,7 +469,7 @@
     syncComposer();
   }
 
-  window.IndooneChatHome = { init, refresh, syncComposer, scrollToBottom };
+  window.SankalpVibeChatHome = { init, refresh, syncComposer, scrollToBottom };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => { void init(); }, { once: true });
@@ -481,4 +481,4 @@
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
 window.SankalpChatScroll = window.IndooneChatScroll;
-window.SankalpChatHome = window.IndooneChatHome;
+window.SankalpChatHome = window.SankalpVibeChatHome;

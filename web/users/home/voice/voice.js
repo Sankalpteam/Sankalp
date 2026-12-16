@@ -34,7 +34,7 @@
       node.hidden = !listening;
     }
 
-    window.IndooneChatHome?.syncComposer?.();
+    window.SankalpVibeChatHome?.syncComposer?.();
   }
 
   function stop() {

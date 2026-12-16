@@ -91,7 +91,7 @@ window.initMenuChatHistory = function () {
       // longer exists and sent with its id, so the assistant answers the deleted question.
       if (window.SankalpVibeChatStore?.getConversationId?.() === id) {
         window.SankalpVibeChatStore?.clear?.();
-        window.IndooneChatHome?.refresh?.();
+        window.SankalpVibeChatHome?.refresh?.();
       }
 
       await load();

@@ -93,8 +93,8 @@ window.showHome = function ({ remember = true } = {}) {
 
   document.getElementById('homeNav')?.classList.add('active');
 
-  window.IndooneChatHome?.init?.();
-  window.IndooneChatHome?.refresh?.();
+  window.SankalpVibeChatHome?.init?.();
+  window.SankalpVibeChatHome?.refresh?.();
 };
 
 window.toast = function (message) {
