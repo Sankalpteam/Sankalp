@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="en" class="booting" data-build="20261216a">
 <head>
+  <style>
+    /* Nothing is painted until the session has been looked at.
+       display:none, not visibility:hidden: a fixed overlay that sets its own visibility:visible
+       is drawn straight through a hidden body, which is why the sign-in screen still flashed.
+       Inline, because a rule in the external stylesheet only applies after that file downloads -
+       by which time the first paint has already happened. */
+    html.booting body {
+      display: none !important;
+    }
+  </style>
+
   <meta charset="UTF-8" />
   <meta
     name="viewport"

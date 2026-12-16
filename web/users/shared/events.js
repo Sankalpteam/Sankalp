@@ -13,9 +13,12 @@
 
   // If the session never answers, show the page anyway. A screen that stays blank because a listener
   // did not fire is worse than the flash this was added to remove.
-  window.__sankalpBootWatchdog = window.setTimeout(function () {
+  function revealPage() {
     document.documentElement.classList.remove('booting');
-  }, 4000);
+    window.clearTimeout(window.__sankalpBootWatchdog);
+  }
+
+  window.__sankalpBootWatchdog = window.setTimeout(revealPage, 4000);
 
   function authUid() {
     for (const key of AUTH_KEYS) {
@@ -443,15 +446,13 @@
 
         clearAuthKeys();
         renderLoginNow();
+        // After, not before: revealing first paints whatever is in the DOM, which is the sign-in
+        // screen the person should never have seen.
+        revealPage();
         return;
       }
 
       authStateResolved = true;
-
-      // The page was hidden while the session was being looked at; it can be shown now that there
-      // is an answer, signed in or not.
-      document.documentElement.classList.remove('booting');
-      window.clearTimeout(window.__sankalpBootWatchdog);
 
       // Nothing else closes the sign-in screen on this path. firebase-auth-otp
       // closes it, but a session that is simply restored never went through the
@@ -467,6 +468,9 @@
         );
 
         renderLoginNow();
+        // After, not before: revealing first paints whatever is in the DOM, which is the sign-in
+        // screen the person should never have seen.
+        revealPage();
         return;
       }
 
@@ -490,9 +494,12 @@
       if (typeof startDemoTimers === 'function') {
         startDemoTimers();
       }
+
+      revealPage();
     } catch (error) {
       console.error('Sankalp auth gate error:', error);
       renderLoginNow();
+      revealPage();
     } finally {
       authGateRunning = false;
       markAuthReady();
