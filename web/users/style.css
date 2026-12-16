@@ -1501,3 +1501,11 @@ html, body { height: 100%; }
 .chat-rename-dialog[hidden] {
   display: none;
 }
+
+/* Nothing is shown until the session has been looked at.
+   A normal reload paints the page before Firebase has restored anything, so the sign-in screen
+   appears for a moment and is then replaced by the app the person was already in. It reads as being
+   signed out and signed back in on every refresh. */
+html.booting body {
+  visibility: hidden;
+}
