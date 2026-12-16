@@ -298,7 +298,7 @@
     const thinkingShownAt = Date.now();
     const THINKING_MIN_MS = 900;
 
-    void window.IndooneCloudChat
+    void window.SankalpVibeCloudChat
       ?.appendMessage?.(conversationId, 'user', text || message)
       .catch(error => console.warn('Sankalp chat save failed:', error));
 
@@ -455,7 +455,7 @@
         paint(null);
       }
 
-      void window.IndooneCloudChat
+      void window.SankalpVibeCloudChat
         ?.appendMessage?.(result.conversationId, 'assistant', result.reply)
         .catch(error => console.warn('Sankalp chat save failed:', error));
     } catch (error) {

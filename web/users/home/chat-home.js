@@ -214,7 +214,7 @@
 
   async function openResume(conversationId) {
     try {
-      const conversation = await window.IndooneCloudChat?.loadConversation?.(
+      const conversation = await window.SankalpVibeCloudChat?.loadConversation?.(
         conversationId
       );
 
@@ -235,7 +235,7 @@
   }
 
   // "Pick up where you left off" - the two most recent conversations, read
-  // through the same list Chat History uses (IndooneCloudChat
+  // through the same list Chat History uses (SankalpVibeCloudChat
   // .listConversations, the web counterpart of the app's loadConversations).
   async function loadResume() {
     const wrap = document.getElementById('welcomeResume');
@@ -248,7 +248,7 @@
     let chats = [];
 
     try {
-      chats = (await window.IndooneCloudChat?.listConversations?.(5)) || [];
+      chats = (await window.SankalpVibeCloudChat?.listConversations?.(5)) || [];
     } catch (error) {
       chats = [];
     }

@@ -54,9 +54,9 @@
     messages = [];
     if (!signedIn()) return;
 
-    if (signedIn() && window.IndooneCloudChat?.loadLatest) {
+    if (signedIn() && window.SankalpVibeCloudChat?.loadLatest) {
       try {
-        const conversation = await window.IndooneCloudChat.loadLatest();
+        const conversation = await window.SankalpVibeCloudChat.loadLatest();
 
         if (conversation) {
           conversationId = conversation.id;

@@ -120,7 +120,7 @@
     // The account's own copy is what Chat History lists, so it is renamed too. A failure here
     // must not undo the rename that already succeeded on the backend.
     try {
-      await window.IndooneCloudChat?.renameConversation?.(thread, value);
+      await window.SankalpVibeCloudChat?.renameConversation?.(thread, value);
     } catch (error) {
       console.warn('Sankalp chat title was not saved to the account:', error);
     }

@@ -62,7 +62,7 @@ window.initMenuChatHistory = function () {
     window.closeModal?.();
 
     try {
-      const conversation = await window.IndooneCloudChat?.loadConversation?.(id);
+      const conversation = await window.SankalpVibeCloudChat?.loadConversation?.(id);
 
       if (conversation) {
         window.SankalpVibeChatStore?.setConversationId?.(id);
@@ -84,7 +84,7 @@ window.initMenuChatHistory = function () {
     try {
       // deleteConversation drops the conversation, its messages and the index -
       // the whole of it, which is what the app's delete does.
-      await window.IndooneCloudChat?.deleteConversation?.(id);
+      await window.SankalpVibeCloudChat?.deleteConversation?.(id);
 
       // If the conversation being deleted is the one the chat screen is holding, the screen
       // has to let go of it. Without this the next message is appended to a thread that no
@@ -186,7 +186,7 @@ window.initMenuChatHistory = function () {
     try {
       // listConversations is the counterpart of the app's loadConversations: it
       // carries the title and the size, which listChats never did.
-      const chats = (await window.IndooneCloudChat?.listConversations?.()) || [];
+      const chats = (await window.SankalpVibeCloudChat?.listConversations?.()) || [];
 
       if (list) {
         list.textContent = '';
