@@ -2,7 +2,41 @@ window.initMenuProfile = function () {
   const form = document.getElementById('menuProfileForm');
   const name = document.getElementById('menuProfileName');
   const nickname = document.getElementById('menuProfileNickname');
+  // Where the chosen language lives. The same key the voice screen reads when it opens a session,
+  // so what is set here is what the AI is told - through the token, not through a guess.
+  const LANGUAGE_KEY = 'sankalp_default_language';
+  const LANGUAGE_DEFAULT = 'en-IN';
+
+  const LANGUAGE_NAMES = {
+    'en-IN': 'English',
+    'kn-IN': '\u0c95\u0ca8\u0ccd\u0ca8\u0ca1',
+    'hi-IN': '\u0939\u093f\u0928\u094d\u0926\u0940',
+    'te-IN': '\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41',
+    'ta-IN': '\u0ba4\u0bae\u0bbf\u0bb4\u0bcd',
+    'ml-IN': '\u0d2e\u0d32\u0d2f\u0d3e\u0d33\u0d02',
+    'mr-IN': '\u092e\u0930\u093e\u0920\u0940',
+    'bn-IN': '\u09ac\u09be\u0982\u09b2\u09be',
+    'gu-IN': '\u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0',
+    'pa-IN': '\u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40',
+    'or-IN': '\u0b13\u0b21\u0b3c\u0b3f\u0b06',
+  };
+
+  function storedLanguage() {
+    try {
+      return localStorage.getItem(LANGUAGE_KEY) || LANGUAGE_DEFAULT;
+    } catch (error) {
+      return LANGUAGE_DEFAULT;
+    }
+  }
+
+  function storeLanguage(value) {
+    try {
+      localStorage.setItem(LANGUAGE_KEY, value || LANGUAGE_DEFAULT);
+    } catch (error) {}
+  }
+
   const profession = document.getElementById('menuProfileProfession');
+  const language = document.getElementById('menuProfileLanguage');
   const status = document.getElementById('menuProfileStatus');
   const details = document.getElementById('menuProfileDetails');
   const initials = document.getElementById('menuProfileInitials');
@@ -15,6 +49,7 @@ window.initMenuProfile = function () {
   const nameValue = document.getElementById('menuProfileNameValue');
   const nicknameValue = document.getElementById('menuProfileNicknameValue');
   const professionValue = document.getElementById('menuProfileProfessionValue');
+  const languageValue = document.getElementById('menuProfileLanguageValue');
 
   let editing = false;
 
@@ -57,9 +92,15 @@ window.initMenuProfile = function () {
     if (nicknameValue) nicknameValue.textContent = String(profile.nickname || '').trim() || 'Not set';
     if (professionValue) professionValue.textContent = String(profile.profession || '').trim() || 'Not set';
 
+    // The language Sankalp Vibe greets in. Stored on the device under the key the voice screen
+    // reads, because that is where the session picks it up to send with the token.
+    const spoken = storedLanguage();
+    if (languageValue) languageValue.textContent = LANGUAGE_NAMES[spoken] || 'English';
+
     if (name) name.value = profile.name || '';
     if (nickname) nickname.value = profile.nickname || '';
     if (profession) profession.value = profile.profession || '';
+    if (language) language.value = storedLanguage();
   }
 
   function setEditing(next) {
@@ -122,8 +163,14 @@ window.initMenuProfile = function () {
       await window.SankalpVibeUserData.updateProfile({
         name: name?.value || '',
         nickname: nickname?.value || '',
-        profession: profession?.value || ''
+        profession: profession?.value || '',
+        language: language?.value || LANGUAGE_DEFAULT
       });
+
+      // Written to the device as well as the profile: the voice session reads it from here to send
+      // with the token, so the AI is told the language rather than left to infer it.
+      storeLanguage(language?.value);
+
       setEditing(false);
       await load();
       setStatus('Profile saved.', 'ok');
