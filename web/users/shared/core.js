@@ -2,7 +2,11 @@ const overlay = document.getElementById('overlay');
 const modal = document.getElementById('modal');
 
 window.SankalpVibePageState = window.SankalpVibePageState || {
-  key: 'indoone_current_page',
+  // The current page is sessionStorage - per tab, gone when the tab closes - so the old name is
+  // read as a fallback and the new one is written. The worst case is a tab that reloads once and
+  // lands on home instead of where it was.
+  key: 'sankalp_current_page',
+  legacyKey: 'indoone_current_page',
 
   set(page) {
     try {
@@ -15,7 +19,11 @@ window.SankalpVibePageState = window.SankalpVibePageState || {
 
   get() {
     try {
-      return sessionStorage.getItem(this.key) || '';
+      return (
+        sessionStorage.getItem(this.key) ||
+        sessionStorage.getItem(this.legacyKey) ||
+        ''
+      );
     } catch (_) {
       return '';
     }

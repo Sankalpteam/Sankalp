@@ -1,5 +1,12 @@
 window.SankalpVibePersistence = (() => {
-  const PIN_KEY = 'indoone.app.lock.pin.v1';
+  // The app-lock PIN, under the new name, with the old one still written and still read.
+  //
+  // Renaming this outright would lose the PIN of every user who has an app lock: their browser
+  // holds the old key, the code would look for the new one, find nothing and ask them to set it up
+  // again - or worse, not lock at all. So it is written to both, read from either, and removed from
+  // both. The old name goes only when nothing in the wild can still hold it.
+  const PIN_KEY = 'sankalp.app.lock.pin.v1';
+  const LEGACY_PIN_KEY = 'indoone.app.lock.pin.v1';
   let unlocked = false;
 
   const encoder = new TextEncoder();
@@ -33,20 +40,22 @@ window.SankalpVibePersistence = (() => {
     const salt = bytesToHex(saltBytes);
     const hash = await hashPin(pin, salt);
 
-    localStorage.setItem(
-      PIN_KEY,
-      JSON.stringify({
-        v: 1,
-        salt,
-        hash
-      })
-    );
+    const record = JSON.stringify({
+      v: 1,
+      salt,
+      hash
+    });
+
+    localStorage.setItem(PIN_KEY, record);
+    localStorage.setItem(LEGACY_PIN_KEY, record);
 
     unlocked = true;
   }
 
   async function unlock(pin) {
-    const raw = localStorage.getItem(PIN_KEY);
+    const raw =
+      localStorage.getItem(PIN_KEY) ||
+      localStorage.getItem(LEGACY_PIN_KEY);
 
     if (!raw) {
       return false;
@@ -103,6 +112,7 @@ window.SankalpVibePersistence = (() => {
     persistCurrent,
     clear: () => {
       localStorage.removeItem(PIN_KEY);
+      localStorage.removeItem(LEGACY_PIN_KEY);
       unlocked = false;
       SankalpVibeSecureSession.lock();
     },
