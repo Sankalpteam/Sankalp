@@ -18,7 +18,7 @@
     const messages = window.SankalpVibeChatStore?.getMessages?.() || [];
     const welcome = document.getElementById('chatWelcome');
 
-    window.IndooneMessages?.render(document.getElementById('chatList'), messages, activity ?? null);
+    window.SankalpVibeMessages?.render(document.getElementById('chatList'), messages, activity ?? null);
     welcome?.toggleAttribute('hidden', messages.length > 0);
     // A redraw, not a reply arriving: the bottom is where the newest thing is.
     window.IndooneChatScroll?.toBottom?.({ force: true });
@@ -132,7 +132,7 @@
       : 8 * 1024 * 1024;
 
     if (file.size > limit) {
-      window.IndooneMessages?.render(
+      window.SankalpVibeMessages?.render(
         document.getElementById('chatList'),
         [
           ...(window.SankalpVibeChatStore?.getMessages?.() || []),
@@ -150,7 +150,7 @@
     }
 
     if (pending.length >= MAX_ATTACHMENTS) {
-      window.IndooneMessages?.render(
+      window.SankalpVibeMessages?.render(
         document.getElementById('chatList'),
         [
           ...(window.SankalpVibeChatStore?.getMessages?.() || []),

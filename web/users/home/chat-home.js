@@ -289,7 +289,7 @@
     const welcome = document.getElementById('chatWelcome');
     const messages = store ? store.getMessages() : [];
 
-    window.IndooneMessages?.render(list, messages, null);
+    window.SankalpVibeMessages?.render(list, messages, null);
     welcome?.toggleAttribute('hidden', messages.length > 0);
     // A whole thread painted at once: opening a conversation lands on the newest message.
     scrollToBottom({ force: true });

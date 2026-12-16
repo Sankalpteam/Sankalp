@@ -358,7 +358,7 @@
     closeDrawer();
 
     // A reply being read aloud belongs to the conversation that is leaving the screen.
-    window.IndooneMessages?.stopSpeaking?.();
+    window.SankalpVibeMessages?.stopSpeaking?.();
 
     // a menu page opening another keeps the one underneath, so back returns to it
     const open = document.getElementById('modal');
@@ -487,7 +487,7 @@
 
     if (action === 'new-chat') {
       closeDrawer();
-      window.IndooneMessages?.stopSpeaking?.();
+      window.SankalpVibeMessages?.stopSpeaking?.();
       window.SankalpVibeChatStore?.clear?.();
       window.showHome?.();
       window.SankalpVibeChatHome?.refresh?.();

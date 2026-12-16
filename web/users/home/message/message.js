@@ -781,7 +781,7 @@
     }
   }
 
-  window.IndooneMessages = {
+  window.SankalpVibeMessages = {
     render,
     // Reading a reply out loud outlives the row it was started from. Anything that takes the
     // conversation off the screen has to be able to stop it, or the voice carries on over
@@ -792,4 +792,4 @@
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpMessages = window.IndooneMessages;
+window.SankalpMessages = window.SankalpVibeMessages;
