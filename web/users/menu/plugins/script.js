@@ -126,7 +126,7 @@
     return call(`${provider.status}?user_id=${id}`);
   }
 
-  window.IndoonePlugins = { PROVIDERS, call, statusOf, userId, baseUrl: backendBase() };
+  window.SankalpVibePlugins = { PROVIDERS, call, statusOf, userId, baseUrl: backendBase() };
 })();
 
 // The providers' own marks. GitHub and Zoho Mail are brand marks with their own
@@ -190,7 +190,7 @@ window.initMenuPlugins = function () {
 
   // one piece of state per provider, exactly as the app keeps it
   const state = {};
-  window.IndoonePlugins.PROVIDERS.forEach(provider => {
+  window.SankalpVibePlugins.PROVIDERS.forEach(provider => {
     state[provider.id] = { connected: null, account: '', healthy: false };
   });
 
@@ -365,7 +365,7 @@ window.initMenuPlugins = function () {
   function draw() {
     if (!host) return;
     host.textContent = '';
-    window.IndoonePlugins.PROVIDERS.forEach(provider => host.appendChild(row(provider)));
+    window.SankalpVibePlugins.PROVIDERS.forEach(provider => host.appendChild(row(provider)));
 
     if (githubLine) {
       const github = state.github;
@@ -421,7 +421,7 @@ window.initMenuPlugins = function () {
 
     let firstProblem = '';
 
-    await Promise.all(window.IndoonePlugins.PROVIDERS.map(async provider => {
+    await Promise.all(window.SankalpVibePlugins.PROVIDERS.map(async provider => {
       const entry = state[provider.id];
 
       if (provider.available === false) {
@@ -431,7 +431,7 @@ window.initMenuPlugins = function () {
       }
 
       try {
-        const answer = await window.IndoonePlugins.statusOf(provider);
+        const answer = await window.SankalpVibePlugins.statusOf(provider);
         entry.connected = Boolean(answer?.connected || answer?.authorized);
         entry.healthy = true;
         entry.account = '';
@@ -444,17 +444,17 @@ window.initMenuPlugins = function () {
         // connected: what is the account called, and is it still healthy.
         // The status answer carries neither.
         if (provider.probe) {
-          const probe = await window.IndoonePlugins.call(provider.probe, {
+          const probe = await window.SankalpVibePlugins.call(provider.probe, {
             method: 'POST',
-            body: JSON.stringify({ user_id: window.IndoonePlugins.userId() })
+            body: JSON.stringify({ user_id: window.SankalpVibePlugins.userId() })
           });
 
           entry.account = String(at(probe, provider.addressPath) || '');
           entry.healthy = at(probe, provider.healthPath) !== false;
         } else if (provider.accounts) {
-          const list = await window.IndoonePlugins.call(provider.accounts, {
+          const list = await window.SankalpVibePlugins.call(provider.accounts, {
             method: 'POST',
-            body: JSON.stringify({ user_id: window.IndoonePlugins.userId() })
+            body: JSON.stringify({ user_id: window.SankalpVibePlugins.userId() })
           });
 
           entry.account = String(at(list, provider.addressPath) || '');
@@ -471,10 +471,10 @@ window.initMenuPlugins = function () {
 
     // When nothing could be asked, the problem is between this page and the server - not three
     // integrations that do not exist. Say that once, at the top, with the one action that helps.
-    const failed = window.IndoonePlugins.PROVIDERS.filter(provider =>
+    const failed = window.SankalpVibePlugins.PROVIDERS.filter(provider =>
       provider.available !== false && state[provider.id].connected === null
     ).length;
-    const asked = window.IndoonePlugins.PROVIDERS.filter(provider => provider.available !== false).length;
+    const asked = window.SankalpVibePlugins.PROVIDERS.filter(provider => provider.available !== false).length;
 
     if (failed && failed === asked) {
       setStatus('Sankalp could not reach its server, so the connection states are unknown. Check your connection, then Retry.', true);
@@ -502,7 +502,7 @@ window.initMenuPlugins = function () {
     draw();
 
     try {
-      await window.IndoonePlugins.call(provider.disconnect, { method: 'POST', body: JSON.stringify({}) });
+      await window.SankalpVibePlugins.call(provider.disconnect, { method: 'POST', body: JSON.stringify({}) });
       state[provider.id].connected = false;
       state[provider.id].account = '';
       state[provider.id].healthy = false;
@@ -526,7 +526,7 @@ window.initMenuPlugins = function () {
       if (provider.config) {
         // Gmail: the app reads the Google client id with a GET and then signs
         // in with Google on the device, which a browser page cannot do.
-        const config = await window.IndoonePlugins.call(provider.config, { method: 'GET' });
+        const config = await window.SankalpVibePlugins.call(provider.config, { method: 'GET' });
         const clientId = String(config?.server_client_id || '');
 
         setStatus(clientId
@@ -535,15 +535,15 @@ window.initMenuPlugins = function () {
         return;
       }
 
-      const body = { user_id: window.IndoonePlugins.userId() };
+      const body = { user_id: window.SankalpVibePlugins.userId() };
 
       // GitHubPluginApi.startConnection sends the backend's own callback too,
       // and the route refuses the call without it
       if (provider.callbackPath) {
-        body.redirect_uri = `${window.IndoonePlugins.baseUrl}${provider.callbackPath}`;
+        body.redirect_uri = `${window.SankalpVibePlugins.baseUrl}${provider.callbackPath}`;
       }
 
-      const answer = await window.IndoonePlugins.call(provider.connect, {
+      const answer = await window.SankalpVibePlugins.call(provider.connect, {
         method: 'POST',
         body: JSON.stringify(body)
       });
@@ -573,5 +573,5 @@ window.initMenuPlugins = function () {
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpPlugins = window.IndoonePlugins;
+window.SankalpPlugins = window.SankalpVibePlugins;
 window.SankalpPluginMarks = window.IndoonePluginMarks;
