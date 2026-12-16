@@ -125,12 +125,16 @@ window.initMenuProfile = function () {
     }
   }
 
-  // The account's own email, which the hero shows under the name.
-  const account = window.SankalpVibeFirebase?.auth?.currentUser;
-
-  if (email) {
-    // The account's own email. With none it keeps the line the screen had.
-    email.textContent = account?.email || 'Your Sankalp profile';
+  // The account, read when it exists rather than when this file happens to run.
+  //
+  // Everything below used to read currentUser at script time. On a fresh page load that is null -
+  // the session is restored a moment later - so the screen painted "Sankalp User", the fields stayed
+  // empty, and load() failed with "Please sign in again" for someone who was signed in. Opening the
+  // Profile section afterwards worked, because by then the session had arrived.
+  function paintAccount() {
+    const account = window.SankalpVibeFirebase?.auth?.currentUser;
+    if (email) email.textContent = account?.email || 'Your Sankalp profile';
+    return account;
   }
 
   editButton?.addEventListener('click', () => {
@@ -184,5 +188,18 @@ window.initMenuProfile = function () {
   });
 
   setEditing(false);
+
+  // Paint what can be painted now, then again when the session arrives - which is the moment the
+  // profile can actually be read. Reading currentUser at script time is what painted "Sankalp User"
+  // over a real profile and answered "Please sign in again" to someone who was signed in.
+  paintAccount();
   void load();
+
+  const authState = window.SankalpVibeFirebase?.auth;
+  if (authState && typeof authState.onAuthStateChanged === 'function') {
+    authState.onAuthStateChanged(function (user) {
+      paintAccount();
+      if (user) void load();
+    });
+  }
 };
