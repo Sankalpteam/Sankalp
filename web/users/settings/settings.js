@@ -228,7 +228,7 @@
 
   window.showSettings = function ({ remember = true } = {}) {
     if (remember) {
-      window.IndoonePageState?.set('settings');
+      window.SankalpVibePageState?.set('settings');
     }
 
     closeModal?.();

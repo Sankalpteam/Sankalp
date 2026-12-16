@@ -1,7 +1,7 @@
 const overlay = document.getElementById('overlay');
 const modal = document.getElementById('modal');
 
-window.IndoonePageState = window.IndoonePageState || {
+window.SankalpVibePageState = window.SankalpVibePageState || {
   key: 'indoone_current_page',
 
   set(page) {
@@ -68,7 +68,7 @@ window.closeModal = function () {
 // composer. Every page that returns to Home went through this one.
 window.showHome = function ({ remember = true } = {}) {
   if (remember) {
-    window.IndoonePageState?.set('home');
+    window.SankalpVibePageState?.set('home');
   }
 
   clearHomeSubRoute();
@@ -121,4 +121,4 @@ window.toast = function (message) {
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpPageState = window.IndoonePageState;
+window.SankalpPageState = window.SankalpVibePageState;

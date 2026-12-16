@@ -126,7 +126,7 @@
 
   function showAccounts({ remember = true } = {}) {
     if (remember) {
-      window.IndoonePageState?.set('home');
+      window.SankalpVibePageState?.set('home');
     }
 
     closeDrawer();
@@ -151,7 +151,7 @@
 
   function showSettingsPanel({ remember = true } = {}) {
     if (remember) {
-      window.IndoonePageState?.set('settings');
+      window.SankalpVibePageState?.set('settings');
     }
 
     closeDrawer();
@@ -177,7 +177,7 @@
   // Lobby carrying the active tab instead of Home.
   function showLobbyPanel({ remember = true } = {}) {
     if (remember) {
-      window.IndoonePageState?.set('lobby');
+      window.SankalpVibePageState?.set('lobby');
     }
 
     closeDrawer();
@@ -212,7 +212,7 @@
   async function restoreSavedPage() {
     const hash = window.location.hash || '';
     const savedPage =
-      window.IndoonePageState?.get?.() || 'home';
+      window.SankalpVibePageState?.get?.() || 'home';
 
     // A menu page in the address wins. This restore runs after the auth gate, which is after
     // the menu module has already reopened the page a reload was on - and its default branch
@@ -551,7 +551,7 @@
 
   // ---- which tab a reload comes back to ---------------------------------------
   //
-  // IndoonePageState was written on every tab change and read by nothing: set('settings'),
+  // SankalpVibePageState was written on every tab change and read by nothing: set('settings'),
   // set('lobby'), set('home') - and no .get() anywhere in the web tree. So the value was
   // stored, and a refresh always landed on Home.
   //
@@ -567,7 +567,7 @@
       return;
     }
 
-    const page = String(window.IndoonePageState?.get?.() || '').trim();
+    const page = String(window.SankalpVibePageState?.get?.() || '').trim();
 
     if (page === 'lobby') {
       showLobbyPanel({ remember: false });

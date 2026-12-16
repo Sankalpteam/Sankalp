@@ -199,7 +199,7 @@
       );
     }
 
-    window.IndoonePageState?.set('home');
+    window.SankalpVibePageState?.set('home');
     document
       .getElementById('addBtn')
       ?.removeAttribute('hidden');
@@ -250,7 +250,7 @@
       return;
     }
 
-    window.IndoonePageState?.set('add-account');
+    window.SankalpVibePageState?.set('add-account');
 
     if (push) {
       openAddHistory();
