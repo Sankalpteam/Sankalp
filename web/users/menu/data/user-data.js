@@ -76,7 +76,7 @@
     await userRef('chats').child(id).remove();
   }
 
-  window.IndooneUserData = {
+  window.SankalpVibeUserData = {
     readProfile,
     updateProfile,
     readMemory,
@@ -89,4 +89,4 @@
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpUserData = window.IndooneUserData;
+window.SankalpUserData = window.SankalpVibeUserData;

@@ -163,7 +163,7 @@
     let name = '';
 
     try {
-      const profile = await window.IndooneUserData?.readProfile?.();
+      const profile = await window.SankalpVibeUserData?.readProfile?.();
       name = String(profile?.name || '').trim();
     } catch (error) {
       // Not signed in, or the profile is unreachable. The greeting still works.

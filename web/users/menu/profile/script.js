@@ -76,7 +76,7 @@ window.initMenuProfile = function () {
     setStatus('Loading…');
 
     try {
-      const profile = await window.IndooneUserData.readProfile();
+      const profile = await window.SankalpVibeUserData.readProfile();
       paint(profile);
       setStatus('');
     } catch (error) {
@@ -119,7 +119,7 @@ window.initMenuProfile = function () {
     setStatus('Saving…');
 
     try {
-      await window.IndooneUserData.updateProfile({
+      await window.SankalpVibeUserData.updateProfile({
         name: name?.value || '',
         nickname: nickname?.value || '',
         profession: profession?.value || ''

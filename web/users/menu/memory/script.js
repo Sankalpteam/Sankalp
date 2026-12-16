@@ -73,7 +73,7 @@ window.initMenuMemory = function () {
 
     remove.addEventListener('click', async () => {
       try {
-        await window.IndooneUserData.deleteMemory(entryKey);
+        await window.SankalpVibeUserData.deleteMemory(entryKey);
         void load();
       } catch (error) {
         setStatus(error?.message || 'Could not delete memory.');
@@ -89,7 +89,7 @@ window.initMenuMemory = function () {
     setStatus('');
 
     try {
-      const memory = await window.IndooneUserData.readMemory();
+      const memory = await window.SankalpVibeUserData.readMemory();
       const entries = Object.keys(memory || {})
         .map(key => ({ key, value: String(memory[key]?.value || '') }))
         .filter(entry => entry.value.trim())
@@ -136,7 +136,7 @@ window.initMenuMemory = function () {
     setDialogStatus('');
 
     try {
-      await window.IndooneUserData.setMemory(key, value);
+      await window.SankalpVibeUserData.setMemory(key, value);
       closeDialog();
       await load();
     } catch (error) {
