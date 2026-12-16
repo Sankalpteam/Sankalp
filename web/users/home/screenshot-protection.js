@@ -69,7 +69,7 @@
     sync();
   }
 
-  window.IndooneHomeScreenshot = {
+  window.SankalpVibeHomeScreenshot = {
     sync
   };
 
@@ -86,4 +86,4 @@
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
 // cached script of the previous version keeps working while the callers move across.
-window.SankalpHomeScreenshot = window.IndooneHomeScreenshot;
+window.SankalpHomeScreenshot = window.SankalpVibeHomeScreenshot;

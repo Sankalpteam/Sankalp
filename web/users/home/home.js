@@ -48,18 +48,18 @@
     window.addEventListener('popstate', handleHistory);
     window.addEventListener('pageshow', () => {
       void ensureAccountsLoaded();
-      window.IndooneHomeScreenshot?.sync?.();
+      window.SankalpVibeHomeScreenshot?.sync?.();
     });
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) {
         void ensureAccountsLoaded();
-        window.IndooneHomeScreenshot?.sync?.();
+        window.SankalpVibeHomeScreenshot?.sync?.();
       }
     });
   }
 
   function loadScreenshotFeature() {
-    if (window.IndooneHomeScreenshot?.sync) {
+    if (window.SankalpVibeHomeScreenshot?.sync) {
       return Promise.resolve();
     }
 
@@ -216,7 +216,7 @@
     void ensureAccountsLoaded();
 
     void loadScreenshotFeature()
-      .then(() => window.IndooneHomeScreenshot?.sync?.())
+      .then(() => window.SankalpVibeHomeScreenshot?.sync?.())
       .catch(() => {});
   }
 
@@ -262,7 +262,7 @@
       .getElementById('addBtn')
       ?.setAttribute('hidden', '');
     document.body.classList.add('home-subpage-open');
-    window.IndooneHomeScreenshot?.sync?.();
+    window.SankalpVibeHomeScreenshot?.sync?.();
 
     try {
       await loadAddFeature();
@@ -317,7 +317,7 @@
     setupViews();
 
     void loadScreenshotFeature()
-      .then(() => window.IndooneHomeScreenshot?.sync?.())
+      .then(() => window.SankalpVibeHomeScreenshot?.sync?.())
       .catch(error => {
         console.warn(
           'Sankalp Home screenshot protection unavailable:',
