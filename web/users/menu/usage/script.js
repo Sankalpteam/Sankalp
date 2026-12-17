@@ -1,6 +1,5 @@
 window.initMenuUsage = function () {
-  const usedNode = document.getElementById('usageUsed');
-  const limitNode = document.getElementById('usageLimit');
+  const percentNode = document.getElementById('usagePercent');
   const resetNode = document.getElementById('usageReset');
   const barNode = document.getElementById('usageBar');
   const planNode = document.getElementById('usagePlan');
@@ -31,12 +30,14 @@ window.initMenuUsage = function () {
     const used = Number(data.used) || 0;
     const limit = Number(data.limit) || 0;
 
-    if (usedNode) usedNode.textContent = String(used);
-    if (limitNode) limitNode.textContent = String(limit);
+    // A share, not a score. "25 of 50" invites the question of whether fifty is a lot; a percentage
+    // answers the only thing a person wants to know - how much of this window is gone.
+    const share = limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 0;
+
+    if (percentNode) percentNode.textContent = String(share);
     if (planNode) planNode.textContent = String(data.plan || 'Free');
 
     if (barNode) {
-      const share = limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 0;
       barNode.style.width = share + '%';
       barNode.classList.toggle('is-full', limit > 0 && used >= limit);
     }
@@ -97,8 +98,7 @@ window.initMenuUsage = function () {
       // Nothing invented: an empty bar with a zero would read as "you have used nothing", which is
       // a different statement from "we could not ask".
       setStatus(error && error.message ? error.message : 'Usage could not be read just now.', 'warn');
-      if (usedNode) usedNode.textContent = '—';
-      if (limitNode) limitNode.textContent = '—';
+      if (percentNode) percentNode.textContent = '—';
       if (resetNode) resetNode.textContent = '';
     }
   }
