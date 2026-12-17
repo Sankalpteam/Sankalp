@@ -328,155 +328,20 @@
   color: #5e2dd2;
 }
 
-/* Two shelves: Inbuilt and Custom. */
-.plugins-tabs {
-  display: flex;
-  gap: 6px;
-  padding: 4px;
-  margin: 0 0 16px;
-  border-radius: 14px;
-  background: #f2eef8;
-}
-
-.plugins-tab {
-  flex: 1 1 0;
-  padding: 9px 12px;
-  border: 0;
-  border-radius: 11px;
-  background: transparent;
-  color: #6e6777;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.plugins-tab.is-active {
-  background: #fff;
-  color: #5b3ea8;
-  box-shadow: 0 2px 8px #5b3fa81a;
-}
-
-.plugins-custom-intro {
-  margin: 0 0 16px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: #6e6777;
-}
-
-.plugins-field {
-  display: block;
-  margin: 0 0 12px;
-}
-
-.plugins-field > span {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #201b28;
-}
-
-.plugins-field small {
-  font-weight: 400;
-  color: #8b8496;
-}
-
-.plugins-field input {
-  width: 100%;
-  box-sizing: border-box;
+/* The Custom button, top right of the Plugins header. A plain link, not a coloured one: it opens a
+   screen, it is not the main action on the page. */
+.plugins-custom-link {
+  margin-left: auto;
+  padding: 7px 14px;
   border: 1px solid #e3dfe8;
-  border-radius: 11px;
-  padding: 10px 12px;
-  font: inherit;
-  font-size: 14px;
+  border-radius: 10px;
   color: #201b28;
-  background: #fbfaff;
-  outline: none;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  background: #fff;
 }
 
-.plugins-field input:focus {
+.plugins-custom-link:hover {
   border-color: #cdb8f5;
-  background: #fff;
-}
-
-.plugins-custom-actions {
-  margin-top: 4px;
-}
-
-.plugins-custom-save {
-  width: 100%;
-  padding: 12px;
-  border: 0;
-  border-radius: 12px;
-  background: linear-gradient(90deg, #8b6fd6, #5b3ea8);
-  color: #fff;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.plugins-custom-status {
-  margin: 10px 0 0;
-  font-size: 13px;
-  color: #6e6777;
-  min-height: 18px;
-}
-
-.plugins-custom-status.is-warn {
-  color: #b03a3a;
-}
-
-.plugins-custom-status.is-ok {
-  color: #2f7a4f;
-}
-
-.plugins-custom-list {
-  margin-top: 16px;
-  display: grid;
-  gap: 8px;
-}
-
-.plugins-custom-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 14px;
-  border: 1px solid #e3dfe8;
-  border-radius: 13px;
-  background: #fff;
-}
-
-.plugins-custom-row strong {
-  display: block;
-  font-size: 14px;
-  color: #201b28;
-}
-
-.plugins-custom-row small {
-  display: block;
-  font-size: 12px;
-  color: #8b8496;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 260px;
-}
-
-.plugins-custom-remove {
-  border: 0;
-  background: none;
-  color: #b03a3a;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.plugins-custom-empty {
-  margin: 0;
-  font-size: 13px;
-  color: #8b8496;
 }
