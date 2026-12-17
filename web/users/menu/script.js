@@ -14,7 +14,7 @@
   // plugins page went on showing a provider that had been removed weeks earlier.
   // Bumped whenever a menu feature's own script or stylesheet changes: the browser keeps the
   // old copy otherwise, and a fix can be deployed and still not be the code the page runs.
-  const ASSET_VERSION = '20261217e';
+  const ASSET_VERSION = '20261217f';
   let suppressNextUnderlyingClick = false;
 
   const featureInitializers = {
@@ -37,7 +37,6 @@
     'chat-history': 'initMenuChatHistory',
     'data-privacy': 'initMenuDataPrivacy',
     usage: 'initMenuUsage',
-    'plugins-custom': 'menu/plugins/custom',
     plugins: 'initMenuPlugins',
     update: 'initMenuUpdate',
     'change-mobile-number': 'initMenuChangeMobile',
@@ -47,6 +46,8 @@
   // Two sections moved out of the menu and into settings, and one was renamed
   // to match the app, so the action name and the folder are no longer the same.
   const featurePaths = {
+    // Inside plugins/, not beside it.
+    'plugins-custom': 'menu/plugins/custom',
     'danger-zone': 'settings/danger-zone',
     // The Delete-account screen lives INSIDE the danger-zone folder, and a nested path does not
     // inherit its parent's prefix: getFeatureBase turned 'danger-zone/delete-account' into
