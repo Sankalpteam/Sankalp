@@ -184,6 +184,19 @@ window.SankalpVibePluginMarks = {
 };
 
 window.initMenuPlugins = function () {
+  // The + Custom button is bound here, to the element, not through the drawer's data-action
+  // delegation. It lives inside this section, so the drawer's listener never saw it - and a
+  // delegated listener on document depended on this file having run and on the router existing at
+  // that moment. This depends only on the button being in the markup.
+  document.querySelector('[data-open-custom]')?.addEventListener('click', function (event) {
+    event.preventDefault();
+    if (typeof window.openMenuFeature === 'function') {
+      window.openMenuFeature('plugins-custom');
+    } else {
+      window.toast?.('The menu is still loading. Try again in a moment.');
+    }
+  });
+
   const host = document.getElementById('menuPluginsProviders');
   const statusLine = document.getElementById('menuPluginsStatus');
   const githubLine = document.getElementById('menuPluginsGithubStatus');
@@ -584,10 +597,3 @@ window.initMenuPlugins = function () {
 // cached script of the previous version keeps working while the callers move across.
 window.SankalpPlugins = window.SankalpVibePlugins;
 window.SankalpPluginMarks = window.SankalpVibePluginMarks;
-
-// The + Custom button lives inside this section, not in the drawer, so the drawer's data-action
-// listener never sees it. It calls the router itself.
-document.addEventListener('click', function (event) {
-  if (!event.target.closest('[data-open-custom]')) return;
-  window.openMenuFeature?.('plugins-custom');
-});
