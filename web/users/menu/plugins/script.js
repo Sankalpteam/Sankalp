@@ -293,7 +293,11 @@ window.initMenuPlugins = function () {
       button.classList.add('busy');
       button.innerHTML = '<span class="plugins-spinner"></span>';
     } else {
-      button.innerHTML = '<span data-app-icon="add"></span>';
+      // A pill with a word, not a floating circle. A bare plus on a card is a riddle: plus what,
+      // and does it add the app or connect it. The word is the answer, and it is smaller than the
+      // circle was.
+      button.innerHTML =
+        '<span data-app-icon="add"></span><span class="plugins-add-label">Connect</span>';
       button.addEventListener('click', () => void startAuthorization(provider));
     }
 
@@ -341,7 +345,7 @@ window.initMenuPlugins = function () {
       // Not "unavailable": the provider is available, we could not ask about it. The difference
       // matters to the person reading it - one sounds like a missing feature, the other like a
       // connection that will work in a moment.
-      note.textContent = 'Status unknown · tap + to try again';
+      note.textContent = 'Status unknown — try connecting again';
     }
 
     text.appendChild(title);

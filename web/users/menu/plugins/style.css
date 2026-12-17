@@ -137,15 +137,27 @@
 /* the 42dp violet circle that starts a connection */
 .plugins-add {
   flex: none;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 0;
-  border-radius: 50%;
-  background: #5e2dd2;
-  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 13px;
+  border: 1px solid #d9d0ee;
+  border-radius: 999px;
+  background: #fff;
+  color: #4b2f96;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
+}
+
+.plugins-add:hover {
+  border-color: #b9a6e8;
+  background: #faf7ff;
+}
+
+.plugins-add-label {
+  line-height: 1;
 }
 
 .plugins-add.busy,
@@ -354,4 +366,11 @@
   font-weight: 700;
   line-height: 1;
   color: #5b3ea8;
+}
+
+/* The line under a provider's name. It was the faintest grey in the file, which made the one
+   sentence that explains the button harder to read than the button. */
+.plugins-provider small,
+.plugins-card small {
+  color: #57505f;
 }
