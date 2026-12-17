@@ -18,6 +18,7 @@
   let suppressNextUnderlyingClick = false;
 
   const featureInitializers = {
+    'plugins-custom': 'initMenuPluginsCustom',
     favorites: 'initMenuFavorites',
     trash: 'initMenuTrash',
     security: 'initMenuSecurity',
@@ -36,7 +37,7 @@
     'chat-history': 'initMenuChatHistory',
     'data-privacy': 'initMenuDataPrivacy',
     usage: 'initMenuUsage',
-    'plugins-custom': 'initMenuPluginsCustom',
+    'plugins-custom': 'plugins/custom',
     plugins: 'initMenuPlugins',
     update: 'initMenuUpdate',
     'change-mobile-number': 'initMenuChangeMobile',
