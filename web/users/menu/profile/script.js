@@ -175,6 +175,35 @@ window.initMenuProfile = function () {
       // with the token, so the AI is told the language rather than left to infer it.
       storeLanguage(language?.value);
 
+      // And to the backend, which is where the model reads it from.
+      //
+      // This is the missing link: the profile screen saved to the account record, and the model's
+      // context is built from the backend's memory store, which nothing ever wrote to. That is why
+      // it answered "I don't know your name" for a person whose name was filled in.
+      try {
+        const user = window.SankalpVibeFirebase?.auth?.currentUser;
+        if (user) {
+          const base = String(window.SANKALP_BACKEND || '').replace(/\/+$/, '') || 'https://indooneai.duckdns.org';
+          await fetch(base + '/api/profile', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: 'Bearer ' + (await user.getIdToken()),
+            },
+            body: JSON.stringify({
+              name: name?.value || '',
+              nickname: nickname?.value || '',
+              profession: profession?.value || '',
+              default_language: language?.value || LANGUAGE_DEFAULT,
+            }),
+          });
+        }
+      } catch (error) {
+        // The account record is saved; this copy is what the model reads. Say so rather than
+        // reporting a clean save that the assistant will not see.
+        setStatus('Saved, but the assistant may not see it yet.', 'warn');
+      }
+
       setEditing(false);
       await load();
       setStatus('Profile saved.', 'ok');
