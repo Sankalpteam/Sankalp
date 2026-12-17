@@ -1,0 +1,72 @@
+/* Gmail, in the same shape as the other inbuilt connectors. */
+.gmail-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.gmail-back {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-left: -8px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #201b28;
+  cursor: pointer;
+}
+
+.gmail-back svg {
+  width: 24px;
+  height: 24px;
+}
+
+.gmail-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  color: #201b28;
+}
+
+.gmail-status {
+  font-size: 14px;
+  color: #57505f;
+  min-height: 20px;
+}
+
+.gmail-status.is-ok {
+  color: #2f7a4f;
+}
+
+.gmail-status.is-warn {
+  color: #b03a3a;
+}
+
+.gmail-note {
+  margin: 10px 0 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #6e6777;
+}
+
+.gmail-action {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e3dfe8;
+  border-radius: 12px;
+  background: #fff;
+  color: #201b28;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gmail-action:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
