@@ -164,3 +164,55 @@
   font-size: 13px;
   color: #8b8496;
 }
+
+/* What a server said it can do. Shown under its row, because "3 tools" without the names is a number
+   nobody can check. */
+.custom-tools-count {
+  color: #4b2f96 !important;
+  font-weight: 600;
+}
+
+.custom-tools {
+  margin: 8px 0 0;
+  padding: 0 0 0 16px;
+  list-style: disc;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #57505f;
+}
+
+.custom-tools li {
+  margin-bottom: 3px;
+}
+
+.custom-error {
+  color: #b03a3a !important;
+}
+
+.custom-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: none;
+}
+
+.custom-connect {
+  border: 1px solid #d9d0ee;
+  border-radius: 999px;
+  background: #fff;
+  color: #4b2f96;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.custom-connect:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.custom-row {
+  align-items: flex-start;
+}
