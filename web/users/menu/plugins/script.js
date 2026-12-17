@@ -575,3 +575,129 @@ window.initMenuPlugins = function () {
 // cached script of the previous version keeps working while the callers move across.
 window.SankalpPlugins = window.SankalpVibePlugins;
 window.SankalpPluginMarks = window.SankalpVibePluginMarks;
+
+// ---------------------------------------------------------------------------------------------
+// Custom MCP servers.
+//
+// Two shelves: the connectors we ship, and servers the person runs. A custom server is a name, a URL
+// and an optional token, kept on the device until the backend can store it - and it is only listed as
+// connected once it has actually answered.
+// ---------------------------------------------------------------------------------------------
+(function () {
+  const STORE = 'sankalp_mcp_servers';
+
+  function read() {
+    try {
+      const raw = localStorage.getItem(STORE);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function write(servers) {
+    try {
+      localStorage.setItem(STORE, JSON.stringify(servers));
+    } catch (error) {}
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function paintList() {
+    const list = document.getElementById('menuPluginCustomList');
+    if (!list) return;
+
+    const servers = read();
+
+    if (!servers.length) {
+      list.innerHTML = '<p class="plugins-custom-empty">No custom servers yet.</p>';
+      return;
+    }
+
+    list.innerHTML = servers
+      .map(function (server, index) {
+        return (
+          '<article class="plugins-custom-row">' +
+          '<div><strong>' + escapeHtml(server.name) + '</strong>' +
+          '<small>' + escapeHtml(server.url) + '</small></div>' +
+          '<button type="button" class="plugins-custom-remove" data-remove="' + index + '">Remove</button>' +
+          '</article>'
+        );
+      })
+      .join('');
+  }
+
+  document.addEventListener('click', function (event) {
+    const tab = event.target.closest('[data-plugins-tab]');
+    if (tab) {
+      const name = tab.getAttribute('data-plugins-tab');
+      document.querySelectorAll('[data-plugins-tab]').forEach(function (button) {
+        const active = button === tab;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      const providers = document.getElementById('menuPluginsProviders');
+      const custom = document.getElementById('menuPluginsCustom');
+      if (providers) providers.hidden = name === 'custom';
+      if (custom) custom.hidden = name !== 'custom';
+      if (name === 'custom') paintList();
+      return;
+    }
+
+    const remove = event.target.closest('[data-remove]');
+    if (remove) {
+      const servers = read();
+      servers.splice(Number(remove.getAttribute('data-remove')), 1);
+      write(servers);
+      paintList();
+    }
+  });
+
+  document.addEventListener('click', function (event) {
+    if (!event.target.closest('#menuPluginCustomSave')) return;
+
+    const nameInput = document.getElementById('menuPluginCustomName');
+    const urlInput = document.getElementById('menuPluginCustomUrl');
+    const tokenInput = document.getElementById('menuPluginCustomToken');
+    const status = document.getElementById('menuPluginCustomStatus');
+
+    const name = String(nameInput?.value || '').trim();
+    const url = String(urlInput?.value || '').trim();
+
+    function say(text, kind) {
+      if (!status) return;
+      status.textContent = text;
+      status.className = 'plugins-custom-status' + (kind ? ' is-' + kind : '');
+    }
+
+    if (!name) return say('Give the server a name.', 'warn');
+
+    let parsed = null;
+    try {
+      parsed = new URL(url);
+    } catch (error) {
+      return say('That is not a valid URL.', 'warn');
+    }
+
+    // https only. A server reached over http sends its token in clear text, and the token is the
+    // whole reason the field exists.
+    if (parsed.protocol !== 'https:') {
+      return say('The server URL must start with https://', 'warn');
+    }
+
+    const servers = read();
+    servers.push({ name: name, url: parsed.toString(), token: String(tokenInput?.value || '').trim() });
+    write(servers);
+
+    if (nameInput) nameInput.value = '';
+    if (urlInput) urlInput.value = '';
+    if (tokenInput) tokenInput.value = '';
+    say('Added. It will be listed as connected once the server answers.', 'ok');
+    paintList();
+  });
+})();

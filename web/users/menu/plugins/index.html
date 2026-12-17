@@ -18,10 +18,74 @@
     <h2 class="plugins-title">Plugins</h2>
   </header>
 
+  <!-- Two shelves, not one list.
+       Inbuilt is what we ship: the connectors with their own screens. Custom is a server the person
+       adds themselves - a URL and a token - which is MCP. Mixing them in one list made the built-in
+       apps look like something the user had configured. -->
+  <div class="plugins-tabs" role="tablist">
+    <button
+      type="button"
+      class="plugins-tab is-active"
+      role="tab"
+      aria-selected="true"
+      data-plugins-tab="inbuilt"
+    >
+      Inbuilt
+    </button>
+    <button
+      type="button"
+      class="plugins-tab"
+      role="tab"
+      aria-selected="false"
+      data-plugins-tab="custom"
+    >
+      Custom
+    </button>
+  </div>
+
   <div
     class="plugins-providers"
     id="menuPluginsProviders"
   ></div>
+
+  <!-- Custom: an MCP server the person runs. A name to recognise it, the endpoint, and a token if it
+       needs one. Nothing is connected until the server has actually answered, so a wrong URL says so
+       instead of appearing to work. -->
+  <section class="plugins-custom" id="menuPluginsCustom" hidden>
+    <p class="plugins-custom-intro">
+      Add a server you run. Sankalp asks it for its tools when they are needed, rather than carrying
+      them with every message.
+    </p>
+
+    <label class="plugins-field">
+      <span>Name</span>
+      <input id="menuPluginCustomName" type="text" maxlength="60" placeholder="My notes server" />
+    </label>
+
+    <label class="plugins-field">
+      <span>Server URL</span>
+      <input
+        id="menuPluginCustomUrl"
+        type="url"
+        inputmode="url"
+        placeholder="https://example.com/mcp"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </label>
+
+    <label class="plugins-field">
+      <span>Token <small>(optional)</small></span>
+      <input id="menuPluginCustomToken" type="password" autocomplete="off" placeholder="Bearer token" />
+    </label>
+
+    <div class="plugins-custom-actions">
+      <button type="button" class="plugins-custom-save" id="menuPluginCustomSave">Add server</button>
+    </div>
+
+    <p class="plugins-custom-status" id="menuPluginCustomStatus"></p>
+    <div class="plugins-custom-list" id="menuPluginCustomList"></div>
+  </section>
 
   <p
     class="plugins-github-status"
