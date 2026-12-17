@@ -946,6 +946,11 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
   <script src="../authentication/brand-alias.js"></script>
+  <!-- The backend address. Without this file window.SANKALP_BACKEND is undefined, every call the
+       page makes goes to the site's own origin instead of the API, and each one 404s - which the
+       Plugins screen reports as "could not reach its server". config.js was loaded by four pages and
+       this was not one of them. -->
+  <script src="config.js?v=20261217a"></script>
   <script src="authentication/firebase-config.js?v=20261109a"></script>
   <script src="authentication/firebase-auth.js?v=20261109a"></script>
   <script src="authentication/indoverification.js?v=20261109a"></script>
