@@ -1,49 +1,49 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Custom server · Sankalp</title>
-  <link rel="stylesheet" href="../../../style.css" />
-  <link rel="stylesheet" href="../../legal-shared.css" />
-  <link rel="stylesheet" href="style.css?v=20261217a" />
-</head>
-<body>
-  <main class="custom-page">
-    <h1 class="custom-title">Custom</h1>
-    <p class="custom-intro">
-      Add a server you run. Sankalp asks it for its tools when they are needed, rather than carrying
-      them with every message.
-    </p>
+<section
+  class="menu-feature-shell custom-shell"
+  data-menu-feature
+  data-menu-section="plugins-custom"
+>
+  <header class="custom-head">
+    <button
+      type="button"
+      class="custom-back"
+      data-close
+      aria-label="Back"
+    >
+      <span data-app-icon="arrowBack"></span>
+    </button>
+    <h2 class="custom-title">Custom</h2>
+  </header>
 
-    <label class="custom-field">
-      <span>Name</span>
-      <input id="customName" type="text" maxlength="60" placeholder="My notes server" />
-    </label>
+  <p class="custom-intro">
+    Add a server you run. Sankalp asks it for its tools when they are needed, rather than carrying
+    them with every message.
+  </p>
 
-    <label class="custom-field">
-      <span>Server URL</span>
-      <input
-        id="customUrl"
-        type="url"
-        inputmode="url"
-        placeholder="https://example.com/mcp"
-        autocomplete="off"
-        spellcheck="false"
-      />
-    </label>
+  <label class="custom-field">
+    <span>Name</span>
+    <input id="customName" type="text" maxlength="60" placeholder="My notes server" />
+  </label>
 
-    <label class="custom-field">
-      <span>Token <small>(optional)</small></span>
-      <input id="customToken" type="password" autocomplete="off" placeholder="Bearer token" />
-    </label>
+  <label class="custom-field">
+    <span>Server URL</span>
+    <input
+      id="customUrl"
+      type="url"
+      inputmode="url"
+      placeholder="https://example.com/mcp"
+      autocomplete="off"
+      spellcheck="false"
+    />
+  </label>
 
-    <button type="button" class="custom-save" id="customSave">Add server</button>
-    <p class="custom-status" id="customStatus"></p>
+  <label class="custom-field">
+    <span>Token <small>(optional)</small></span>
+    <input id="customToken" type="password" autocomplete="off" placeholder="Bearer token" />
+  </label>
 
-    <div class="custom-list" id="customList"></div>
-  </main>
+  <button type="button" class="custom-save" id="customSave">Add server</button>
+  <p class="custom-status" id="customStatus"></p>
 
-  <script src="script.js?v=20261217a"></script>
-</body>
-</html>
+  <div class="custom-list" id="customList"></div>
+</section>
