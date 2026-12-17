@@ -1509,3 +1509,17 @@ html, body { height: 100%; }
 html.booting body {
   visibility: hidden;
 }
+
+/* Every back arrow, one colour.
+   Each screen had its own: the accent purple on Plugins, a grey elsewhere, black on one. A back
+   arrow is not a brand element - it is a way out - and black is what every other app does.
+   Written against the suffix rather than a list, because the list is what drifted. */
+[class$="-back"] {
+  color: #201b28 !important;
+}
+
+[class$="-back"] svg,
+[class$="-back"] span[data-app-icon] {
+  color: #201b28 !important;
+  fill: currentColor;
+}
