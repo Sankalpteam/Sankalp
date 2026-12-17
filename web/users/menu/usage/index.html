@@ -10,7 +10,17 @@
 </head>
 <body>
   <main class="usage-page">
-    <h1 class="usage-title">Usage</h1>
+    <header class="usage-head">
+      <button
+        type="button"
+        class="usage-back"
+        data-close
+        aria-label="Back"
+      >
+        <span data-app-icon="arrowBack"></span>
+      </button>
+      <h1 class="usage-title">Usage</h1>
+    </header>
 
     <section class="usage-card">
       <div class="usage-head">
@@ -36,6 +46,7 @@
   </main>
 
   <script src="../../../authentication/firebase-config.js"></script>
+  <script src="../../shared/app-icons.js"></script>
   <script src="../../config.js"></script>
   <script src="../data/user-data.js"></script>
   <script src="../../shared/branding.js"></script>

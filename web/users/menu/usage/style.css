@@ -2,13 +2,36 @@
    One number, its limit, when it resets, and the plans. Nothing else: a usage screen that explains
    itself in paragraphs is a screen people stop opening. */
 .usage-page {
-  max-width: 560px;
+  /* The screen was 560px wide inside a panel that is wider, so it sat cut off against the edge with
+     room to spare on the other side. It fills what it is given, up to a comfortable reading width. */
+  width: 100%;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 24px 18px 48px;
+  padding: 24px 20px 48px;
+  box-sizing: border-box;
+}
+
+.usage-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.usage-back {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #201b28;
+  cursor: pointer;
 }
 
 .usage-title {
-  margin: 0 0 18px;
+  margin: 0;
   font-size: 24px;
   font-weight: 700;
   color: #201b28;
