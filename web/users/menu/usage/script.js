@@ -81,9 +81,19 @@ window.initMenuUsage = function () {
 
     try {
       const base = String(window.SANKALP_BACKEND || '').replace(/\/$/, '');
-      const token = await window.SankalpVibeUserData?.authToken?.();
+
+      // The signed-in user's own token, from the same Firebase session every other request uses.
+      // Asking a helper that does not exist gave no token at all, so the request went out
+      // unauthenticated and the screen said "Failed to fetch" without saying why.
+      const user = window.SankalpVibeFirebase?.auth?.currentUser;
+      if (!user) {
+        throw new Error('Please sign in to see your usage.');
+      }
+
+      const token = await user.getIdToken();
+
       const response = await fetch(base + '/api/usage/limits', {
-        headers: token ? { Authorization: 'Bearer ' + token } : {},
+        headers: { Authorization: 'Bearer ' + token },
       });
 
       if (!response.ok) {
