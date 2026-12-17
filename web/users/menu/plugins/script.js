@@ -584,3 +584,10 @@ window.initMenuPlugins = function () {
 // cached script of the previous version keeps working while the callers move across.
 window.SankalpPlugins = window.SankalpVibePlugins;
 window.SankalpPluginMarks = window.SankalpVibePluginMarks;
+
+// The + Custom button lives inside this section, not in the drawer, so the drawer's data-action
+// listener never sees it. It calls the router itself.
+document.addEventListener('click', function (event) {
+  if (!event.target.closest('[data-open-custom]')) return;
+  window.openMenuFeature?.('plugins-custom');
+});

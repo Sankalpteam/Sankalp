@@ -18,7 +18,13 @@
     window.clearTimeout(window.__sankalpBootWatchdog);
   }
 
-  window.__sankalpBootWatchdog = window.setTimeout(revealPage, 4000);
+  // Ten seconds, not four.
+  //
+  // Four was short enough that a hard refresh - nothing cached, the auth SDK downloading, the session
+  // round trip - hit the watchdog before the answer arrived. The page was revealed showing the sign-in
+  // screen, and then the session landed and it switched away. That is the flash you see: not a
+  // rendering bug, this timer.
+  window.__sankalpBootWatchdog = window.setTimeout(revealPage, 10000);
 
   function authUid() {
     for (const key of AUTH_KEYS) {
