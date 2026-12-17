@@ -37,7 +37,7 @@
     'chat-history': 'initMenuChatHistory',
     'data-privacy': 'initMenuDataPrivacy',
     usage: 'initMenuUsage',
-    'plugins-custom': 'plugins/custom',
+    'plugins-custom': 'menu/plugins/custom',
     plugins: 'initMenuPlugins',
     update: 'initMenuUpdate',
     'change-mobile-number': 'initMenuChangeMobile',
