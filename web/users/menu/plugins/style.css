@@ -331,6 +331,9 @@
 /* The Custom button, top right of the Plugins header. A plain link, not a coloured one: it opens a
    screen, it is not the main action on the page. */
 .plugins-custom-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin-left: auto;
   padding: 7px 14px;
   border: 1px solid #e3dfe8;
@@ -344,4 +347,11 @@
 
 .plugins-custom-link:hover {
   border-color: #cdb8f5;
+}
+
+.plugins-custom-plus {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  color: #5b3ea8;
 }
