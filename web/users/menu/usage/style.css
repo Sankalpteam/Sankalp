@@ -203,3 +203,14 @@
   font-size: 13px;
   color: #8b8496;
 }
+
+/* The Usage screen is its own document, loaded into the app's panel. The shared stylesheet gives a
+   body a viewport-relative minimum height, which is right for a page and wrong for a panel: it makes
+   the panel as tall as the window, and the fixed rail on the right then spaces its tabs against a
+   height it should not have been measuring against. Profile does not do this because it is a section
+   inside the shell, not a document of its own. */
+html,
+body {
+  min-height: 0 !important;
+  height: auto !important;
+}
