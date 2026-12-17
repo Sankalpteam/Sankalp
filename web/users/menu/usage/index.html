@@ -1,57 +1,39 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Usage · Sankalp</title>
-  <link rel="stylesheet" href="../../style.css" />
-  <link rel="stylesheet" href="../legal-shared.css" />
-  <link rel="stylesheet" href="style.css?v=20261217a" />
-</head>
-<body>
-  <main class="usage-page">
-    <header class="usage-page-head">
-      <button
-        type="button"
-        class="usage-back"
-        data-close
-        aria-label="Back"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M19 11H7.8l4.6-4.6L11 5l-7 7 7 7 1.4-1.4L7.8 13H19Z" fill="currentColor"></path>
-        </svg>
-      </button>
-      <h1 class="usage-title">Usage</h1>
-    </header>
+<section
+  class="menu-feature-shell usage-shell"
+  data-menu-feature
+  data-menu-section="usage"
+>
+  <header class="usage-page-head">
+    <button
+      type="button"
+      class="usage-back"
+      data-close
+      aria-label="Back"
+    >
+      <span data-app-icon="arrowBack"></span>
+    </button>
+    <h2 class="usage-title">Usage</h2>
+  </header>
 
-    <section class="usage-card">
-      <div class="usage-head">
-        <span class="usage-label">Messages this window</span>
-        <span class="usage-plan-badge" id="usagePlan">Free</span>
-      </div>
+  <div class="usage-card">
+    <div class="usage-head">
+      <span class="usage-label">Messages this window</span>
+      <span class="usage-plan-badge" id="usagePlan">Free</span>
+    </div>
 
-      <p class="usage-figure">
-        <strong id="usagePercent">—</strong><span class="usage-percent-sign">%</span>
-      </p>
-      <p class="usage-figure-label" id="usageFigureLabel">used this window</p>
+    <p class="usage-figure">
+      <strong id="usagePercent">—</strong><span class="usage-percent-sign">%</span>
+    </p>
+    <p class="usage-figure-label">used this window</p>
 
-      <div class="usage-track">
-        <div class="usage-bar" id="usageBar"></div>
-      </div>
+    <div class="usage-track">
+      <div class="usage-bar" id="usageBar"></div>
+    </div>
 
-      <p class="usage-reset" id="usageReset"></p>
-      <p class="usage-status" id="usageStatus"></p>
-    </section>
+    <p class="usage-reset" id="usageReset"></p>
+    <p class="usage-status" id="usageStatus"></p>
+  </div>
 
-    <h2 class="usage-subtitle">Plans</h2>
-    <div class="usage-plans" id="usagePlans"></div>
-  </main>
-
-  <script src="../../../authentication/firebase-config.js"></script>
-  <script src="../../shared/app-icons.js"></script>
-  <script src="../../config.js"></script>
-  <script src="../data/user-data.js"></script>
-  <script src="../../shared/branding.js"></script>
-  <script src="script.js?v=20261217a"></script>
-</body>
-</html>
+  <h2 class="usage-subtitle">Plans</h2>
+  <div class="usage-plans" id="usagePlans"></div>
+</section>

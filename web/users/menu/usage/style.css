@@ -1,12 +1,11 @@
 /* The Usage screen.
    One number, its limit, when it resets, and the plans. Nothing else: a usage screen that explains
    itself in paragraphs is a screen people stop opening. */
-.usage-page {
-  /* The screen was 560px wide inside a panel that is wider, so it sat cut off against the edge with
-     room to spare on the other side. It fills what it is given, up to a comfortable reading width. */
-  width: 100%;
-  max-width: 720px;
-  margin: 0 auto;
+/* A menu feature is a section inside the app shell, not a page of its own. This was written as a
+   full document with its own html and body, which replaced the shell and collapsed the rail - the
+   one thing that made this screen behave differently from Profile. */
+.usage-shell {
+  display: block;
   padding: 24px 20px 48px;
   box-sizing: border-box;
 }
@@ -202,15 +201,4 @@
   margin: 0;
   font-size: 13px;
   color: #8b8496;
-}
-
-/* The Usage screen is its own document, loaded into the app's panel. The shared stylesheet gives a
-   body a viewport-relative minimum height, which is right for a page and wrong for a panel: it makes
-   the panel as tall as the window, and the fixed rail on the right then spaces its tabs against a
-   height it should not have been measuring against. Profile does not do this because it is a section
-   inside the shell, not a document of its own. */
-html,
-body {
-  min-height: 0 !important;
-  height: auto !important;
 }
