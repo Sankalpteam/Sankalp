@@ -11,13 +11,18 @@
   // file loads: the modules load in a fixed order, and a copy captured at load time is how the
   // old host survived in five files after the shared one was fixed.
   function backendBase() {
+    // The address, with the same fallback the native app uses.
+    //
+    // The app hardcodes its backend URL, which is why the app has always worked. The web read only
+    // window.SANKALP_BACKEND, so if config.js was missing, cached or loaded late, every request went
+    // to the site's own origin and 404ed - and the screen blamed the connection rather than the
+    // address. A missing config is now a warning, not a silent failure.
     const value = String(window.SANKALP_BACKEND || '').replace(/\/+$/, '');
 
-    if (!value) {
-      console.error('Sankalp: config.js did not load, so the backend address is unknown.');
-    }
+    if (value) return value;
 
-    return value;
+    console.warn('Sankalp: config.js did not set SANKALP_BACKEND; using the known backend.');
+    return 'https://indooneai.duckdns.org';
   }
 
   const PROVIDERS = [
