@@ -1,5 +1,8 @@
 package com.indoone.menu.plugins
 
+import com.indoone.menu.plugins.mcp.McpPluginApi
+import com.indoone.menu.plugins.mcp.McpServer
+
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -86,6 +89,12 @@ fun PluginsMenuScreen(
     var pendingDisconnect by remember { mutableStateOf<String?>(null) }
     var disconnectingProvider by remember { mutableStateOf<String?>(null) }
     var statusMessage by remember { mutableStateOf("") }
+    var mcpServers by remember { mutableStateOf<List<McpServer>>(emptyList()) }
+
+    LaunchedEffect(Unit) {
+        runCatching { McpPluginApi.listServers() }
+            .onSuccess { mcpServers = it }
+    }
 
     LaunchedEffect(Unit) {
         checking = true
@@ -465,6 +474,30 @@ fun PluginsMenuScreen(
                     fontSize = 12.sp,
                     lineHeight = 17.sp,
                 )
+            }
+
+            if (mcpServers.isNotEmpty()) {
+                Text(
+                    text = "MCP servers",
+                    color = Ink,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+                Text(
+                    text = "Connected on the website. Manage them there.",
+                    color = Muted,
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp,
+                )
+                mcpServers.forEach { server ->
+                    Column(modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
+                        Text(text = server.name, color = Ink, fontSize = 14.sp)
+                        if (server.url.isNotBlank()) {
+                            Text(text = server.url, color = Muted, fontSize = 11.sp)
+                        }
+                    }
+                }
             }
 
             Spacer(modifier = Modifier.size(4.dp))
