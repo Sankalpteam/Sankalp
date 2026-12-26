@@ -387,7 +387,7 @@ window.initMenuPlugins = function () {
   // The MCP servers this account added, read-only: setup lives on the site and the app only shows them.
   async function drawMcpServers(target) {
     try {
-      const data = await call('mcp/apps/connected');
+      const data = await call('api/mcp/apps/connected');
       const servers = (data.apps || []).filter(app => app.kind === 'mcp');
 
       servers.forEach(server => {
