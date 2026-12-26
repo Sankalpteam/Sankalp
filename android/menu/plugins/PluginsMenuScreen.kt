@@ -124,7 +124,7 @@ fun PluginsMenuScreen(
                     !result.connected -> "GitHub is not connected yet."
                     result.providerHealthy -> "GitHub connected and verified" +
                         result.login.takeIf { it.isNotBlank() }?.let { " as $it." }.orEmpty()
-                    else -> "GitHub is connected, but API verification failed. Reauthorize to restore access."
+                    else -> "GitHub is connected, but API verification failed. Disconnect and connect again to restore access."
                 }
             }
             .onFailure {
@@ -172,7 +172,7 @@ fun PluginsMenuScreen(
                 }
                 statusMessage = when {
                     confirmed -> "Zoho Mail connected and verified."
-                    latestConnected -> "Zoho Mail is connected, but mailbox access needs verification. Reauthorize to restore access."
+                    latestConnected -> "Zoho Mail is connected, but mailbox access needs verification. Disconnect and connect again to restore access."
                     else -> "Zoho Mail authorization was not confirmed. Finish approval in the browser, then tap + to retry."
                 }
             } catch (error: Exception) {
@@ -215,7 +215,7 @@ fun PluginsMenuScreen(
                         connection.login.takeIf { it.isNotBlank() }?.let { " as $it." }.orEmpty()
                 } ?: when {
                     githubStatus?.connected == true ->
-                        "GitHub authorization is saved, but access could not be verified. Reauthorize to restore access."
+                        "GitHub authorization is saved, but access could not be verified. Disconnect and connect again to restore access."
                     else ->
                         "GitHub authorization was not confirmed. Finish approval in the browser, then tap + to retry."
                 }
@@ -403,7 +403,6 @@ fun PluginsMenuScreen(
                 logoRes = R.drawable.zoho_mail_logo,
                 busy = checking || zohoAuthorizing || disconnectingProvider == "zoho-mail",
                 onAdd = { startZohoAuthorization() },
-                onReauthorize = { startZohoAuthorization() },
                 onDisconnect = { pendingDisconnect = "zoho-mail" },
             )
 
@@ -413,7 +412,6 @@ fun PluginsMenuScreen(
                 providerHealthy = githubStatus?.providerHealthy == true,
                 busy = checking || githubBusy || disconnectingProvider == "github",
                 onAdd = { startGitHubAuthorization() },
-                onReauthorize = { startGitHubAuthorization() },
                 onDisconnect = { pendingDisconnect = "github" },
             )
 
@@ -424,7 +422,6 @@ fun PluginsMenuScreen(
                 logoRes = R.drawable.gmail_logo,
                 busy = checking || gmailConnecting || disconnectingProvider == "gmail",
                 onAdd = { startGmailAuthorization() },
-                onReauthorize = { startGmailAuthorization() },
                 onDisconnect = { pendingDisconnect = "gmail" },
             )
 
@@ -524,7 +521,6 @@ private fun MailProviderRow(
     logoRes: Int,
     busy: Boolean,
     onAdd: () -> Unit,
-    onReauthorize: () -> Unit,
     onDisconnect: () -> Unit,
     // False for a provider the backend cannot serve yet. The card is still drawn - all three
     // belong on this screen - but it offers no connect button, because a button that can only
@@ -621,16 +617,6 @@ private fun MailProviderRow(
                         containerColor = Color.White,
                     ) {
                         DropdownMenuItem(
-                            text = { Text("Reauthorize", color = Ink) },
-                            leadingIcon = {
-                                Icon(Icons.Outlined.Refresh, contentDescription = null, tint = AppPurple)
-                            },
-                            onClick = {
-                                menuExpanded = false
-                                onReauthorize()
-                            },
-                        )
-                        DropdownMenuItem(
                             text = { Text("Disconnect", color = Ink) },
                             leadingIcon = {
                                 Icon(Icons.Outlined.LinkOff, contentDescription = null, tint = AppPurple)
@@ -681,7 +667,6 @@ private fun GitHubProviderRow(
     providerHealthy: Boolean,
     busy: Boolean,
     onAdd: () -> Unit,
-    onReauthorize: () -> Unit,
     onDisconnect: () -> Unit,
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
@@ -752,14 +737,6 @@ private fun GitHubProviderRow(
                         onDismissRequest = { menuExpanded = false },
                         containerColor = Color.White,
                     ) {
-                        DropdownMenuItem(
-                            text = { Text("Reauthorize", color = Ink) },
-                            leadingIcon = { Icon(Icons.Outlined.Refresh, contentDescription = null, tint = AppPurple) },
-                            onClick = {
-                                menuExpanded = false
-                                onReauthorize()
-                            },
-                        )
                         DropdownMenuItem(
                             text = { Text("Disconnect", color = Ink) },
                             leadingIcon = { Icon(Icons.Outlined.LinkOff, contentDescription = null, tint = AppPurple) },

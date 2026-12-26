@@ -87,9 +87,9 @@ fun ZohoMailPluginMenuScreen(
                 statusMessage = when {
                     !connected -> "Zoho Mail is not connected yet."
                     result.reauthorizationRequired ->
-                        "Zoho Mail is connected, but some permissions are missing. Reauthorize to enable every mail action."
+                        "Zoho Mail is connected, but some permissions are missing. Disconnect and connect again to enable every mail action."
                     !result.permissionsComplete ->
-                        "Zoho Mail permission status could not be fully verified. Reauthorize before using mail actions."
+                        "Zoho Mail permission status could not be fully verified. Disconnect and connect again before using mail actions."
                     !connectionHealthy ->
                         "Zoho authorization is saved, but mailbox access could not be verified. Refresh or reauthorize."
                     else -> "Connected to Zoho Mail with all required permissions."
