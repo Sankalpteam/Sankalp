@@ -384,10 +384,38 @@ window.initMenuPlugins = function () {
     return card;
   }
 
+  // The MCP servers this account added, read-only: setup lives on the site and the app only shows them.
+  async function drawMcpServers(target) {
+    try {
+      const data = await call('mcp/apps/connected');
+      const servers = (data.apps || []).filter(app => app.kind === 'mcp');
+
+      servers.forEach(server => {
+        const card = document.createElement('div');
+        card.className = 'plugins-row plugins-mcp-row';
+
+        const name = document.createElement('span');
+        name.className = 'plugins-mcp-name';
+        name.textContent = server.name || 'MCP server';
+
+        const url = document.createElement('span');
+        url.className = 'plugins-mcp-url';
+        url.textContent = server.url || '';
+
+        card.appendChild(name);
+        card.appendChild(url);
+        target.appendChild(card);
+      });
+    } catch (error) {
+      // A failed list must not hide the providers that already drew.
+    }
+  }
+
   function draw() {
     if (!host) return;
     host.textContent = '';
     window.SankalpVibePlugins.PROVIDERS.forEach(provider => host.appendChild(row(provider)));
+    void drawMcpServers(host);
 
     if (githubLine) {
       const github = state.github;
