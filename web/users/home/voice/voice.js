@@ -124,7 +124,10 @@
 
       const blob = new Blob(chunks, { type: recorder?.mimeType || 'audio/webm' });
       chunks = [];
-      if (!blob.size) return;
+      if (!blob.size) {
+        setError('I could not record anything. Try again.');
+        return;
+      }
 
       try {
         const text = await transcribe(blob);
@@ -140,7 +143,9 @@
 
     listening = true;
     paint();
-    recorder.start();
+    // A timeslice, so audio arrives while recording rather than only at the stop: a short clip
+    // produced no chunk at all and the clip was dropped without a word.
+    recorder.start(250);
   }
 
   function stop() {
