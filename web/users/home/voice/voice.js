@@ -37,14 +37,23 @@
     return configured.replace(/\/$/, '');
   }
 
-  async function transcribe(blob) {
-    const form = new FormData();
-    form.append('audio', blob, 'voice.webm');
-    form.append('language', navigator.language || 'en-IN');
-    form.append('mime_type', blob.type || 'audio/webm');
+  function toBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || '');
+        resolve(result.slice(result.indexOf(',') + 1));
+      };
+      reader.onerror = () => reject(new Error('Could not read the recording.'));
+      reader.readAsDataURL(blob);
+    });
+  }
 
-    // The endpoint is authenticated like every other spending endpoint: a Firebase ID token as a
-    // bearer, the same one the chat API sends.
+  async function transcribe(blob) {
+    // This route takes JSON with the audio as base64, not a multipart upload - a multipart body was
+    // answered with 422 Unprocessable Entity.
+    const audioBase64 = await toBase64(blob);
+
     let token = '';
     try {
       token = (await window.firebase?.auth?.().currentUser?.getIdToken(false)) || '';
@@ -52,8 +61,6 @@
       token = '';
     }
 
-    // A request that never answers leaves the card up and no text: bounded, so a silent hang becomes a
-    // message a person can read.
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45000);
 
@@ -61,8 +68,15 @@
     try {
       response = await fetch(`${backendBase()}/api/voice/transcribe`, {
         method: 'POST',
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-        body: form,
+        headers: Object.assign(
+          { 'Content-Type': 'application/json' },
+          token ? { Authorization: `Bearer ${token}` } : {}
+        ),
+        body: JSON.stringify({
+          audio_base64: audioBase64,
+          mime_type: blob.type || 'audio/webm',
+          language: navigator.language || 'en-IN'
+        }),
         signal: controller.signal
       });
     } finally {
@@ -70,7 +84,6 @@
     }
 
     if (!response.ok) {
-      // The server's own sentence is what tells a person what to do; a generic line hides it.
       let detail = '';
       try {
         const body = await response.json();
@@ -80,8 +93,10 @@
       }
       throw new Error(detail || `transcribe failed: ${response.status}`);
     }
+
     const data = await response.json();
-    return String(data.text || data.transcript || '').trim();
+    const payload = data.result || data;
+    return String(payload.text || payload.transcript || '').trim();
   }
 
   function place(text) {
