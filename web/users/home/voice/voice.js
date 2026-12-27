@@ -1,10 +1,12 @@
-// Voice input. The app shows a red error line under the composer and a card
-// while the mic is on, so this does the same instead of a passing toast.
+// Voice input: the mic records and the backend transcribes.
+//
+// It used to call the browser's SpeechRecognition, which only Chrome has and which never sends the
+// audio anywhere - so the phone's browser and Firefox/Safari did nothing. The recording is now a
+// MediaRecorder clip posted to /voice/transcribe, which works in every browser that has a mic.
 (() => {
-  const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  let recognition = null;
+  let recorder = null;
+  let stream = null;
+  let chunks = [];
   let listening = false;
   let base = '';
 
@@ -18,29 +20,98 @@
 
   function setError(text) {
     const node = errorNode();
-
-    if (!node) {
-      return;
-    }
-
+    if (!node) return;
     node.textContent = text || '';
     node.hidden = !text;
   }
 
   function paint() {
     const node = card();
-
-    if (node) {
-      node.hidden = !listening;
-    }
-
+    if (node) node.hidden = !listening;
     window.SankalpVibeChatHome?.syncComposer?.();
   }
 
-  function stop() {
-    listening = false;
+  function backendBase() {
+    const meta = document.querySelector('meta[name="sankalp-backend"]');
+    const configured = meta?.content || window.SANKALP_BACKEND || '';
+    return configured.replace(/\/$/, '');
+  }
+
+  async function transcribe(blob) {
+    const form = new FormData();
+    form.append('audio', blob, 'voice.webm');
+    form.append('language', navigator.language || 'en-IN');
+    form.append('mime_type', blob.type || 'audio/webm');
+
+    const response = await fetch(`${backendBase()}/voice/transcribe`, {
+      method: 'POST',
+      body: form,
+      credentials: 'include'
+    });
+
+    if (!response.ok) throw new Error(`transcribe failed: ${response.status}`);
+    const data = await response.json();
+    return String(data.text || data.transcript || '').trim();
+  }
+
+  function place(text) {
+    const input = document.getElementById('chatInput');
+    if (!input || !text) return;
+    input.value = base ? `${base} ${text}`.trim() : text;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  async function start() {
+    setError('');
+
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+      setError('Voice input is not available on this device.');
+      return;
+    }
+
+    const input = document.getElementById('chatInput');
+    base = input?.value || '';
+
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (error) {
+      setError('Microphone permission is required.');
+      return;
+    }
+
+    chunks = [];
+    recorder = new MediaRecorder(stream);
+
+    recorder.ondataavailable = event => {
+      if (event.data?.size) chunks.push(event.data);
+    };
+
+    recorder.onstop = async () => {
+      stream?.getTracks().forEach(track => track.stop());
+      stream = null;
+      listening = false;
+      paint();
+
+      const blob = new Blob(chunks, { type: recorder?.mimeType || 'audio/webm' });
+      chunks = [];
+      if (!blob.size) return;
+
+      try {
+        const text = await transcribe(blob);
+        if (text) place(text);
+        else setError('I could not hear that clearly. Try again.');
+      } catch (error) {
+        setError('Voice input failed. Please try again.');
+      }
+    };
+
+    listening = true;
     paint();
-    recognition?.stop?.();
+    recorder.start();
+  }
+
+  function stop() {
+    if (recorder && recorder.state !== 'inactive') recorder.stop();
   }
 
   function toggle() {
@@ -48,68 +119,15 @@
       stop();
       return;
     }
-
     start();
   }
 
-  function start() {
-    if (!SpeechRecognition) {
-      setError('Speech recognition is not available on this device.');
-      return;
-    }
-
-    setError('');
-
-    const input = document.getElementById('chatInput');
-    base = input?.value || '';
-
-    recognition = new SpeechRecognition();
-    recognition.lang = navigator.language || 'en-IN';
-    recognition.continuous = false;
-    recognition.interimResults = true;
-
-    recognition.onresult = event => {
-      let spoken = '';
-
-      for (let i = event.resultIndex; i < event.results.length; i += 1) {
-        spoken += event.results[i][0].transcript;
-      }
-
-      if (input) {
-        input.value = base
-          ? `${base} ${spoken}`.trim()
-          : spoken.trim();
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-      }
-    };
-
-    recognition.onerror = event => {
-      listening = false;
-      paint();
-
-      const messages = {
-        'no-speech': 'No speech detected. Try again.',
-        // HomeScreen.kt's ERROR_NO_MATCH line.
-        'no-match': 'I could not hear that clearly. Try again.',
-        'not-allowed': 'Microphone permission is required.',
-        'service-not-allowed': 'Microphone permission is required.',
-        'audio-capture': 'Microphone permission is required.'
-      };
-
-      setError(messages[event.error] || 'Voice input failed. Please try again.');
-    };
-
-    recognition.onend = () => {
-      listening = false;
-      paint();
-    };
-
-    listening = true;
-    paint();
-    recognition.start();
-  }
-
-  window.SankalpVibeVoice = { start, stop, toggle, available: Boolean(SpeechRecognition) };
+  window.SankalpVibeVoice = {
+    start,
+    stop,
+    toggle,
+    available: Boolean(navigator.mediaDevices?.getUserMedia && window.MediaRecorder)
+  };
 })();
 
 // Sankalp is the name now. The old name is kept as an alias so a page still loading a
