@@ -1530,11 +1530,11 @@ html.booting body {
 @media (min-width: 48rem) {
   /* The menu column's width, so anything anchored to the conversation (the + popover) can start
      after it. The older 1024px block defined it too; below that width it was unset. */
-  :root { --menu-w: 264px; }
+  :root { --menu-w: 264px; --nav-w: 92px; }
 
   body {
     display: grid;
-    grid-template-columns: var(--menu-w, 15rem) minmax(0, 1fr);
+    grid-template-columns: var(--menu-w, 15rem) minmax(0, 1fr) var(--nav-w, 92px);
     height: 100dvh;
     overflow: hidden;
   }
