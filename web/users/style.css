@@ -1574,12 +1574,10 @@ html.booting body {
     display: none !important;
   }
 
+  /* The whole header goes on a desktop: the menu has the name and the conversation starts at the
+     top instead of leaving an empty strip. */
   .topbar {
-    grid-template-columns: minmax(0, 1fr) 40px !important;
-  }
-
-  .topbar .top-actions {
-    grid-column: 2 !important;
+    display: none !important;
   }
 
   .phone-shell {
