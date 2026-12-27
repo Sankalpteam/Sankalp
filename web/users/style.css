@@ -1566,10 +1566,20 @@ html.booting body {
     display: none;
   }
 
-  /* On a desktop the menu is always open, so nothing opens or closes it. */
+  /* On a desktop the menu is always open, so nothing opens or closes it. The brand in the chat
+     header goes too: the menu already carries Sankalp, and the conversation starts at the top. */
   .menu-top-btn,
-  .drawer-close {
+  .drawer-close,
+  .topbar .brand {
     display: none !important;
+  }
+
+  .topbar {
+    grid-template-columns: minmax(0, 1fr) 40px !important;
+  }
+
+  .topbar .top-actions {
+    grid-column: 2 !important;
   }
 
   .phone-shell {
