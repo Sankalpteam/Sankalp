@@ -52,11 +52,22 @@
       token = '';
     }
 
-    const response = await fetch(`${backendBase()}/api/voice/transcribe`, {
-      method: 'POST',
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-      body: form
-    });
+    // A request that never answers leaves the card up and no text: bounded, so a silent hang becomes a
+    // message a person can read.
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 45000);
+
+    let response;
+    try {
+      response = await fetch(`${backendBase()}/api/voice/transcribe`, {
+        method: 'POST',
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        body: form,
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timer);
+    }
 
     if (!response.ok) {
       // The server's own sentence is what tells a person what to do; a generic line hides it.
@@ -120,7 +131,10 @@
         if (text) place(text);
         else setError('I could not hear that clearly. Try again.');
       } catch (error) {
-        setError(error?.message || 'Voice input failed. Please try again.');
+        const reason = error?.name === 'AbortError'
+          ? 'The transcription took too long. Try again.'
+          : (error?.message || 'Voice input failed. Please try again.');
+        setError(reason);
       }
     };
 
