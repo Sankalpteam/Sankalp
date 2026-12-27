@@ -75,11 +75,15 @@
 
 /* Received: no bubble at all. The reply is the page - plain text on the background, aligned
    left, which is how a long answer stays readable instead of being boxed. */
+/* The answer is a card: a white panel with a hairline edge and a soft shadow, the way the design
+   file shows it. It was plain text on the background. */
 .chat-row.theirs .chat-bubble {
-  border-radius: 0;
-  padding-left: 0;
-  background: none;
-  color: #17151d;
+  border-radius: 18px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  box-shadow: 0 6px 22px rgba(24, 20, 60, 0.06);
+  color: #111;
   /* Every reply stops at three quarters of the line. Without this a long answer ran edge to
      edge and read like a page, while a short one was a small bubble - two shapes for the same
      voice. The cap keeps them one shape; a short reply is still only as wide as its words. */
@@ -311,7 +315,7 @@
    small label, the title in the reading colour, the URL in the copyable row the app uses. */
 .chat-sources {
   margin-top: 10px;
-  max-width: 75%;
+  max-width: 100%;
 }
 
 .chat-sources-label {
