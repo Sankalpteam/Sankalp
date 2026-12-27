@@ -1523,3 +1523,49 @@ html.booting body {
   color: #201b28 !important;
   fill: currentColor;
 }
+
+/* Two layouts only: below 64rem a phone (the drawer slides over the app), and from 64rem a desktop
+   where the menu and the conversation are two grid columns that scroll on their own. The earlier
+   attempts moved the drawer with fixed widths and transforms; a grid column needs neither. */
+@media (min-width: 64rem) {
+  body {
+    display: grid;
+    grid-template-columns: var(--menu-w, 20rem) minmax(0, 1fr);
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .drawer {
+    position: static;
+    left: auto;
+    transform: none;
+    width: auto;
+    max-width: none;
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    pointer-events: auto;
+    z-index: 1;
+  }
+
+  .drawer-panel {
+    position: static;
+    width: auto;
+    height: 100%;
+    transform: none;
+    transition: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .drawer-backdrop {
+    display: none;
+  }
+
+  .phone-shell {
+    max-width: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    height: 100dvh !important;
+  }
+}
