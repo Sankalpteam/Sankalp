@@ -462,3 +462,32 @@
 @keyframes chatSpin {
   to { transform: rotate(360deg); }
 }
+
+/* The + and the microphone sit inside the message box, not beside it: the row is the box and the
+   field inside it loses its own border. */
+.composer-row {
+  align-items: flex-end;
+  border: 1px solid #e6e6e6;
+  border-radius: 18px;
+  background: #fafafa;
+  padding: 6px;
+}
+
+.composer-field {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 6px;
+}
+
+.composer-round {
+  background: transparent;
+  color: #111;
+  width: 38px;
+  height: 38px;
+  font-size: 22px;
+}
+
+.composer-round:hover {
+  background: #ececec;
+}
