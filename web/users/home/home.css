@@ -336,7 +336,11 @@
   resize: none;
   font: inherit;
   font-size: 15px;
+  line-height: 1.5;
   color: #17151d;
+  /* Two lines tall from the start, so the box does not jump on the first newline; it grows a line at a
+     time after that. */
+  min-height: 45px;
   max-height: 120px;
   display: block;
 }
