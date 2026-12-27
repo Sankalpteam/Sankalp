@@ -1530,7 +1530,7 @@ html.booting body {
 @media (min-width: 48rem) {
   body {
     display: grid;
-    grid-template-columns: var(--menu-w, 20rem) minmax(0, 1fr);
+    grid-template-columns: var(--menu-w, 17rem) minmax(0, 1fr);
     height: 100dvh;
     overflow: hidden;
   }
@@ -1564,6 +1564,12 @@ html.booting body {
 
   .drawer-backdrop {
     display: none;
+  }
+
+  /* On a desktop the menu is always open, so nothing opens or closes it. */
+  .menu-top-btn,
+  .drawer-close {
+    display: none !important;
   }
 
   .phone-shell {
