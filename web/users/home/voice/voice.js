@@ -55,8 +55,7 @@
     const response = await fetch(`${backendBase()}/api/voice/transcribe`, {
       method: 'POST',
       headers: token ? { Authorization: `Bearer ${token}` } : {},
-      body: form,
-      credentials: 'include'
+      body: form
     });
 
     if (!response.ok) {
