@@ -495,3 +495,21 @@
 .composer-round:hover {
   background: #ececec;
 }
+
+/* The upper line of the two-line box carries the name, the way the app's composer does; the text is
+   typed on the lower line under it. */
+.composer-field {
+  position: relative;
+}
+
+.composer-field::before {
+  content: "Sankalp";
+  position: absolute;
+  left: 6px;
+  top: 7px;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: .01em;
+  color: #9a9a9a;
+  pointer-events: none;
+}
