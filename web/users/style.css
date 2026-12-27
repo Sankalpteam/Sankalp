@@ -1527,7 +1527,7 @@ html.booting body {
 /* Two layouts only: below 64rem a phone (the drawer slides over the app), and from 64rem a desktop
    where the menu and the conversation are two grid columns that scroll on their own. The earlier
    attempts moved the drawer with fixed widths and transforms; a grid column needs neither. */
-@media (min-width: 64rem) {
+@media (min-width: 48rem) {
   body {
     display: grid;
     grid-template-columns: var(--menu-w, 20rem) minmax(0, 1fr);
