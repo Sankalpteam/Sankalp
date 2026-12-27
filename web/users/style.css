@@ -1535,7 +1535,11 @@ html.booting body {
     overflow: hidden;
   }
 
+  /* The drawer comes after the app in the markup, so without a column it took the second one and the
+     menu ended up on the right with the conversation squeezed into the left. */
   .drawer {
+    grid-column: 1;
+    grid-row: 1;
     position: static;
     left: auto;
     transform: none;
@@ -1563,6 +1567,8 @@ html.booting body {
   }
 
   .phone-shell {
+    grid-column: 2;
+    grid-row: 1;
     max-width: none !important;
     width: auto !important;
     margin: 0 !important;
