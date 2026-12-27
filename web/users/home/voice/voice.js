@@ -59,7 +59,17 @@
       credentials: 'include'
     });
 
-    if (!response.ok) throw new Error(`transcribe failed: ${response.status}`);
+    if (!response.ok) {
+      // The server's own sentence is what tells a person what to do; a generic line hides it.
+      let detail = '';
+      try {
+        const body = await response.json();
+        detail = String(body.detail || body.message || '');
+      } catch (error) {
+        detail = '';
+      }
+      throw new Error(detail || `transcribe failed: ${response.status}`);
+    }
     const data = await response.json();
     return String(data.text || data.transcript || '').trim();
   }
@@ -111,7 +121,7 @@
         if (text) place(text);
         else setError('I could not hear that clearly. Try again.');
       } catch (error) {
-        setError('Voice input failed. Please try again.');
+        setError(error?.message || 'Voice input failed. Please try again.');
       }
     };
 
