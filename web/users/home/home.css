@@ -341,6 +341,9 @@
   /* Two lines tall from the start, so the box does not jump on the first newline; it grows a line at a
      time after that. */
   min-height: 45px;
+  /* The box is two lines tall, so the first line of text sits on the lower one: typing starts from the
+     bottom, as it does in the app. */
+  padding-top: 22px;
   max-height: 120px;
   display: block;
 }
@@ -467,10 +470,11 @@
    field inside it loses its own border. */
 .composer-row {
   align-items: flex-end;
-  border: 1px solid #e6e6e6;
+  border: 1.5px solid #c9c9c9;
   border-radius: 18px;
-  background: #fafafa;
+  background: #fff;
   padding: 6px;
+  box-shadow: 0 4px 14px rgba(24, 20, 60, 0.08);
 }
 
 .composer-field {
