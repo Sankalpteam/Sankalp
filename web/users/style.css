@@ -400,7 +400,7 @@ body {
   border-radius: 20px;
   display: grid;
   place-items: center;
-  background: #f3edff;
+  background: #f0f0f0;
   color: #703be2;
   font-size: 30px;
 }
@@ -493,9 +493,9 @@ body {
   padding: 19px 15px;
   background: linear-gradient(
     to bottom,
-    #faf8ff,
-    #f2ecfa 50%,
-    #f8f4fc
+    #fafafa,
+    #f5f5f5 50%,
+    #fafafa
   );
   border-radius: 0 26px 26px 0;
   box-shadow: 0 0 22px rgba(52, 30, 96, 0.22);
@@ -523,7 +523,7 @@ body {
   color: #9a92a8;
   position: sticky;
   bottom: 0;
-  background: linear-gradient(to bottom, rgba(248, 244, 252, 0) 0%, #f8f4fc 42%);
+  background: linear-gradient(to bottom, rgba(248, 244, 252, 0) 0%, #fafafa 42%);
 }
 
 .drawer-powered a {
@@ -628,7 +628,7 @@ body {
   display: grid;
   place-items: center;
   border-radius: 10px;
-  background: linear-gradient(160deg, #ffffff, #f8f4fc);
+  background: linear-gradient(160deg, #ffffff, #fafafa);
   color: #51627d;
 }
 
@@ -842,7 +842,7 @@ body {
   height: 48px;
   border: 0;
   border-radius: 13px;
-  background: linear-gradient(90deg, #6330db, #9147ed);
+  background: linear-gradient(90deg, #111111, #9147ed);
   color: #fff;
   font-weight: 800;
   margin-top: 10px;
@@ -929,7 +929,7 @@ body {
 .token-code {
   font-size: 43px;
   font-weight: 900;
-  color: #6330db;
+  color: #111111;
   letter-spacing: 3px;
 }
 
@@ -1492,7 +1492,7 @@ html, body { height: 100%; }
 }
 
 .chat-rename-actions #chatRenameSave {
-  background: #6330DB;
+  background: #111111;
   color: #FFFFFF;
 }
 

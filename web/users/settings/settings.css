@@ -215,7 +215,7 @@
 .settings-option-row:active .settings-option-icon-wrap,
 .settings-row-toggle:active .settings-option-icon-wrap
 {
-  color:#6330db
+  color:#111111
 }
 /* SettingsMenuAction's action: Text(action, color = Color(0xFF6330DB),
    fontSize = 12.sp, fontWeight = FontWeight.SemiBold) in SettingsScreen.kt.
@@ -223,7 +223,7 @@
 .settings-content .settings-row-action
 {
   flex:none;
-  color:#6330db;
+  color:#111111;
   font-size:12px;
   font-weight:600
 }
@@ -326,7 +326,7 @@
 .brand strong,
 .auth-brand strong
 {
-  color:#6330db;
+  color:#111111;
   font-size:19px;
   font-weight:800;
   line-height:1

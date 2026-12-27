@@ -129,7 +129,7 @@
 .chat-link-url {
   flex: 0 1 auto;
   min-width: 0;
-  color: #6330db;
+  color: #111111;
   font-size: 13px;
   white-space: nowrap;
   overflow: hidden;
@@ -150,8 +150,8 @@
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: #f3eefc;
-  color: #6330db;
+  background: #f0f0f0;
+  color: #111111;
   text-decoration: none;
 }
 
@@ -169,8 +169,8 @@
   padding: 0;
   border: 0;
   border-radius: 9px;
-  background: #f3eefc;
-  color: #6330db;
+  background: #f0f0f0;
+  color: #111111;
   cursor: pointer;
 }
 
@@ -218,13 +218,13 @@
 
 .chat-action:hover,
 .chat-action:focus-visible {
-  background: #f3eefc;
-  color: #6330db;
+  background: #f0f0f0;
+  color: #111111;
 }
 
 /* The rating that was chosen stays coloured, so the state is visible after the tap. */
 .chat-action.chat-rating.is-on {
-  color: #6330db;
+  color: #111111;
 }
 
 /* A 44px target is the smallest a thumb hits reliably; the icon stays small, the
@@ -352,7 +352,7 @@
 
 .chat-chip:hover {
   background: #f4f2ff;
-  border-color: #6330db;
+  border-color: #111111;
   color: #4b21b3;
 }
 

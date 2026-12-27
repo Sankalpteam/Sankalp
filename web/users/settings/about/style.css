@@ -2,7 +2,7 @@
  *
  * The app draws this as a sheet: the title at 21sp bold in #201C25, a 35dp
  * close box in #F5F2F8 with a #5D5666 ×, 37dp meta rows over an #e3dfe8
- * divider, and a full-width Done button on the #6330DB to #9147ED gradient at
+ * divider, and a full-width Done button on the #111111 to #9147ED gradient at
  * 44dp with 13dp corners. The web renders menu features as pages, so the same
  * values are applied to the page.
  */
@@ -76,7 +76,7 @@
   margin-top:11px;
   border:0;
   border-radius:13px;
-  background:linear-gradient(90deg,#6330db 0%,#9147ed 100%);
+  background:linear-gradient(90deg,#111111 0%,#9147ed 100%);
   color:#fff;
   font-size:13px;
   font-weight:700;

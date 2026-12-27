@@ -144,7 +144,7 @@
 
 .ch-actions button {
   border: 1px solid #ece4fa;
-  background: #faf8ff;
+  background: #fafafa;
   color: #4b21b3;
   font: inherit;
   font-size: 12px;
@@ -156,7 +156,7 @@
 }
 
 .ch-actions button:hover {
-  background: #f3edff;
+  background: #f0f0f0;
 }
 
 .ch-actions button.danger {
