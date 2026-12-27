@@ -149,7 +149,22 @@
   }
 
   function stop() {
-    if (recorder && recorder.state !== 'inactive') recorder.stop();
+    if (!recorder) return;
+
+    try {
+      if (recorder.state !== 'inactive') recorder.stop();
+      else finishSilently();
+    } catch (error) {
+      // A recorder that refuses to stop must not leave the Listening card up for ever.
+      finishSilently();
+    }
+  }
+
+  function finishSilently() {
+    stream?.getTracks().forEach(track => track.stop());
+    stream = null;
+    listening = false;
+    paint();
   }
 
   function toggle() {
