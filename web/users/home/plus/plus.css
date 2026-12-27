@@ -2,7 +2,9 @@
    the conversation stays visible behind them. */
 .plus-sheet {
   position: fixed;
-  left: 18px;
+  /* Above the + button, which is at the left edge of the conversation column - not the left edge of
+     the window, where it opened over the menu. */
+  left: calc(var(--menu-w, 0px) + 18px);
   bottom: 84px;
   z-index: 40;
   display: flex;
