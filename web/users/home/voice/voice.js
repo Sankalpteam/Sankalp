@@ -43,8 +43,18 @@
     form.append('language', navigator.language || 'en-IN');
     form.append('mime_type', blob.type || 'audio/webm');
 
+    // The endpoint is authenticated like every other spending endpoint: a Firebase ID token as a
+    // bearer, the same one the chat API sends.
+    let token = '';
+    try {
+      token = (await window.firebase?.auth?.().currentUser?.getIdToken(false)) || '';
+    } catch (error) {
+      token = '';
+    }
+
     const response = await fetch(`${backendBase()}/voice/transcribe`, {
       method: 'POST',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
       body: form,
       credentials: 'include'
     });
