@@ -487,8 +487,8 @@ body {
   left: 0;
   top: 0;
   bottom: 0;
-  /* MenuDrawer.kt: a fixed 320dp sheet, gradient stops at 0 / 0.5 / 1. */
-  width: 320px;
+  /* MenuDrawer.kt: a fixed sheet, gradient stops at 0 / 0.5 / 1. Widened from 320px. */
+  width: 360px;
   max-width: 100%;
   padding: 19px 15px;
   background: linear-gradient(
