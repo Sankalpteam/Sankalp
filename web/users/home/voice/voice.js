@@ -26,10 +26,10 @@
   }
 
   function paint() {
+    // The waveform lives inside the message box now, so the card below stays hidden: it pushed the
+    // conversation up.
     const node = card();
-    if (node) node.hidden = !listening;
-
-    // The waveform lives inside the message box; the card below is hidden.
+    if (node) node.hidden = true;
     const row = document.querySelector('.composer-row');
     const bars = document.getElementById('composerBars');
     const mic = document.getElementById('voiceBtn');
