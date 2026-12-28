@@ -949,3 +949,45 @@
 .composer-round.composer-cancel:hover {
   background: #1c1c1c;
 }
+
+/* The camera capture overlay: it was appended with no styling at all, so the camera opened behind an
+   invisible box and the button seemed to do nothing. */
+.camera-capture {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 20px;
+}
+
+.camera-capture video {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: 16px;
+  background: #111;
+}
+
+.camera-shoot,
+.camera-cancel {
+  font: inherit;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+}
+
+.camera-shoot {
+  background: #fff;
+  color: #111;
+  font-weight: 600;
+}
+
+.camera-cancel {
+  background: #2a2a2a;
+  color: #fff;
+}
