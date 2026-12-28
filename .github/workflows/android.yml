@@ -125,7 +125,9 @@ jobs:
           path: android/build/outputs/apk/debug/*.apk
           if-no-files-found: error
       - name: Publish terminal APK release
-        if: github.ref == 'refs/heads/terminal'
+        # The terminal branch was deleted, so this step never ran and no new release was published -
+        # the app's Check for updates only ever saw the last old one.
+        if: github.ref == 'refs/heads/main'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -146,7 +148,7 @@ jobs:
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" "$release_apk" "$legacy_apk" --clobber
           else
-            gh release create "$tag" "$release_apk" "$legacy_apk" --target terminal --title "Sankalp terminal build ${INDOONE_BUILD_VERSION_CODE}" --notes "Automated terminal APK build for Sankalp."
+            gh release create "$tag" "$release_apk" "$legacy_apk" --target main --title "Sankalp terminal build ${INDOONE_BUILD_VERSION_CODE}" --notes "Automated terminal APK build for Sankalp."
           fi
 
           # The app decides whether an update exists by comparing its own versionCode with
