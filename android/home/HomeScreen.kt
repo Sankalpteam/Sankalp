@@ -2451,7 +2451,7 @@ fun HomeScreen(
                             .padding(start = 8.dp)
                             .size(48.dp)
                             .clip(CircleShape)
-                            .background(if (canSend) Color(0xFF2A2A2A) else Color(0xFFE7E3EC))
+                            .background(if (canSend) Color(0xFF2A2A2A) else Color(0xFF9A9A9A))
                             .clickable(enabled = canSend, onClick = ::sendMessage),
                         contentAlignment = Alignment.Center,
                     ) {
