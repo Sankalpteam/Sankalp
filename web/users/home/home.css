@@ -344,7 +344,10 @@
   /* The box is two lines tall, so the first line of text sits on the lower one: typing starts from the
      bottom, as it does in the app. */
   padding-top: 22px;
-  max-height: 120px;
+  /* The textarea grows with its own content in browsers that support it, so a second line cannot be
+     clipped below the box even if the script's height is not applied. */
+  field-sizing: content;
+  max-height: 225px;
   display: block;
 }
 

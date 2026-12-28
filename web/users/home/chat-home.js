@@ -352,7 +352,7 @@
   function autoGrow(event) {
     const input = event.target;
     input.style.height = 'auto';
-    input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
+    input.style.height = `${Math.min(input.scrollHeight, 225)}px`;
 
     // Once the box is full, keep the newest line in view: the text grew downwards and the line being
     // typed was hidden below the box.
