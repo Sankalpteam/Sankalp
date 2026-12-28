@@ -2907,7 +2907,11 @@ private fun VoiceWaveBars(level: Float) {
             val distance = kotlin.math.abs(index - 19.5f) / 19.5f
             val shape = 1f - distance * 0.65f
             val wave = kotlin.math.abs(kotlin.math.sin((phase + index * 0.15f) * 6.28f))
-            val height = (4f + (level.coerceIn(0f, 1f) * 0.6f + wave * 0.4f) * 22f * shape).coerceAtLeast(3f)
+            // Silent means flat: the bars only rise with the microphone, and the ripple is a small
+            // share of that level. The old formula added a fixed wave, so the bars kept running
+            // like a train whether anyone was speaking or not.
+            val loud = level.coerceIn(0f, 1f)
+            val height = (3f + loud * (0.75f + wave * 0.25f) * 22f * shape).coerceAtLeast(3f)
             Box(
                 modifier = Modifier
                     .weight(1f)
