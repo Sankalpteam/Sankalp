@@ -887,3 +887,20 @@
   background: #2a2a2a;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
 }
+
+/* Lighter again: a medium grey disc, still with the white mark. */
+.composer-round.composer-plus,
+.composer-round.composer-mic,
+.composer-round.composer-send,
+.composer-round.composer-cancel {
+  background: #5c5c5c;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.composer-round.composer-plus:hover,
+.composer-round.composer-mic:hover,
+.composer-round.composer-send:hover,
+.composer-round.composer-cancel:hover {
+  background: #4a4a4a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
