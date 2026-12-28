@@ -2756,12 +2756,7 @@ private fun MessageActions(
                 }
             }
 
-            if (onRetry != null) {
-                IconAction(
-                    icon = Icons.Outlined.Refresh,
-                    label = "Ask again",
-                ) { onRetry() }
-            }
+            // The retry (ask again) button is gone, as on the web: the question can be typed again.
         }
     }
 }
