@@ -1021,3 +1021,14 @@
   pointer-events: none;
   z-index: -1;
 }
+
+/* The full-screen video sat above the two buttons. It goes behind them, and they stay on top. */
+.camera-capture video {
+  z-index: 0;
+}
+
+.camera-capture .camera-shoot,
+.camera-capture .camera-cancel {
+  position: relative;
+  z-index: 2;
+}
