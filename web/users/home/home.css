@@ -830,3 +830,16 @@
   line-height: 1;
   color: #fff;
 }
+
+/* While the clip is transcribed the button shows a spinning ring, not a rotating tick: the tick rule
+   came later and was the one that turned. */
+.composer-mic.transcribing::after,
+.composer-mic.listening.transcribing::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border: 2px solid #fff;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: composer-spin .8s linear infinite;
+}
