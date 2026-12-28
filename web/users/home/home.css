@@ -669,3 +669,21 @@
   flex: 1 1 auto;
   max-width: 6px;
 }
+
+/* The bars fill the box edge to edge: the field is a flex row, so the bar group is given the whole
+   line rather than its content width. */
+.composer-row.listening .composer-bars {
+  flex: 1 1 100%;
+  width: 100%;
+  min-width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0;
+}
+
+.composer-row.listening .composer-bars i {
+  flex: 1 1 auto;
+  max-width: 5px;
+  margin: 0 auto;
+}
