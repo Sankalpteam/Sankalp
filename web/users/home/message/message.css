@@ -75,11 +75,15 @@
 
 /* Received: no bubble at all. The reply is the page - plain text on the background, aligned
    left, which is how a long answer stays readable instead of being boxed. */
+/* The answer is a card: a white panel with a hairline edge and a soft shadow, the way the design
+   file shows it. It was plain text on the background. */
 .chat-row.theirs .chat-bubble {
-  border-radius: 0;
-  padding-left: 0;
-  background: none;
-  color: #17151d;
+  border-radius: 18px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  box-shadow: 0 6px 22px rgba(24, 20, 60, 0.06);
+  color: #111;
   /* Every reply stops at three quarters of the line. Without this a long answer ran edge to
      edge and read like a page, while a short one was a small bubble - two shapes for the same
      voice. The cap keeps them one shape; a short reply is still only as wide as its words. */
@@ -129,7 +133,7 @@
 .chat-link-url {
   flex: 0 1 auto;
   min-width: 0;
-  color: #6330db;
+  color: #111111;
   font-size: 13px;
   white-space: nowrap;
   overflow: hidden;
@@ -150,8 +154,8 @@
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: #f3eefc;
-  color: #6330db;
+  background: #f0f0f0;
+  color: #111111;
   text-decoration: none;
 }
 
@@ -169,8 +173,8 @@
   padding: 0;
   border: 0;
   border-radius: 9px;
-  background: #f3eefc;
-  color: #6330db;
+  background: #f0f0f0;
+  color: #111111;
   cursor: pointer;
 }
 
@@ -218,13 +222,13 @@
 
 .chat-action:hover,
 .chat-action:focus-visible {
-  background: #f3eefc;
-  color: #6330db;
+  background: #f0f0f0;
+  color: #111111;
 }
 
 /* The rating that was chosen stays coloured, so the state is visible after the tap. */
 .chat-action.chat-rating.is-on {
-  color: #6330db;
+  color: #111111;
 }
 
 /* A 44px target is the smallest a thumb hits reliably; the icon stays small, the
@@ -311,7 +315,7 @@
    small label, the title in the reading colour, the URL in the copyable row the app uses. */
 .chat-sources {
   margin-top: 10px;
-  max-width: 75%;
+  max-width: 100%;
 }
 
 .chat-sources-label {
@@ -352,7 +356,7 @@
 
 .chat-chip:hover {
   background: #f4f2ff;
-  border-color: #6330db;
+  border-color: #111111;
   color: #4b21b3;
 }
 
@@ -371,4 +375,9 @@
 .chat-link:hover,
 .chat-link:focus-visible {
   text-decoration: underline;
+}
+
+/* The sent message was a narrow column. Half as wide again: 260px to 390px. */
+.chat-row.mine .chat-column {
+  max-width: 390px;
 }

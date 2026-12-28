@@ -336,8 +336,18 @@
   resize: none;
   font: inherit;
   font-size: 15px;
+  line-height: 1.5;
   color: #17151d;
-  max-height: 120px;
+  /* Two lines tall from the start, so the box does not jump on the first newline; it grows a line at a
+     time after that. */
+  min-height: 45px;
+  /* The box is two lines tall, so the first line of text sits on the lower one: typing starts from the
+     bottom, as it does in the app. */
+  padding-top: 22px;
+  /* The textarea grows with its own content in browsers that support it, so a second line cannot be
+     clipped below the box even if the script's height is not applied. */
+  field-sizing: content;
+  max-height: 225px;
   display: block;
 }
 
@@ -457,4 +467,593 @@
 
 @keyframes chatSpin {
   to { transform: rotate(360deg); }
+}
+
+/* The + and the microphone sit inside the message box, not beside it: the row is the box and the
+   field inside it loses its own border. */
+.composer-row {
+  align-items: flex-end;
+  border: 1.5px solid #c9c9c9;
+  border-radius: 18px;
+  background: #fff;
+  padding: 6px;
+  box-shadow: 0 4px 14px rgba(24, 20, 60, 0.08);
+}
+
+.composer-field {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 6px;
+}
+
+.composer-round {
+  background: transparent;
+  color: #111;
+  width: 38px;
+  height: 38px;
+  font-size: 22px;
+}
+
+.composer-round:hover {
+  background: #ececec;
+}
+
+/* The upper line of the two-line box carries the name, the way the app's composer does; the text is
+   typed on the lower line under it. */
+.composer-field {
+  position: relative;
+}
+
+.composer-field::before {
+  content: "Sankalp";
+  position: absolute;
+  left: 6px;
+  top: 7px;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: .01em;
+  color: #9a9a9a;
+  pointer-events: none;
+}
+
+
+/* The listening card shows a small moving waveform while the mic is on, and says "Transcribing…" while
+   the clip is being turned into text. */
+.listening-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 18px;
+}
+
+.listening-bars i {
+  display: block;
+  width: 3px;
+  height: 6px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: .7;
+  animation: listening-bar .9s ease-in-out infinite;
+}
+
+.listening-bars i:nth-child(2) { animation-delay: .1s; }
+.listening-bars i:nth-child(3) { animation-delay: .2s; }
+.listening-bars i:nth-child(4) { animation-delay: .3s; }
+.listening-bars i:nth-child(5) { animation-delay: .4s; }
+.listening-bars i:nth-child(6) { animation-delay: .5s; }
+.listening-bars i:nth-child(7) { animation-delay: .6s; }
+.listening-bars i:nth-child(8) { animation-delay: .7s; }
+.listening-bars i:nth-child(9) { animation-delay: .8s; }
+
+@keyframes listening-bar {
+  0%, 100% { height: 6px; }
+  50% { height: 18px; }
+}
+
+.listening-card.transcribing .listening-bars i {
+  animation: none;
+  height: 4px;
+  opacity: .35;
+}
+
+.listening-card.transcribing .listening-mic {
+  opacity: .4;
+}
+
+
+/* While the mic is on, the waveform sits inside the message box itself instead of a card below it. */
+.composer-row.listening .composer-field textarea {
+  display: none;
+}
+
+.composer-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+}
+
+.composer-bars[hidden] {
+  display: none;
+}
+
+.composer-bars i {
+  display: block;
+  width: 3px;
+  height: 6px;
+  border-radius: 2px;
+  background: #111;
+  opacity: .75;
+  animation: listening-bar .9s ease-in-out infinite;
+}
+
+.composer-bars i:nth-child(2) { animation-delay: .1s; }
+.composer-bars i:nth-child(3) { animation-delay: .2s; }
+.composer-bars i:nth-child(4) { animation-delay: .3s; }
+.composer-bars i:nth-child(5) { animation-delay: .4s; }
+.composer-bars i:nth-child(6) { animation-delay: .5s; }
+.composer-bars i:nth-child(7) { animation-delay: .6s; }
+.composer-bars i:nth-child(8) { animation-delay: .7s; }
+.composer-bars i:nth-child(9) { animation-delay: .8s; }
+
+.composer-row.transcribing .composer-bars i {
+  animation: none;
+  height: 4px;
+  opacity: .35;
+}
+
+/* The mic button turns into a tick while the mic is on: tapping it stops the recording. */
+.composer-mic.listening .app-icon {
+  display: none;
+}
+
+.composer-mic.listening::after {
+  content: "✓";
+  font-size: 20px;
+  line-height: 1;
+}
+
+
+/* The box keeps its height while the waveform is in it, and the bars sit on the typing line so the
+   Sankalp label above stays clear. */
+.composer-field {
+  min-height: 45px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.composer-bars {
+  padding-top: 22px;
+  height: 45px;
+  align-items: flex-end;
+}
+
+.composer-mic.listening .app-icon,
+.composer-mic.listening [data-app-icon] {
+  display: none !important;
+}
+
+/* While the clip is being transcribed the button spins: the person can see it is still working. */
+.composer-mic.transcribing .app-icon,
+.composer-mic.transcribing [data-app-icon] {
+  display: none !important;
+}
+
+.composer-mic.transcribing::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border: 2px solid #111;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: composer-spin .8s linear infinite;
+}
+
+@keyframes composer-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* The bars no longer animate on their own: their height comes from the microphone's level. */
+.composer-bars i {
+  animation: none;
+}
+
+
+/* The bars span the whole message box, not a short group at its left. */
+.composer-bars {
+  width: 100%;
+  justify-content: space-between;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+.composer-bars i {
+  flex: 1 1 auto;
+  max-width: 6px;
+}
+
+/* The bars fill the box edge to edge: the field is a flex row, so the bar group is given the whole
+   line rather than its content width. */
+.composer-row.listening .composer-bars {
+  flex: 1 1 100%;
+  width: 100%;
+  min-width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0;
+}
+
+.composer-row.listening .composer-bars i {
+  flex: 1 1 auto;
+  max-width: 5px;
+  margin: 0 auto;
+}
+
+
+/* Close-set bars: the JS makes as many as the width needs, so the row fills the box with small gaps. */
+.composer-row.listening .composer-bars {
+  gap: 2px;
+  justify-content: space-between;
+}
+
+.composer-row.listening .composer-bars i {
+  flex: 1 1 0;
+  max-width: 3px;
+  margin: 0;
+}
+
+
+/* The field grows with the textarea instead of pinning it to its own bottom edge - aligned to the
+   bottom, a taller textarea spilled above the field and the last line was the one cut off. */
+.composer-field {
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.composer-field textarea {
+  align-self: stretch;
+}
+
+
+/* The Sankalp label sits above the box's top-left corner, outside it - inside, it collided with the
+   first line of text. */
+.composer-field::before {
+  content: none;
+}
+
+.composer-row {
+  position: relative;
+  margin-top: 18px;
+}
+
+.composer-row::before {
+  content: "Sankalp";
+  position: absolute;
+  left: 12px;
+  top: -17px;
+  font-size: 12px;
+  line-height: 1;
+  color: #9a9a9a;
+  pointer-events: none;
+}
+
+
+/* The Sankalp label is a coloured bar across the whole width, sitting on the box's top edge. */
+.composer-row::before {
+  content: none;
+}
+
+.composer-row {
+  margin-top: 0;
+}
+
+.composer-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 14px;
+  background: #f6e9e4;
+  color: #8a4a3a;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 18px 18px 0 0;
+  border: 1px solid #e9d6cf;
+  border-bottom: 0;
+}
+
+.composer-label-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #c2543c;
+  color: #fff;
+  font-size: 11px;
+}
+
+.composer-label-icon svg {
+  display: block;
+}
+
+.composer-label + .composer-row {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* The mic and send buttons: a solid black disc with a white mark and a soft shadow. The purple fill
+   read as a cheap gradient. */
+.composer-round.composer-mic,
+.composer-round.composer-send {
+  background: #111;
+  color: #fff;
+  border: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+
+.composer-round.composer-mic:hover,
+.composer-round.composer-send:hover {
+  background: #000;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+  transform: translateY(-1px);
+}
+
+.composer-round.composer-mic:active,
+.composer-round.composer-send:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+
+.composer-round.composer-send .send-arrow {
+  color: #fff;
+}
+
+/* The mic mark was a hand-drawn glyph. This is a clean vector: a capsule, a cradle and a stem. */
+.composer-mic .mic-svg {
+  display: block;
+}
+
+/* The mic mark is an svg now, so it has to be hidden while listening too: both marks showed. */
+.composer-mic.listening .mic-svg,
+.composer-mic.transcribing .mic-svg {
+  display: none;
+}
+
+.composer-mic.listening::after {
+  content: "✓";
+  font-size: 20px;
+  line-height: 1;
+  color: #fff;
+}
+
+/* While the clip is transcribed the button shows a spinning ring, not a rotating tick: the tick rule
+   came later and was the one that turned. */
+.composer-mic.transcribing::after,
+.composer-mic.listening.transcribing::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border: 2px solid #fff;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: composer-spin .8s linear infinite;
+}
+
+/* The cancel button beside the mic while listening: same disc, a cross mark. */
+.composer-round.composer-cancel {
+  background: #111;
+  color: #fff;
+  border: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.composer-round.composer-cancel[hidden] {
+  display: none;
+}
+
+/* The + button matches the mic and send discs. */
+.composer-round.composer-plus {
+  background: #111;
+  color: #fff;
+  border: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+
+.composer-round.composer-plus:hover {
+  background: #000;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+  transform: translateY(-1px);
+}
+
+/* A touch lighter than pure black: the discs were too heavy on the eye. */
+.composer-round.composer-plus,
+.composer-round.composer-mic,
+.composer-round.composer-send,
+.composer-round.composer-cancel {
+  background: #3a3a3a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.composer-round.composer-plus:hover,
+.composer-round.composer-mic:hover,
+.composer-round.composer-send:hover,
+.composer-round.composer-cancel:hover {
+  background: #2a2a2a;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* Lighter again: a medium grey disc, still with the white mark. */
+.composer-round.composer-plus,
+.composer-round.composer-mic,
+.composer-round.composer-send,
+.composer-round.composer-cancel {
+  background: #5c5c5c;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.composer-round.composer-plus:hover,
+.composer-round.composer-mic:hover,
+.composer-round.composer-send:hover,
+.composer-round.composer-cancel:hover {
+  background: #4a4a4a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+/* Between the two: darker than #5c5c5c, lighter than #3a3a3a. */
+.composer-round.composer-plus,
+.composer-round.composer-mic,
+.composer-round.composer-send,
+.composer-round.composer-cancel {
+  background: #484848;
+}
+
+.composer-round.composer-plus:hover,
+.composer-round.composer-mic:hover,
+.composer-round.composer-send:hover,
+.composer-round.composer-cancel:hover {
+  background: #3a3a3a;
+}
+
+/* A step darker again. */
+.composer-round.composer-plus,
+.composer-round.composer-mic,
+.composer-round.composer-send,
+.composer-round.composer-cancel {
+  background: #3e3e3e;
+}
+
+.composer-round.composer-plus:hover,
+.composer-round.composer-mic:hover,
+.composer-round.composer-send:hover,
+.composer-round.composer-cancel:hover {
+  background: #323232;
+}
+
+/* Twice the last step darker. */
+.composer-round.composer-plus,
+.composer-round.composer-mic,
+.composer-round.composer-send,
+.composer-round.composer-cancel {
+  background: #2a2a2a;
+}
+
+.composer-round.composer-plus:hover,
+.composer-round.composer-mic:hover,
+.composer-round.composer-send:hover,
+.composer-round.composer-cancel:hover {
+  background: #1c1c1c;
+}
+
+/* The camera capture overlay: it was appended with no styling at all, so the camera opened behind an
+   invisible box and the button seemed to do nothing. */
+.camera-capture {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 20px;
+}
+
+.camera-capture video {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: 16px;
+  background: #111;
+}
+
+.camera-shoot,
+.camera-cancel {
+  font: inherit;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+}
+
+.camera-shoot {
+  background: #fff;
+  color: #111;
+  font-weight: 600;
+}
+
+.camera-cancel {
+  background: #2a2a2a;
+  color: #fff;
+}
+
+/* Full-screen camera: the video fills the whole screen and the two buttons float over it. */
+.camera-capture video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.camera-capture {
+  justify-content: flex-end;
+  gap: 12px;
+  padding-bottom: 32px;
+}
+
+.camera-capture::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 160px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.65));
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* The full-screen video sat above the two buttons. It goes behind them, and they stay on top. */
+.camera-capture video {
+  z-index: 0;
+}
+
+.camera-capture .camera-shoot,
+.camera-capture .camera-cancel {
+  position: relative;
+  z-index: 2;
+}
+
+/* The attachment preview sat on top of the Sankalp label bar. It gets its own space above it. */
+.pending-attachments {
+  position: relative;
+  z-index: 3;
+  margin-bottom: 10px;
+}
+
+.composer-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* The preview row is a flex child that could shrink, so the thumbnail was clipped at the top. It keeps
+   its own height now. */
+.pending-attachments {
+  flex: none;
+  min-height: 96px;
+  align-items: flex-start;
+}
+
+.pending-thumb {
+  flex: none;
+  height: 76px;
 }

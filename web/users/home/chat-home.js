@@ -334,7 +334,12 @@
     const pending = window.SankalpVibeSend?.getPending?.() || [];
     const hasText = Boolean((input?.value || '').trim());
     const showSend = hasText || pending.length > 0;
-    const isListening = Boolean(listening && !listening.hasAttribute('hidden'));
+    // The waveform is inside the message box now and the card below is always hidden, so the state
+    // comes from the row - reading the card kept turning the mic's listening class straight back off.
+    const isListening = Boolean(
+      document.querySelector('.composer-row.listening') ||
+      (listening && !listening.hasAttribute('hidden'))
+    );
 
     if (send) {
       send.hidden = !showSend;
@@ -347,7 +352,14 @@
   function autoGrow(event) {
     const input = event.target;
     input.style.height = 'auto';
-    input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
+    input.style.height = `${Math.min(input.scrollHeight, 225)}px`;
+
+    // Once the box is full, keep the newest line in view. After the height is applied the scroll has
+    // to be set again on the next frame, or the browser keeps the old position and the end is cut.
+    input.scrollTop = input.scrollHeight;
+    requestAnimationFrame(() => {
+      input.scrollTop = input.scrollHeight;
+    });
   }
 
   // home/home.js loads first and publishes SankalpVibeHome with its own init, and

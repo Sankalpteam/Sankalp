@@ -59,6 +59,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -289,10 +294,10 @@ private fun AttachmentImage(
         )
     } else {
         Box(
-            modifier = modifier.clip(RoundedCornerShape(9.dp)).background(Color(0xFFEDE7F8)),
+            modifier = modifier.clip(RoundedCornerShape(9.dp)).background(Color(0xFFEDEDED)),
             contentAlignment = Alignment.Center,
         ) {
-            Text("IMG", color = Color(0xFF5E2DD2), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Text("IMG", color = Color(0xFF2A2A2A), fontSize = 11.sp, fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -317,13 +322,13 @@ private fun PendingAttachmentPreview(
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     shape = RoundedCornerShape(9.dp),
-                    color = Color(0xFFF0E9FB),
+                    color = Color(0xFFF0F0F0),
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Text(
                             attachment.displayName.substringAfterLast('.', "").take(4)
                                 .uppercase().ifBlank { "FILE" },
-                            color = Color(0xFF5E2DD2),
+                            color = Color(0xFF2A2A2A),
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
                         )
@@ -341,7 +346,7 @@ private fun PendingAttachmentPreview(
         }
         Text(
             attachment.displayName,
-            color = Color(0xFF5E2DD2),
+            color = Color(0xFF2A2A2A),
             fontSize = 10.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -479,8 +484,8 @@ private fun SentAttachmentContent(attachments: List<ChatAttachment>) {
             Surface(
                 modifier = Modifier.widthIn(max = 220.dp),
                 shape = RoundedCornerShape(9.dp),
-                color = Color(0xFF8055DC),
-                border = BorderStroke(1.dp, Color(0xFFB69AEF)),
+                color = Color(0xFF2A2A2A),
+                border = BorderStroke(1.dp, Color(0xFFD0D0D0)),
             ) {
                 Text(
                     attachment.displayName,
@@ -650,7 +655,7 @@ private fun RecentChatRow(
                     .background(
                         androidx.compose.ui.graphics.Brush.linearGradient(
                             listOf(
-                                Color(0xFF703BE2),
+                                Color(0xFF2A2A2A),
                                 Color(0xFFB78BFF),
                             ),
                         ),
@@ -698,7 +703,7 @@ private fun RowScope.QuickPromptChip(
         ) {
             Text(
                 label,
-                color = Color(0xFF5E2DD2),
+                color = Color(0xFF2A2A2A),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
             )
@@ -786,6 +791,8 @@ fun HomeScreen(
     var isPlusMenuOpen by remember { mutableStateOf(false) }
     var isAddingAttachments by remember { mutableStateOf(false) }
     var isListening by remember { mutableStateOf(false) }
+    // 0..1 microphone level while listening; the waveform reads it.
+    var voiceLevel by remember { mutableStateOf(0f) }
     var voiceInputBase by remember { mutableStateOf("") }
     var voiceError by remember { mutableStateOf<String?>(null) }
     var isLoadingHistory by remember { mutableStateOf(!startNewChat) }
@@ -1870,7 +1877,7 @@ fun HomeScreen(
                 ) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(24.dp),
-                        color = Color(0xFF703BE2),
+                        color = Color(0xFF2A2A2A),
                         strokeWidth = 2.2.dp,
                     )
                 }
@@ -1907,7 +1914,7 @@ fun HomeScreen(
                                 if (welcomeName.isNotBlank()) {
                                     Text(
                                         " $welcomeName",
-                                        color = Color(0xFF703BE2),
+                                        color = Color(0xFF2A2A2A),
                                         fontSize = 19.sp,
                                         fontWeight = FontWeight.ExtraBold,
                                     )
@@ -1943,7 +1950,7 @@ fun HomeScreen(
                                             .background(
                                                 androidx.compose.ui.graphics.Brush.linearGradient(
                                                     listOf(
-                                                        Color(0xFF703BE2),
+                                                        Color(0xFF2A2A2A),
                                                         Color(0xFFB78BFF),
                                                     ),
                                                 ),
@@ -2284,7 +2291,7 @@ fun HomeScreen(
                                 ) {
                                     CircularProgressIndicator(
                                         modifier = Modifier.size(14.dp),
-                                        color = Color(0xFF703BE2),
+                                        color = Color(0xFF2A2A2A),
                                         strokeWidth = 1.8.dp,
                                     )
                                     Text(
@@ -2363,13 +2370,34 @@ fun HomeScreen(
             }
 
 
+            // The Sankalp label bar above the box, the way the web composer has it.
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 16.dp, end = 8.dp)
+                    .clip(RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp))
+                    .background(Color(0xFFF6E9E4))
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(18.dp).clip(CircleShape).background(Color(0xFFC2543C)))
+                    Text(
+                        text = "Sankalp",
+                        color = Color(0xFF8A4A3A),
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(start = 8.dp),
+                    )
+                }
+            }
+
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(
-                    modifier = Modifier.padding(end = 8.dp).size(42.dp).clip(CircleShape).background(Color(0xFFF5F2FB)).clickable(enabled = !isSending && !isAddingAttachments) {
+                    modifier = Modifier.padding(end = 8.dp).size(42.dp).clip(CircleShape).background(Color(0xFF2A2A2A)).clickable(enabled = !isSending && !isAddingAttachments) {
                         isPlusMenuOpen = true
                     },
                     contentAlignment = Alignment.Center,
-                ) { Text("+", color = Color(0xFF703BE2), fontSize = 25.sp, fontWeight = FontWeight.Medium) }
+                ) { Text("+", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.Medium) }
 
                 Surface(
                     modifier = Modifier.weight(1f).pointerInput(isPlusMenuOpen) {
@@ -2410,12 +2438,22 @@ fun HomeScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 15.dp, vertical = 13.dp)
-                            .heightIn(max = 120.dp),
+                            .heightIn(min = 45.dp, max = 225.dp),
                         // Keep the composer available while an AI reply is in progress.
                         // The send action remains locked until the current reply finishes.
                         enabled = true,
                         textStyle = androidx.compose.ui.text.TextStyle(color = Color(0xFF17151D), fontSize = 15.sp),
-                        decorationBox = { innerTextField -> Box { if (input.isEmpty()) Text("Message Sankalp", color = Color(0xFF8A8492), fontSize = 15.sp); innerTextField() } },
+                        decorationBox = { innerTextField ->
+                            if (isListening) {
+                                // The bars follow the microphone level, like the web's waveform.
+                                VoiceWaveBars(level = voiceLevel)
+                            } else {
+                                Box {
+                                    if (input.isEmpty()) Text("Message Sankalp", color = Color(0xFF8A8492), fontSize = 15.sp)
+                                    innerTextField()
+                                }
+                            }
+                        },
                     )
                 }
 
@@ -2430,7 +2468,7 @@ fun HomeScreen(
                         .padding(start = 8.dp)
                         .size(48.dp)
                         .clip(CircleShape)
-                        .background(if (isListening) Color(0xFF703BE2) else Color(0xFFF5F2FB))
+                        .background(Color(0xFF2A2A2A))
                         .clickable(enabled = !isSending) {
                             isPlusMenuOpen = false
                             onVoiceButtonClick()
@@ -2440,7 +2478,7 @@ fun HomeScreen(
                     Icon(
                         imageVector = Icons.Outlined.Mic,
                         contentDescription = if (isListening) "Stop voice input" else "Voice input",
-                        tint = if (isListening) Color.White else Color(0xFF4A4650),
+                        tint = Color.White,
                         modifier = Modifier.size(21.dp),
                     )
                 }
@@ -2451,7 +2489,7 @@ fun HomeScreen(
                             .padding(start = 8.dp)
                             .size(48.dp)
                             .clip(CircleShape)
-                            .background(if (canSend) Color(0xFF703BE2) else Color(0xFFE7E3EC))
+                            .background(if (canSend) Color(0xFF2A2A2A) else Color(0xFF9A9A9A))
                             .clickable(enabled = canSend, onClick = ::sendMessage),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -2493,7 +2531,7 @@ fun HomeScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Box(
-                            modifier = Modifier.size(34.dp).clip(CircleShape).background(Color(0xFF703BE2)),
+                            modifier = Modifier.size(34.dp).clip(CircleShape).background(Color(0xFF2A2A2A)),
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
@@ -2718,12 +2756,7 @@ private fun MessageActions(
                 }
             }
 
-            if (onRetry != null) {
-                IconAction(
-                    icon = Icons.Outlined.Refresh,
-                    label = "Ask again",
-                ) { onRetry() }
-            }
+            // The retry (ask again) button is gone, as on the web: the question can be typed again.
         }
     }
 }
@@ -2889,6 +2922,39 @@ private fun ReplyLinkRow(
                     modifier = Modifier.size(16.dp),
                 )
             }
+        }
+    }
+}
+
+
+/** The listening waveform: a row of bars, tallest in the middle, driven by the mic level. */
+@androidx.compose.runtime.Composable
+private fun VoiceWaveBars(level: Float) {
+    val transition = rememberInfiniteTransition(label = "voice-wave")
+    val phase by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(900), RepeatMode.Restart),
+        label = "voice-phase",
+    )
+
+    Row(
+        modifier = Modifier.fillMaxWidth().height(22.dp),
+        verticalAlignment = Alignment.Bottom,
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        for (index in 0 until 40) {
+            val distance = kotlin.math.abs(index - 19.5f) / 19.5f
+            val shape = 1f - distance * 0.65f
+            val wave = kotlin.math.abs(kotlin.math.sin((phase + index * 0.15f) * 6.28f))
+            val height = (4f + (level.coerceIn(0f, 1f) * 0.6f + wave * 0.4f) * 22f * shape).coerceAtLeast(3f)
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(height.dp)
+                    .clip(RoundedCornerShape(2.dp))
+                    .background(Color(0xFF2A2A2A)),
+            )
         }
     }
 }
