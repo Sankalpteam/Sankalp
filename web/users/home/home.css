@@ -703,3 +703,15 @@
   max-width: 3px;
   margin: 0;
 }
+
+
+/* The field grows with the textarea instead of pinning it to its own bottom edge - aligned to the
+   bottom, a taller textarea spilled above the field and the last line was the one cut off. */
+.composer-field {
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.composer-field textarea {
+  align-self: stretch;
+}

@@ -354,9 +354,12 @@
     input.style.height = 'auto';
     input.style.height = `${Math.min(input.scrollHeight, 225)}px`;
 
-    // Once the box is full, keep the newest line in view: the text grew downwards and the line being
-    // typed was hidden below the box.
+    // Once the box is full, keep the newest line in view. After the height is applied the scroll has
+    // to be set again on the next frame, or the browser keeps the old position and the end is cut.
     input.scrollTop = input.scrollHeight;
+    requestAnimationFrame(() => {
+      input.scrollTop = input.scrollHeight;
+    });
   }
 
   // home/home.js loads first and publishes SankalpVibeHome with its own init, and
