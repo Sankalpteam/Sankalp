@@ -919,3 +919,18 @@
 .composer-round.composer-cancel:hover {
   background: #3a3a3a;
 }
+
+/* A step darker again. */
+.composer-round.composer-plus,
+.composer-round.composer-mic,
+.composer-round.composer-send,
+.composer-round.composer-cancel {
+  background: #3e3e3e;
+}
+
+.composer-round.composer-plus:hover,
+.composer-round.composer-mic:hover,
+.composer-round.composer-send:hover,
+.composer-round.composer-cancel:hover {
+  background: #323232;
+}
