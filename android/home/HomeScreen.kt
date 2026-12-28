@@ -289,10 +289,10 @@ private fun AttachmentImage(
         )
     } else {
         Box(
-            modifier = modifier.clip(RoundedCornerShape(9.dp)).background(Color(0xFFEDE7F8)),
+            modifier = modifier.clip(RoundedCornerShape(9.dp)).background(Color(0xFFEDEDED)),
             contentAlignment = Alignment.Center,
         ) {
-            Text("IMG", color = Color(0xFF5E2DD2), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Text("IMG", color = Color(0xFF2A2A2A), fontSize = 11.sp, fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -317,13 +317,13 @@ private fun PendingAttachmentPreview(
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     shape = RoundedCornerShape(9.dp),
-                    color = Color(0xFFF0E9FB),
+                    color = Color(0xFFF0F0F0),
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Text(
                             attachment.displayName.substringAfterLast('.', "").take(4)
                                 .uppercase().ifBlank { "FILE" },
-                            color = Color(0xFF5E2DD2),
+                            color = Color(0xFF2A2A2A),
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
                         )
@@ -341,7 +341,7 @@ private fun PendingAttachmentPreview(
         }
         Text(
             attachment.displayName,
-            color = Color(0xFF5E2DD2),
+            color = Color(0xFF2A2A2A),
             fontSize = 10.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -479,8 +479,8 @@ private fun SentAttachmentContent(attachments: List<ChatAttachment>) {
             Surface(
                 modifier = Modifier.widthIn(max = 220.dp),
                 shape = RoundedCornerShape(9.dp),
-                color = Color(0xFF8055DC),
-                border = BorderStroke(1.dp, Color(0xFFB69AEF)),
+                color = Color(0xFF2A2A2A),
+                border = BorderStroke(1.dp, Color(0xFFD0D0D0)),
             ) {
                 Text(
                     attachment.displayName,
@@ -650,7 +650,7 @@ private fun RecentChatRow(
                     .background(
                         androidx.compose.ui.graphics.Brush.linearGradient(
                             listOf(
-                                Color(0xFF703BE2),
+                                Color(0xFF2A2A2A),
                                 Color(0xFFB78BFF),
                             ),
                         ),
@@ -698,7 +698,7 @@ private fun RowScope.QuickPromptChip(
         ) {
             Text(
                 label,
-                color = Color(0xFF5E2DD2),
+                color = Color(0xFF2A2A2A),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
             )
@@ -1870,7 +1870,7 @@ fun HomeScreen(
                 ) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(24.dp),
-                        color = Color(0xFF703BE2),
+                        color = Color(0xFF2A2A2A),
                         strokeWidth = 2.2.dp,
                     )
                 }
@@ -1907,7 +1907,7 @@ fun HomeScreen(
                                 if (welcomeName.isNotBlank()) {
                                     Text(
                                         " $welcomeName",
-                                        color = Color(0xFF703BE2),
+                                        color = Color(0xFF2A2A2A),
                                         fontSize = 19.sp,
                                         fontWeight = FontWeight.ExtraBold,
                                     )
@@ -1943,7 +1943,7 @@ fun HomeScreen(
                                             .background(
                                                 androidx.compose.ui.graphics.Brush.linearGradient(
                                                     listOf(
-                                                        Color(0xFF703BE2),
+                                                        Color(0xFF2A2A2A),
                                                         Color(0xFFB78BFF),
                                                     ),
                                                 ),
@@ -2284,7 +2284,7 @@ fun HomeScreen(
                                 ) {
                                     CircularProgressIndicator(
                                         modifier = Modifier.size(14.dp),
-                                        color = Color(0xFF703BE2),
+                                        color = Color(0xFF2A2A2A),
                                         strokeWidth = 1.8.dp,
                                     )
                                     Text(
@@ -2369,7 +2369,7 @@ fun HomeScreen(
                         isPlusMenuOpen = true
                     },
                     contentAlignment = Alignment.Center,
-                ) { Text("+", color = Color(0xFF703BE2), fontSize = 25.sp, fontWeight = FontWeight.Medium) }
+                ) { Text("+", color = Color(0xFF2A2A2A), fontSize = 25.sp, fontWeight = FontWeight.Medium) }
 
                 Surface(
                     modifier = Modifier.weight(1f).pointerInput(isPlusMenuOpen) {
@@ -2430,7 +2430,7 @@ fun HomeScreen(
                         .padding(start = 8.dp)
                         .size(48.dp)
                         .clip(CircleShape)
-                        .background(if (isListening) Color(0xFF703BE2) else Color(0xFFF5F2FB))
+                        .background(if (isListening) Color(0xFF2A2A2A) else Color(0xFFF5F2FB))
                         .clickable(enabled = !isSending) {
                             isPlusMenuOpen = false
                             onVoiceButtonClick()
@@ -2451,7 +2451,7 @@ fun HomeScreen(
                             .padding(start = 8.dp)
                             .size(48.dp)
                             .clip(CircleShape)
-                            .background(if (canSend) Color(0xFF703BE2) else Color(0xFFE7E3EC))
+                            .background(if (canSend) Color(0xFF2A2A2A) else Color(0xFFE7E3EC))
                             .clickable(enabled = canSend, onClick = ::sendMessage),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -2493,7 +2493,7 @@ fun HomeScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Box(
-                            modifier = Modifier.size(34.dp).clip(CircleShape).background(Color(0xFF703BE2)),
+                            modifier = Modifier.size(34.dp).clip(CircleShape).background(Color(0xFF2A2A2A)),
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(

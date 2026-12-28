@@ -193,7 +193,7 @@ fun InAppBrowserScreen(
                     CircularProgressIndicator(
                         modifier = Modifier.size(20.dp),
                         strokeWidth = 2.dp,
-                        color = Color(0xFF703BE2),
+                        color = Color(0xFF2A2A2A),
                     )
                 }
             }
