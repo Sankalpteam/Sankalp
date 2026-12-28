@@ -610,3 +610,23 @@
   font-size: 20px;
   line-height: 1;
 }
+
+
+/* The box keeps its height while the waveform is in it, and the bars sit on the typing line so the
+   Sankalp label above stays clear. */
+.composer-field {
+  min-height: 45px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.composer-bars {
+  padding-top: 22px;
+  height: 45px;
+  align-items: flex-end;
+}
+
+.composer-mic.listening .app-icon,
+.composer-mic.listening [data-app-icon] {
+  display: none !important;
+}
