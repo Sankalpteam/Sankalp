@@ -1,6 +1,6 @@
 /* Check for updates. The same shape as the About screen: the app's sheet, the
    modal head with its close box, 37dp meta rows over an #e3dfe8 divider, and a
-   full-width button on the #6330DB to #9147ED gradient. */
+   full-width button on the #111111 to #9147ED gradient. */
 
 .update-page .modal-head h2
 {
@@ -34,7 +34,7 @@
 
 .update-status.is-new
 {
-  color:#6330db;
+  color:#111111;
   font-weight:700
 }
 
@@ -81,7 +81,7 @@
   border-radius:13px;
   background:linear-gradient(
     90deg,
-    #6330db 0%,
+    #111111 0%,
     #9147ed 100%
   );
   color:#fff;
@@ -98,7 +98,7 @@
   border:1px solid #e3dfe8;
   border-radius:13px;
   background:#fff;
-  color:#6330db;
+  color:#111111;
   font-size:13px;
   font-weight:700;
   cursor:pointer

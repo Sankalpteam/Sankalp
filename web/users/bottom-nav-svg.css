@@ -36,7 +36,7 @@
   border-radius: 30px;
   background: linear-gradient(
     to bottom,
-    #faf8ff,
+    #fafafa,
     #f5f0fa 50%,
     #eee7f7
   );
@@ -278,7 +278,7 @@
        it white here is what made the tabs look washed out. */
     background: linear-gradient(
       to bottom,
-      #faf8ff,
+      #fafafa,
       #f5f0fa 50%,
       #eee7f7
     ) !important;

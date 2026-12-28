@@ -198,24 +198,24 @@
 }
   </script>
 
-  <link rel="stylesheet" href="style.css?v=20261217b" />
-  <link rel="stylesheet" href="home/home.css?v=20261109a" />
-  <link rel="stylesheet" href="home/message/message.css?v=20261130a" />
-  <link rel="stylesheet" href="home/plus/plus.css?v=20261109a" />
+  <link rel="stylesheet" href="style.css?v=20261227c" />
+  <link rel="stylesheet" href="home/home.css?v=20261228ac" />
+  <link rel="stylesheet" href="home/message/message.css?v=20261228a" />
+  <link rel="stylesheet" href="home/plus/plus.css?v=20261227c" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap" />
-  <link rel="stylesheet" href="vibe/vibe.css?v=20261109a" />
-  <link rel="stylesheet" href="shared/safe-layout/safe-layout.css?v=20261109a" />
-  <link rel="stylesheet" href="bottom-nav-svg.css?v=20261109a" />
-  <link rel="stylesheet" href="shared/app-icons.css?v=20261109a" />
-  <link rel="stylesheet" href="menu/style.css?v=20261118a" />
-  <link rel="stylesheet" href="settings/settings.css?v=20261202a" />
-  <link rel="stylesheet" href="settings/profile/style.css?v=20261118a" />
-  <link rel="stylesheet" href="settings/update/style.css?v=20261118a" />
-  <link rel="stylesheet" href="settings/profile/change-email/style.css?v=20261118a" />
-  <link rel="stylesheet" href="settings/profile/change-mobile-number/style.css?v=20261118a" />
-  <link rel="stylesheet" href="authentication/auth.css?v=20261128a" />
-  <link rel="stylesheet" href="authentication/forgot-password/style.css?v=20261118a" />
+  <link rel="stylesheet" href="vibe/vibe.css?v=20261227c" />
+  <link rel="stylesheet" href="shared/safe-layout/safe-layout.css?v=20261227c" />
+  <link rel="stylesheet" href="bottom-nav-svg.css?v=20261227c" />
+  <link rel="stylesheet" href="shared/app-icons.css?v=20261227c" />
+  <link rel="stylesheet" href="menu/style.css?v=20261227c" />
+  <link rel="stylesheet" href="settings/settings.css?v=20261227c" />
+  <link rel="stylesheet" href="settings/profile/style.css?v=20261227c" />
+  <link rel="stylesheet" href="settings/update/style.css?v=20261227c" />
+  <link rel="stylesheet" href="settings/profile/change-email/style.css?v=20261227c" />
+  <link rel="stylesheet" href="settings/profile/change-mobile-number/style.css?v=20261227c" />
+  <link rel="stylesheet" href="authentication/auth.css?v=20261227c" />
+  <link rel="stylesheet" href="authentication/forgot-password/style.css?v=20261227c" />
 </head>
 
 <body>
@@ -377,6 +377,19 @@
       ></div>
 
       <div class="chat-composer">
+        <div class="composer-label">
+          <span class="composer-label-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="8" width="16" height="12" rx="4"></rect>
+              <path d="M12 8V5"></path>
+              <circle cx="12" cy="3.5" r="1.5" fill="currentColor" stroke="none"></circle>
+              <circle cx="9" cy="14" r="1.4" fill="currentColor" stroke="none"></circle>
+              <circle cx="15" cy="14" r="1.4" fill="currentColor" stroke="none"></circle>
+              <path d="M9.5 17.5h5"></path>
+            </svg>
+          </span>
+          <span>Sankalp</span>
+        </div>
         <div class="composer-row">
           <button
             type="button"
@@ -388,6 +401,9 @@
           </button>
 
           <div class="composer-field">
+            <span class="composer-bars" id="composerBars" hidden aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </span>
             <textarea
               id="chatInput"
               rows="1"
@@ -398,14 +414,28 @@
 
           <button
             type="button"
+            class="composer-round composer-cancel"
+            id="voiceCancelBtn"
+            aria-label="Cancel voice input"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12"></path>
+              <path d="M18 6L6 18"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
             class="composer-round composer-mic"
             id="voiceBtn"
             aria-label="Voice input"
           >
-            <span
-              data-app-icon="mic"
-              data-app-icon-class="app-icon app-icon-lg"
-            ></span>
+            <svg class="mic-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="2.5" width="6" height="11" rx="3"></rect>
+              <path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path>
+              <path d="M12 17.5V21"></path>
+            </svg>
           </button>
 
           <button
@@ -433,7 +463,10 @@
           hidden
         >
           <span class="listening-mic" data-app-icon="mic" data-app-icon-class="app-icon app-icon-sm"></span>
-          <span>Listening… tap mic to stop</span>
+          <span class="listening-bars" id="listeningBars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </span>
+          <span class="listening-text" id="listeningText">Listening…</span>
         </div>
       </div>
     </section>
@@ -949,58 +982,58 @@
        page makes goes to the site's own origin instead of the API, and each one 404s - which the
        Plugins screen reports as "could not reach its server". config.js was loaded by four pages and
        this was not one of them. -->
-  <script src="config.js?v=20261217a"></script>
-  <script src="authentication/firebase-config.js?v=20261109a"></script>
-  <script src="authentication/firebase-auth.js?v=20261109a"></script>
-  <script src="authentication/indoverification.js?v=20261109a"></script>
-  <script src="authentication/consent.js?v=20261127a"></script>
-  <script src="authentication/firebase-auth-otp.js?v=20261118b"></script>
-  <script src="authentication/auth-session-persistence.js?v=20261109a"></script>
-  <script src="authentication/forgot-password/script.js?v=20261109a"></script>
-  <script src="authentication/auth-page.js?v=20261128a"></script>
-  <script src="authentication/login/login.js?v=20261128a"></script>
-  <script src="authentication/sign-up/signup.js?v=20261128a"></script>
+  <script src="config.js?v=20261227c"></script>
+  <script src="authentication/firebase-config.js?v=20261227c"></script>
+  <script src="authentication/firebase-auth.js?v=20261227c"></script>
+  <script src="authentication/indoverification.js?v=20261227c"></script>
+  <script src="authentication/consent.js?v=20261227c"></script>
+  <script src="authentication/firebase-auth-otp.js?v=20261227c"></script>
+  <script src="authentication/auth-session-persistence.js?v=20261227c"></script>
+  <script src="authentication/forgot-password/script.js?v=20261227c"></script>
+  <script src="authentication/auth-page.js?v=20261227c"></script>
+  <script src="authentication/login/login.js?v=20261227c"></script>
+  <script src="authentication/sign-up/signup.js?v=20261227c"></script>
 
-  <script src="home/home.js?v=20261109a"></script>
-  <script src="home/chat-home.js?v=20261130a"></script>
-  <script src="shared/branding.js?v=20261118a"></script>
-  <script src="shared/app-icons.js?v=20261109a"></script>
+  <script src="home/home.js?v=20261227c"></script>
+  <script src="home/chat-home.js?v=20261228d"></script>
+  <script src="shared/branding.js?v=20261227c"></script>
+  <script src="shared/app-icons.js?v=20261227c"></script>
   <!-- One place that turns a failure into a sentence. Screens used to invent their own, and
        some of them showed the machinery: "Sankalp backend returned 401". -->
-  <script src="shared/errors.js?v=20261118a"></script>
-  <script src="shared/core.js?v=20261118a"></script>
-  <script src="shared/state.js?v=20261109a"></script>
+  <script src="shared/errors.js?v=20261227c"></script>
+  <script src="shared/core.js?v=20261227c"></script>
+  <script src="shared/state.js?v=20261227c"></script>
 
   <!-- The web counterpart of android/menu/data/UserDataRepository.kt. Profile
        and Memory read and write through it, and Chat History lists through it.
        It was written and then never loaded by anything, so all three reported
        "Cannot read properties of undefined (reading 'readProfile')" instead of
        showing their data. -->
-  <script src="menu/data/user-data.js?v=20261109a"></script>
-  <script src="shared/cloud-accounts.js?v=20261109a"></script>
-  <script src="lobby/accounts/totp.js?v=20261109a"></script>
-  <script src="authentication/secure-session.js?v=20261109a"></script>
-  <script src="shared/persistence.js?v=20261109a"></script>
+  <script src="menu/data/user-data.js?v=20261227c"></script>
+  <script src="shared/cloud-accounts.js?v=20261227c"></script>
+  <script src="lobby/accounts/totp.js?v=20261227c"></script>
+  <script src="authentication/secure-session.js?v=20261227c"></script>
+  <script src="shared/persistence.js?v=20261227c"></script>
 
-  <script src="menu/script.js?v=20261218b"></script>
-  <script src="lobby/accounts/search/script.js?v=20261109a"></script>
-  <script src="lobby/accounts/accounts/edit/script.js?v=20261109a"></script>
-  <script src="lobby/accounts/accounts/edit/edit.js?v=20261109a"></script>
-  <script src="lobby/accounts/totp-controller.js?v=20261128a"></script>
-  <script src="lobby/accounts/accounts-view.js?v=20261128a"></script>
-  <script src="shared/favorite.js?v=20261109a"></script>
+  <script src="menu/script.js?v=20261227c"></script>
+  <script src="lobby/accounts/search/script.js?v=20261227c"></script>
+  <script src="lobby/accounts/accounts/edit/script.js?v=20261227c"></script>
+  <script src="lobby/accounts/accounts/edit/edit.js?v=20261227c"></script>
+  <script src="lobby/accounts/totp-controller.js?v=20261227c"></script>
+  <script src="lobby/accounts/accounts-view.js?v=20261227c"></script>
+  <script src="shared/favorite.js?v=20261227c"></script>
 
-  <script src="settings/profile/script.js?v=20261109a"></script>
-  <script src="settings/update/script.js?v=20261109a"></script>
-  <script src="settings/profile/change-mobile-number/script.js?v=20261109a"></script>
-  <script src="settings/profile/change-email/script.js?v=20261109a"></script>
-  <script src="settings/settings.js?v=20261202a"></script>
+  <script src="settings/profile/script.js?v=20261227c"></script>
+  <script src="settings/update/script.js?v=20261227c"></script>
+  <script src="settings/profile/change-mobile-number/script.js?v=20261227c"></script>
+  <script src="settings/profile/change-email/script.js?v=20261227c"></script>
+  <script src="settings/settings.js?v=20261227c"></script>
 
-  <script src="shared/navigation.js?v=20261118a"></script>
-  <script src="shared/navigation-icons.js?v=20261109a"></script>
+  <script src="shared/navigation.js?v=20261227c"></script>
+  <script src="shared/navigation-icons.js?v=20261227c"></script>
 
-  <script src="shared/events.js?v=20261205a"></script>
-  <script src="shared/safe-layout/safe-layout.js?v=20261109a"></script>
+  <script src="shared/events.js?v=20261227c"></script>
+  <script src="shared/safe-layout/safe-layout.js?v=20261227c"></script>
 
   <!-- Leaving the splash.
 

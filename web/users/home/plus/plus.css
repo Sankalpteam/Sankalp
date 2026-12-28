@@ -1,10 +1,20 @@
+/* A small popover above the + button, not a full-screen sheet: the options are four short rows and
+   the conversation stays visible behind them. */
 .plus-sheet {
   position: fixed;
-  inset: 0;
+  /* Above the + button, which is at the left edge of the conversation column - not the left edge of
+     the window, where it opened over the menu. */
+  left: calc(var(--menu-w, 0px) + 18px);
+  bottom: 84px;
   z-index: 40;
   display: flex;
   align-items: flex-end;
   justify-content: flex-start;
+  pointer-events: none;
+}
+
+.plus-sheet > * {
+  pointer-events: auto;
 }
 
 .plus-sheet[hidden] {
@@ -14,14 +24,15 @@
 /* The app's sheet is three quarters of the width, forty per cent of the
    height, and flush against the bottom left. */
 .plus-sheet-card {
-  width: 75%;
-  height: 40%;
+  width: 220px;
+  height: auto;
+  max-height: 60vh;
   margin: 0;
-  padding: 9px 14px;
+  padding: 6px 8px;
   background: #fff;
-  border: 1px solid #e3dfe8;
-  border-radius: 20px 20px 0 0;
-  box-shadow: 0 -8px 30px #0000001f;
+  border: 1px solid #e6e6e6;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(24, 20, 60, 0.16);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -29,11 +40,7 @@
 }
 
 .plus-grip {
-  width: 34px;
-  height: 4px;
-  border-radius: 999px;
-  background: #dad5e1;
-  margin: 4px auto 6px;
+  display: none;
 }
 
 .plus-option {
@@ -62,7 +69,7 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: #f3edff;
+  background: #f0f0f0;
   color: #7040c8;
   display: grid;
   place-items: center;

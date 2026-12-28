@@ -400,7 +400,7 @@ body {
   border-radius: 20px;
   display: grid;
   place-items: center;
-  background: #f3edff;
+  background: #f0f0f0;
   color: #703be2;
   font-size: 30px;
 }
@@ -493,9 +493,9 @@ body {
   padding: 19px 15px;
   background: linear-gradient(
     to bottom,
-    #faf8ff,
-    #f2ecfa 50%,
-    #f8f4fc
+    #fafafa,
+    #f5f5f5 50%,
+    #fafafa
   );
   border-radius: 0 26px 26px 0;
   box-shadow: 0 0 22px rgba(52, 30, 96, 0.22);
@@ -523,7 +523,7 @@ body {
   color: #9a92a8;
   position: sticky;
   bottom: 0;
-  background: linear-gradient(to bottom, rgba(248, 244, 252, 0) 0%, #f8f4fc 42%);
+  background: linear-gradient(to bottom, rgba(248, 244, 252, 0) 0%, #fafafa 42%);
 }
 
 .drawer-powered a {
@@ -628,7 +628,7 @@ body {
   display: grid;
   place-items: center;
   border-radius: 10px;
-  background: linear-gradient(160deg, #ffffff, #f8f4fc);
+  background: linear-gradient(160deg, #ffffff, #fafafa);
   color: #51627d;
 }
 
@@ -842,7 +842,7 @@ body {
   height: 48px;
   border: 0;
   border-radius: 13px;
-  background: linear-gradient(90deg, #6330db, #9147ed);
+  background: linear-gradient(90deg, #111111, #9147ed);
   color: #fff;
   font-weight: 800;
   margin-top: 10px;
@@ -929,7 +929,7 @@ body {
 .token-code {
   font-size: 43px;
   font-weight: 900;
-  color: #6330db;
+  color: #111111;
   letter-spacing: 3px;
 }
 
@@ -1492,7 +1492,7 @@ html, body { height: 100%; }
 }
 
 .chat-rename-actions #chatRenameSave {
-  background: #6330DB;
+  background: #111111;
   color: #FFFFFF;
 }
 
@@ -1522,4 +1522,74 @@ html.booting body {
 [class$="-back"] span[data-app-icon] {
   color: #201b28 !important;
   fill: currentColor;
+}
+
+/* Two layouts only: below 64rem a phone (the drawer slides over the app), and from 64rem a desktop
+   where the menu and the conversation are two grid columns that scroll on their own. The earlier
+   attempts moved the drawer with fixed widths and transforms; a grid column needs neither. */
+@media (min-width: 48rem) {
+  /* The menu column's width, so anything anchored to the conversation (the + popover) can start
+     after it. The older 1024px block defined it too; below that width it was unset. */
+  :root { --menu-w: 264px; --nav-w: 92px; }
+
+  body {
+    display: grid;
+    grid-template-columns: var(--menu-w, 15rem) minmax(0, 1fr) var(--nav-w, 92px);
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* The drawer comes after the app in the markup, so without a column it took the second one and the
+     menu ended up on the right with the conversation squeezed into the left. */
+  .drawer {
+    grid-column: 1;
+    grid-row: 1;
+    position: static;
+    left: auto;
+    transform: none;
+    width: auto;
+    max-width: none;
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    pointer-events: auto;
+    z-index: 1;
+  }
+
+  .drawer-panel {
+    position: static;
+    width: auto;
+    height: 100%;
+    transform: none;
+    transition: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .drawer-backdrop {
+    display: none;
+  }
+
+  /* On a desktop the menu is always open, so nothing opens or closes it. The brand in the chat
+     header goes too: the menu already carries Sankalp, and the conversation starts at the top. */
+  .menu-top-btn,
+  .drawer-close,
+  .topbar .brand {
+    display: none !important;
+  }
+
+  /* The whole header goes on a desktop: the menu has the name and the conversation starts at the
+     top instead of leaving an empty strip. */
+  .topbar {
+    display: none !important;
+  }
+
+  .phone-shell {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    height: 100dvh !important;
+  }
 }

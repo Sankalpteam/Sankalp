@@ -15,7 +15,7 @@ background:var(--tint);border:1px solid var(--line);padding:5px 10px;border-radi
 .dev-top .spacer{flex:1}
 .dev-top a.toplink{color:var(--dim);text-decoration:none;font-size:13px;font-weight:600;padding:8px 10px;border-radius:9px}
 .dev-top a.toplink:hover{background:var(--tint);color:var(--brand)}
-.dev-top a.toplink.on{background:#efe6ff;color:var(--brand)}
+.dev-top a.toplink.on{background:#f0f0f0;color:var(--brand)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px 70px}
 .btn{border:0;font-family:inherit;font-size:13.5px;font-weight:700;padding:13px 22px;border-radius:11px;
 cursor:pointer;text-decoration:none;display:inline-block}
@@ -25,7 +25,7 @@ box-shadow:0 10px 22px -12px rgba(94,45,210,.75)}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap}
 
 .hero{padding:54px 0 26px;background:
-radial-gradient(720px 260px at 8% -30%, #efe6ff 0%, transparent 70%),
+radial-gradient(720px 260px at 8% -30%, #f0f0f0 0%, transparent 70%),
 radial-gradient(560px 220px at 95% -10%, #f3ecff 0%, transparent 65%)}
 .hero h1{font-size:40px;line-height:1.08;letter-spacing:-1.4px;margin:0 0 14px;max-width:20ch}
 .hero p{color:var(--dim);font-size:15px;line-height:1.65;max-width:58ch;margin:0 0 24px}
