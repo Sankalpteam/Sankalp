@@ -70,6 +70,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Refresh
@@ -2395,12 +2397,50 @@ fun HomeScreen(
                         },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Mic,
-                        contentDescription = if (isListening) "Stop voice input" else "Voice input",
-                        tint = Color.White,
-                        modifier = Modifier.size(21.dp),
-                    )
+                    when {
+                        // While the clip is sent the button shows a spinning ring, as on the web.
+                        isTranscribing -> CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            color = Color.White,
+                            strokeWidth = 2.dp,
+                        )
+                        // While listening the microphone becomes the tick that finishes the clip.
+                        isListening -> Icon(
+                            imageVector = Icons.Outlined.Check,
+                            contentDescription = "Finish voice input",
+                            tint = Color.White,
+                            modifier = Modifier.size(21.dp),
+                        )
+                        else -> Icon(
+                            imageVector = Icons.Outlined.Mic,
+                            contentDescription = "Voice input",
+                            tint = Color.White,
+                            modifier = Modifier.size(21.dp),
+                        )
+                    }
+                }
+
+                // The cancel button beside the microphone while listening: same disc, a cross mark.
+                if (isListening) {
+                    Box(
+                        modifier = Modifier
+                            .padding(start = 8.dp)
+                            .size(48.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFF2A2A2A))
+                            .clickable {
+                                isPlusMenuOpen = false
+                                cancelVoiceInput()
+                            },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Close,
+                            contentDescription = "Cancel voice input",
+                            tint = Color.White,
+                            modifier = Modifier.size(21.dp),
+                        )
+                    }
                 }
 
                 if (showSendButton) {
