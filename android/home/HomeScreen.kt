@@ -2022,7 +2022,7 @@ fun HomeScreen(
                                             val gap = if (index == 0) 0.dp else 8.dp
                                             when (part) {
                                                 is ReplyPart.Prose -> Text(
-                                                    part.text,
+                                                    markdownText(part.text),
                                                     Modifier.padding(top = gap),
                                                     color = Color(0xFF292331),
                                                     fontSize = 16.sp,
@@ -2921,6 +2921,62 @@ private fun VoiceWaveBars(level: Float) {
                     .clip(RoundedCornerShape(2.dp))
                     .background(Color(0xFF2A2A2A)),
             )
+        }
+    }
+}
+
+/**
+ * The web shows a reply as Markdown: bold, headings, bullets and inline code. The app printed the
+ * markers themselves, so "**this**" reached the screen with its stars. This reads the few markers a
+ * reply actually uses and styles them.
+ */
+private fun markdownText(source: String): AnnotatedString = buildAnnotatedString {
+    val lines = source.split("\n")
+
+    lines.forEachIndexed { lineIndex, rawLine ->
+        if (lineIndex > 0) append("\n")
+
+        val heading = rawLine.trimStart().startsWith("#")
+        val bullet = rawLine.trimStart().startsWith("- ") || rawLine.trimStart().startsWith("* ")
+        val line = when {
+            heading -> rawLine.trimStart().trimStart('#').trimStart()
+            bullet -> "•  " + rawLine.trimStart().drop(2)
+            else -> rawLine
+        }
+
+        var index = 0
+        while (index < line.length) {
+            when {
+                line.startsWith("**", index) -> {
+                    val end = line.indexOf("**", index + 2)
+                    if (end < 0) {
+                        append(line.substring(index)); index = line.length
+                    } else {
+                        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                            append(line.substring(index + 2, end))
+                        }
+                        index = end + 2
+                    }
+                }
+                line.startsWith("`", index) -> {
+                    val end = line.indexOf("`", index + 1)
+                    if (end < 0) {
+                        append(line.substring(index)); index = line.length
+                    } else {
+                        withStyle(SpanStyle(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace)) {
+                            append(line.substring(index + 1, end))
+                        }
+                        index = end + 1
+                    }
+                }
+                heading -> {
+                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(line.substring(index)) }
+                    index = line.length
+                }
+                else -> {
+                    append(line[index]); index += 1
+                }
+            }
         }
     }
 }
