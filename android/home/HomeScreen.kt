@@ -59,6 +59,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -786,6 +791,8 @@ fun HomeScreen(
     var isPlusMenuOpen by remember { mutableStateOf(false) }
     var isAddingAttachments by remember { mutableStateOf(false) }
     var isListening by remember { mutableStateOf(false) }
+    // 0..1 microphone level while listening; the waveform reads it.
+    var voiceLevel by remember { mutableStateOf(0f) }
     var voiceInputBase by remember { mutableStateOf("") }
     var voiceError by remember { mutableStateOf<String?>(null) }
     var isLoadingHistory by remember { mutableStateOf(!startNewChat) }
@@ -2436,7 +2443,17 @@ fun HomeScreen(
                         // The send action remains locked until the current reply finishes.
                         enabled = true,
                         textStyle = androidx.compose.ui.text.TextStyle(color = Color(0xFF17151D), fontSize = 15.sp),
-                        decorationBox = { innerTextField -> Box { if (input.isEmpty()) Text("Message Sankalp", color = Color(0xFF8A8492), fontSize = 15.sp); innerTextField() } },
+                        decorationBox = { innerTextField ->
+                            if (isListening) {
+                                // The bars follow the microphone level, like the web's waveform.
+                                VoiceWaveBars(level = voiceLevel)
+                            } else {
+                                Box {
+                                    if (input.isEmpty()) Text("Message Sankalp", color = Color(0xFF8A8492), fontSize = 15.sp)
+                                    innerTextField()
+                                }
+                            }
+                        },
                     )
                 }
 
@@ -2910,6 +2927,39 @@ private fun ReplyLinkRow(
                     modifier = Modifier.size(16.dp),
                 )
             }
+        }
+    }
+}
+
+
+/** The listening waveform: a row of bars, tallest in the middle, driven by the mic level. */
+@androidx.compose.runtime.Composable
+private fun VoiceWaveBars(level: Float) {
+    val transition = rememberInfiniteTransition(label = "voice-wave")
+    val phase by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(900), RepeatMode.Restart),
+        label = "voice-phase",
+    )
+
+    Row(
+        modifier = Modifier.fillMaxWidth().height(22.dp),
+        verticalAlignment = Alignment.Bottom,
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        for (index in 0 until 40) {
+            val distance = kotlin.math.abs(index - 19.5f) / 19.5f
+            val shape = 1f - distance * 0.65f
+            val wave = kotlin.math.abs(kotlin.math.sin((phase + index * 0.15f) * 6.28f))
+            val height = (4f + (level.coerceIn(0f, 1f) * 0.6f + wave * 0.4f) * 22f * shape).coerceAtLeast(3f)
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(height.dp)
+                    .clip(RoundedCornerShape(2.dp))
+                    .background(Color(0xFF2A2A2A)),
+            )
         }
     }
 }
