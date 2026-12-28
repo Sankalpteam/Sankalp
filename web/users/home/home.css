@@ -630,3 +630,28 @@
 .composer-mic.listening [data-app-icon] {
   display: none !important;
 }
+
+/* While the clip is being transcribed the button spins: the person can see it is still working. */
+.composer-mic.transcribing .app-icon,
+.composer-mic.transcribing [data-app-icon] {
+  display: none !important;
+}
+
+.composer-mic.transcribing::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border: 2px solid #111;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: composer-spin .8s linear infinite;
+}
+
+@keyframes composer-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* The bars no longer animate on their own: their height comes from the microphone's level. */
+.composer-bars i {
+  animation: none;
+}

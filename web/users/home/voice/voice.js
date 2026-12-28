@@ -7,6 +7,9 @@
   let recorder = null;
   let stream = null;
   let chunks = [];
+  let audioContext = null;
+  let analyser = null;
+  let meterFrame = 0;
   let listening = false;
   let base = '';
 
@@ -40,12 +43,63 @@
     window.SankalpVibeChatHome?.syncComposer?.();
   }
 
+  // The bars follow the microphone's own level: louder speech is a taller bar, silence a short one.
+  function startMeter() {
+    try {
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const source = audioContext.createMediaStreamSource(stream);
+      analyser = audioContext.createAnalyser();
+      analyser.fftSize = 256;
+      source.connect(analyser);
+    } catch (error) {
+      analyser = null;
+      return;
+    }
+
+    const bars = Array.from(document.querySelectorAll('#composerBars i'));
+    if (!bars.length) return;
+
+    const data = new Uint8Array(analyser.frequencyBinCount);
+
+    const tick = () => {
+      analyser.getByteFrequencyData(data);
+      const level = data.reduce((sum, value) => sum + value, 0) / data.length;
+
+      bars.forEach((bar, index) => {
+        const slice = data[Math.floor((index / bars.length) * data.length)] || 0;
+        const height = 4 + Math.round((slice / 255) * 26);
+        bar.style.animation = 'none';
+        bar.style.height = `${height}px`;
+      });
+
+      if (level < 1 && bars[0]) bars[0].style.height = '4px';
+
+      meterFrame = requestAnimationFrame(tick);
+    };
+
+    meterFrame = requestAnimationFrame(tick);
+  }
+
+  function stopMeter() {
+    if (meterFrame) cancelAnimationFrame(meterFrame);
+    meterFrame = 0;
+    analyser = null;
+    try {
+      audioContext?.close?.();
+    } catch (error) {
+      /* nothing to do */
+    }
+    audioContext = null;
+  }
+
   function setStatus(transcribing) {
     const node = card();
     const text = document.getElementById('listeningText');
     const row = document.querySelector('.composer-row');
+    const mic = document.getElementById('voiceBtn');
     if (node) node.classList.toggle('transcribing', Boolean(transcribing));
     if (row) row.classList.toggle('transcribing', Boolean(transcribing));
+    if (mic) mic.classList.toggle('transcribing', Boolean(transcribing));
     if (text) text.textContent = transcribing ? 'Transcribing…' : 'Listening…';
   }
 
@@ -150,6 +204,7 @@
     };
 
     recorder.onstop = async () => {
+      stopMeter();
       stream?.getTracks().forEach(track => track.stop());
       stream = null;
       listening = false;
@@ -188,6 +243,7 @@
     // A timeslice, so audio arrives while recording rather than only at the stop: a short clip
     // produced no chunk at all and the clip was dropped without a word.
     recorder.start(250);
+    startMeter();
   }
 
   function stop() {
