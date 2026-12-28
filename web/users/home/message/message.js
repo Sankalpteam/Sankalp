@@ -544,17 +544,7 @@
       row.appendChild(thumb);
     });
 
-    if (options && options.isLastAssistant && options.onRetry) {
-      const retry = iconButton('retry', 'Ask again');
-      const allowed = Boolean(options.retryAllowed);
-      retry.disabled = !allowed;
-      retry.hidden = !allowed;
-      retry.setAttribute('aria-disabled', String(!allowed));
-      if (allowed) {
-        retry.addEventListener('click', options.onRetry);
-      }
-      row.appendChild(retry);
-    }
+    // The retry (ask again) button is gone: the person can simply type the question again.
 
     return row;
   }
