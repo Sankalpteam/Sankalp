@@ -776,8 +776,8 @@
   font-size: 11px;
 }
 
-.composer-label-icon:empty::after {
-  content: "✦";
+.composer-label-icon svg {
+  display: block;
 }
 
 .composer-label + .composer-row {
