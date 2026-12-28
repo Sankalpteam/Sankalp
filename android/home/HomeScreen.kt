@@ -2363,6 +2363,27 @@ fun HomeScreen(
             }
 
 
+            // The Sankalp label bar above the box, the way the web composer has it.
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 16.dp, end = 8.dp)
+                    .clip(RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp))
+                    .background(Color(0xFFF6E9E4))
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(18.dp).clip(CircleShape).background(Color(0xFFC2543C)))
+                    Text(
+                        text = "Sankalp",
+                        color = Color(0xFF8A4A3A),
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(start = 8.dp),
+                    )
+                }
+            }
+
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier.padding(end = 8.dp).size(42.dp).clip(CircleShape).background(Color(0xFF2A2A2A)).clickable(enabled = !isSending && !isAddingAttachments) {
