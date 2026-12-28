@@ -817,3 +817,16 @@
 .composer-mic .mic-svg {
   display: block;
 }
+
+/* The mic mark is an svg now, so it has to be hidden while listening too: both marks showed. */
+.composer-mic.listening .mic-svg,
+.composer-mic.transcribing .mic-svg {
+  display: none;
+}
+
+.composer-mic.listening::after {
+  content: "✓";
+  font-size: 20px;
+  line-height: 1;
+  color: #fff;
+}
