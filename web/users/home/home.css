@@ -784,3 +784,31 @@
   border-top-left-radius: 0;
   border-top-right-radius: 0;
 }
+
+/* The mic and send buttons: a solid black disc with a white mark and a soft shadow. The purple fill
+   read as a cheap gradient. */
+.composer-round.composer-mic,
+.composer-round.composer-send {
+  background: #111;
+  color: #fff;
+  border: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+
+.composer-round.composer-mic:hover,
+.composer-round.composer-send:hover {
+  background: #000;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+  transform: translateY(-1px);
+}
+
+.composer-round.composer-mic:active,
+.composer-round.composer-send:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+
+.composer-round.composer-send .send-arrow {
+  color: #fff;
+}
