@@ -15,8 +15,8 @@ android {
         applicationId = "com.indoone.authenticator"
         minSdk = 23
         targetSdk = 37
-        versionCode = System.getenv("INDOONE_BUILD_VERSION_CODE")?.toIntOrNull() ?: 7
-        versionName = "2.1.29"
+        versionCode = System.getenv("INDOONE_BUILD_VERSION_CODE")?.toIntOrNull() ?: 8
+        versionName = "2.1.30"
 
         val channel = when (System.getenv("GITHUB_REF_NAME")) {
             "develop" -> "develop"
