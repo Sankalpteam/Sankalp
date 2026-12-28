@@ -15,8 +15,8 @@ android {
         applicationId = "com.indoone.authenticator"
         minSdk = 23
         targetSdk = 37
-        versionCode = System.getenv("INDOONE_BUILD_VERSION_CODE")?.toIntOrNull() ?: 5
-        versionName = "2.1.27"
+        versionCode = System.getenv("INDOONE_BUILD_VERSION_CODE")?.toIntOrNull() ?: 6
+        versionName = "2.1.28"
 
         val channel = when (System.getenv("GITHUB_REF_NAME")) {
             "develop" -> "develop"
@@ -24,7 +24,9 @@ android {
             else -> "main"
         }
         val defaultBackendUrl = "https://indooneai.duckdns.org"
-        val backendUrl = System.getenv("INDOONE_BACKEND_URL") ?: defaultBackendUrl
+        // An empty environment value is not a URL: the build set it to '' on main and every message
+        // answered "Sankalp backend URL is not configured".
+        val backendUrl = System.getenv("INDOONE_BACKEND_URL")?.takeIf { it.isNotBlank() } ?: defaultBackendUrl
         buildConfigField("String", "INDOONE_CHANNEL", "\"$channel\"")
         buildConfigField("String", "INDOONE_BACKEND_URL", "\"$backendUrl\"")
     }
