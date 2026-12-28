@@ -334,7 +334,12 @@
     const pending = window.SankalpVibeSend?.getPending?.() || [];
     const hasText = Boolean((input?.value || '').trim());
     const showSend = hasText || pending.length > 0;
-    const isListening = Boolean(listening && !listening.hasAttribute('hidden'));
+    // The waveform is inside the message box now and the card below is always hidden, so the state
+    // comes from the row - reading the card kept turning the mic's listening class straight back off.
+    const isListening = Boolean(
+      document.querySelector('.composer-row.listening') ||
+      (listening && !listening.hasAttribute('hidden'))
+    );
 
     if (send) {
       send.hidden = !showSend;
