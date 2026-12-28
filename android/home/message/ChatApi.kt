@@ -140,7 +140,8 @@ private const val READ_TIMEOUT_MS = 300_000
     private const val WARMUP_COOLDOWN_MS = 60_000L
     private const val CHAT_TRANSIENT_RETRIES = 1
     private const val CHAT_RETRY_DELAY_MS = 5_000L
-    private const val MAX_UPLOAD_BYTES = 2_000_000
+private const val MAX_UPLOAD_BYTES = 2_000_000
+private const val MAX_AUDIO_BYTES = 8 * 1024 * 1024
     private const val MAX_CHAT_IMAGE_BYTES = 5_000_000
     private const val MAX_CHAT_DOCUMENT_BYTES = 8_000_000
     private const val MAX_CHAT_TOTAL_ATTACHMENT_BYTES = 20_000_000
@@ -310,6 +311,26 @@ private const val READ_TIMEOUT_MS = 300_000
             )
             if (response.fileId.isBlank()) throw ChatApiException("Sankalp backend returned no file id")
             response
+        } finally {
+            connection.disconnect()
+        }
+    }
+
+    /** Sends a recorded clip to the backend and returns the text the speaker said, in their own script. */
+    fun transcribeAudio(bytes: ByteArray, mimeType: String): String {
+        if (bytes.isEmpty()) throw ChatApiException("The recording is empty.")
+        if (bytes.size > MAX_AUDIO_BYTES) throw ChatApiException("The recording is too long.")
+        val backendUrl = requireBackendUrl()
+        val connection = openConnection("$backendUrl/api/voice/transcribe", requireAuthToken())
+        return try {
+            val payload = JSONObject().apply {
+                put("audio_base64", Base64.encodeToString(bytes, Base64.NO_WRAP))
+                put("mime_type", mimeType)
+            }.toString()
+            val body = executeJson(connection, payload)
+            val text = JSONObject(body).optString("text").trim()
+            if (text.isBlank()) throw ChatApiException("Nothing was recognised. Try again.")
+            text
         } finally {
             connection.disconnect()
         }
