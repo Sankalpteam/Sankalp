@@ -715,3 +715,26 @@
 .composer-field textarea {
   align-self: stretch;
 }
+
+
+/* The Sankalp label sits above the box's top-left corner, outside it - inside, it collided with the
+   first line of text. */
+.composer-field::before {
+  content: none;
+}
+
+.composer-row {
+  position: relative;
+  margin-top: 18px;
+}
+
+.composer-row::before {
+  content: "Sankalp";
+  position: absolute;
+  left: 12px;
+  top: -17px;
+  font-size: 12px;
+  line-height: 1;
+  color: #9a9a9a;
+  pointer-events: none;
+}
