@@ -1044,3 +1044,16 @@
   position: relative;
   z-index: 1;
 }
+
+/* The preview row is a flex child that could shrink, so the thumbnail was clipped at the top. It keeps
+   its own height now. */
+.pending-attachments {
+  flex: none;
+  min-height: 96px;
+  align-items: flex-start;
+}
+
+.pending-thumb {
+  flex: none;
+  height: 76px;
+}
