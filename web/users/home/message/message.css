@@ -376,3 +376,8 @@
 .chat-link:focus-visible {
   text-decoration: underline;
 }
+
+/* The sent message was a narrow column. Half as wide again: 260px to 390px. */
+.chat-row.mine .chat-column {
+  max-width: 390px;
+}
