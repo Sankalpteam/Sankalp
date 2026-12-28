@@ -31,6 +31,13 @@
     window.SankalpVibeChatHome?.syncComposer?.();
   }
 
+  function setStatus(transcribing) {
+    const node = card();
+    const text = document.getElementById('listeningText');
+    if (node) node.classList.toggle('transcribing', Boolean(transcribing));
+    if (text) text.textContent = transcribing ? 'Transcribing…' : 'Listening…';
+  }
+
   function backendBase() {
     const meta = document.querySelector('meta[name="sankalp-backend"]');
     const configured = meta?.content || window.SANKALP_BACKEND || '';
@@ -144,6 +151,11 @@
         return;
       }
 
+      // The card stays while the clip becomes text, and says so.
+      listening = true;
+      setStatus(true);
+      paint();
+
       try {
         const text = await transcribe(blob);
         if (text) place(text);
@@ -153,6 +165,10 @@
           ? 'The transcription took too long. Try again.'
           : (error?.message || 'Voice input failed. Please try again.');
         setError(reason);
+      } finally {
+        listening = false;
+        setStatus(false);
+        paint();
       }
     };
 

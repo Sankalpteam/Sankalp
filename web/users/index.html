@@ -199,7 +199,7 @@
   </script>
 
   <link rel="stylesheet" href="style.css?v=20261227c" />
-  <link rel="stylesheet" href="home/home.css?v=20261227g" />
+  <link rel="stylesheet" href="home/home.css?v=20261228a" />
   <link rel="stylesheet" href="home/message/message.css?v=20261227c" />
   <link rel="stylesheet" href="home/plus/plus.css?v=20261227c" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -433,7 +433,10 @@
           hidden
         >
           <span class="listening-mic" data-app-icon="mic" data-app-icon-class="app-icon app-icon-sm"></span>
-          <span>Listening… tap mic to stop</span>
+          <span class="listening-bars" id="listeningBars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </span>
+          <span class="listening-text" id="listeningText">Listening…</span>
         </div>
       </div>
     </section>
