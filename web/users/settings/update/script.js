@@ -34,7 +34,7 @@
 
   async function currentVersion() {
     try {
-      const response = await fetch('update.json', { cache: 'no-store' });
+      const response = await fetch('../../update.json', { cache: 'no-store' });
 
       if (!response.ok) {
         return null;
