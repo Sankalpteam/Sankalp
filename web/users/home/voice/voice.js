@@ -28,13 +28,24 @@
   function paint() {
     const node = card();
     if (node) node.hidden = !listening;
+
+    // The waveform lives inside the message box; the card below is hidden.
+    const row = document.querySelector('.composer-row');
+    const bars = document.getElementById('composerBars');
+    const mic = document.getElementById('voiceBtn');
+    if (row) row.classList.toggle('listening', listening);
+    if (bars) bars.hidden = !listening;
+    if (mic) mic.classList.toggle('listening', listening);
+
     window.SankalpVibeChatHome?.syncComposer?.();
   }
 
   function setStatus(transcribing) {
     const node = card();
     const text = document.getElementById('listeningText');
+    const row = document.querySelector('.composer-row');
     if (node) node.classList.toggle('transcribing', Boolean(transcribing));
+    if (row) row.classList.toggle('transcribing', Boolean(transcribing));
     if (text) text.textContent = transcribing ? 'Transcribing…' : 'Listening…';
   }
 

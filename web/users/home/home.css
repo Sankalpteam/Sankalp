@@ -557,3 +557,56 @@
 .listening-card.transcribing .listening-mic {
   opacity: .4;
 }
+
+
+/* While the mic is on, the waveform sits inside the message box itself instead of a card below it. */
+.composer-row.listening .composer-field textarea {
+  display: none;
+}
+
+.composer-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+}
+
+.composer-bars[hidden] {
+  display: none;
+}
+
+.composer-bars i {
+  display: block;
+  width: 3px;
+  height: 6px;
+  border-radius: 2px;
+  background: #111;
+  opacity: .75;
+  animation: listening-bar .9s ease-in-out infinite;
+}
+
+.composer-bars i:nth-child(2) { animation-delay: .1s; }
+.composer-bars i:nth-child(3) { animation-delay: .2s; }
+.composer-bars i:nth-child(4) { animation-delay: .3s; }
+.composer-bars i:nth-child(5) { animation-delay: .4s; }
+.composer-bars i:nth-child(6) { animation-delay: .5s; }
+.composer-bars i:nth-child(7) { animation-delay: .6s; }
+.composer-bars i:nth-child(8) { animation-delay: .7s; }
+.composer-bars i:nth-child(9) { animation-delay: .8s; }
+
+.composer-row.transcribing .composer-bars i {
+  animation: none;
+  height: 4px;
+  opacity: .35;
+}
+
+/* The mic button turns into a tick while the mic is on: tapping it stops the recording. */
+.composer-mic.listening .app-icon {
+  display: none;
+}
+
+.composer-mic.listening::after {
+  content: "✓";
+  font-size: 20px;
+  line-height: 1;
+}
