@@ -904,3 +904,18 @@
   background: #4a4a4a;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
 }
+
+/* Between the two: darker than #5c5c5c, lighter than #3a3a3a. */
+.composer-round.composer-plus,
+.composer-round.composer-mic,
+.composer-round.composer-send,
+.composer-round.composer-cancel {
+  background: #484848;
+}
+
+.composer-round.composer-plus:hover,
+.composer-round.composer-mic:hover,
+.composer-round.composer-send:hover,
+.composer-round.composer-cancel:hover {
+  background: #3a3a3a;
+}
