@@ -11,6 +11,7 @@
   let analyser = null;
   let meterFrame = 0;
   let listening = false;
+  let discard = false;
   let base = '';
 
   function card() {
@@ -36,9 +37,11 @@
     const row = document.querySelector('.composer-row');
     const bars = document.getElementById('composerBars');
     const mic = document.getElementById('voiceBtn');
+    const cancel = document.getElementById('voiceCancelBtn');
     if (row) row.classList.toggle('listening', listening);
     if (bars) bars.hidden = !listening;
     if (mic) mic.classList.toggle('listening', listening);
+    if (cancel) cancel.hidden = !listening;
 
     window.SankalpVibeChatHome?.syncComposer?.();
   }
@@ -230,6 +233,11 @@
 
       const blob = new Blob(chunks, { type: recorder?.mimeType || 'audio/webm' });
       chunks = [];
+
+      if (discard) {
+        discard = false;
+        return;
+      }
       if (!blob.size) {
         setError('I could not record anything. Try again.');
         return;
@@ -290,6 +298,12 @@
     }
     start();
   }
+
+  // The cancel button throws the clip away instead of transcribing it.
+  document.getElementById('voiceCancelBtn')?.addEventListener('click', () => {
+    discard = true;
+    stop();
+  });
 
   window.SankalpVibeVoice = {
     start,

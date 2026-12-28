@@ -843,3 +843,15 @@
   border-radius: 50%;
   animation: composer-spin .8s linear infinite;
 }
+
+/* The cancel button beside the mic while listening: same disc, a cross mark. */
+.composer-round.composer-cancel {
+  background: #111;
+  color: #fff;
+  border: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.composer-round.composer-cancel[hidden] {
+  display: none;
+}
