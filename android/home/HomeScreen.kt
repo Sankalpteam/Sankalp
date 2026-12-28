@@ -1,5 +1,7 @@
 package com.indoone.home
 
+import com.indoone.home.voice.VoiceRecorder
+
 import android.Manifest
 import android.app.Activity
 import android.content.Intent
@@ -1574,143 +1576,59 @@ fun HomeScreen(
         }
     }
 
-    val speechRecognizer = remember(context) {
-        if (SpeechRecognizer.isRecognitionAvailable(context)) SpeechRecognizer.createSpeechRecognizer(context) else null
+    // Voice input records a clip with MediaRecorder and sends it to /api/voice/transcribe, the way
+    // the web does. The phone's own speech service (SpeechRecognizer) answered in whatever language
+    // and script it preferred, so a Kannada sentence could come back in English letters.
+    val recorder = remember { VoiceRecorder(context) }
+    var isTranscribing by remember { mutableStateOf(false) }
+
+    fun startVoiceInput() {
+        if (isSending || isTranscribing) return
+        voiceError = null
+        voiceInputBase = input.trimEnd()
+        if (!recorder.start()) {
+            voiceError = "Voice input failed. Please try again."
+            return
+        }
+        isListening = true
     }
 
     fun stopVoiceInput() {
-        speechRecognizer?.stopListening()
-    }
-
-    fun startVoiceInput() {
-        if (isSending) return
-        if (speechRecognizer == null) {
-            voiceError = "Speech recognition is not available on this device."
+        val clip = recorder.stop()
+        isListening = false
+        if (clip == null || clip.isEmpty()) {
+            voiceError = "I could not hear that clearly. Try again."
             return
         }
+        isTranscribing = true
+        scope.launch {
+            runCatching { ChatApi.transcribeAudio(clip, "audio/mp4") }
+                .onSuccess { spoken -> input = appendVoiceTranscript(voiceInputBase, spoken) }
+                .onFailure { voiceError = it.message ?: "Voice input failed. Please try again." }
+            isTranscribing = false
+        }
+    }
 
-        voiceError = null
-        voiceInputBase = input.trimEnd()
-        isListening = true
-        speechRecognizer.startListening(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
-            putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
+    fun cancelVoiceInput() {
+        recorder.cancel()
+        isListening = false
+    }
 
-            // Prefer well-formatted final text without forcing English as the language.
-            if (Build.VERSION.SDK_INT >= 33) {
-                putExtra(
-                    RecognizerIntent.EXTRA_ENABLE_FORMATTING,
-                    RecognizerIntent.FORMATTING_OPTIMIZE_QUALITY,
-                )
-            }
+    // The bars follow the microphone, like the web's waveform.
+    LaunchedEffect(isListening) {
+        while (isListening) {
+            recorder.readLevel()
+            voiceLevel = recorder.level
+            delay(80)
+        }
+    }
 
-            // Android 14+ supports automatic spoken-language detection and switching.
-            // Keep every language Sankalp supports available as a recognition choice.
-            // This list is what the recogniser may detect and switch between, so a
-            // missing entry means that language cannot be spoken to the app at all.
-            if (Build.VERSION.SDK_INT >= 34) {
-                // Every language India recognises, plus English. The Vibe model is a
-                // Gemini 3.8 Live model, which supports well over seventy languages, so
-                // the limit here is the list, not the model. A language missing from it
-                // cannot be detected or switched to, which is how this started with four.
-                val supportedVoiceLanguages = arrayListOf(
-                    "en-IN",
-                    "en-US",
-                    "as-IN",
-                    "bn-IN",
-                    "brx-IN",
-                    "doi-IN",
-                    "gu-IN",
-                    "hi-IN",
-                    "kn-IN",
-                    "kok-IN",
-                    "ks-IN",
-                    "mai-IN",
-                    "ml-IN",
-                    "mni-IN",
-                    "mr-IN",
-                    "ne-IN",
-                    "or-IN",
-                    "pa-IN",
-                    "sa-IN",
-                    "sat-IN",
-                    "sd-IN",
-                    "ta-IN",
-                    "te-IN",
-                    "ur-IN",
-                )
-                putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_DETECTION, true)
-                putStringArrayListExtra(
-                    RecognizerIntent.EXTRA_LANGUAGE_DETECTION_ALLOWED_LANGUAGES,
-                    ArrayList(supportedVoiceLanguages),
-                )
-                putExtra(
-                    RecognizerIntent.EXTRA_ENABLE_LANGUAGE_SWITCH,
-                    RecognizerIntent.LANGUAGE_SWITCH_BALANCED,
-                )
-                putStringArrayListExtra(
-                    RecognizerIntent.EXTRA_LANGUAGE_SWITCH_ALLOWED_LANGUAGES,
-                    ArrayList(supportedVoiceLanguages),
-                )
-            }
-        })
+    DisposableEffect(Unit) {
+        onDispose { recorder.cancel() }
     }
 
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) startVoiceInput() else voiceError = "Microphone permission is required."
-    }
-
-    DisposableEffect(speechRecognizer) {
-        if (speechRecognizer == null) {
-            onDispose { }
-        } else {
-            speechRecognizer.setRecognitionListener(object : RecognitionListener {
-                override fun onReadyForSpeech(params: Bundle?) {
-                    isListening = true
-                }
-
-                override fun onBeginningOfSpeech() {
-                    isListening = true
-                }
-
-                override fun onRmsChanged(rmsdB: Float) = Unit
-
-                override fun onBufferReceived(buffer: ByteArray?) = Unit
-
-                override fun onEndOfSpeech() {
-                    // Keep the Voice button visible until final recognition results
-                    // arrive. This prevents Send from appearing over partial speech.
-                }
-
-                override fun onError(error: Int) {
-                    isListening = false
-                    voiceError = when (error) {
-                        SpeechRecognizer.ERROR_NO_MATCH -> "I could not hear that clearly. Try again."
-                        SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "No speech detected. Try again."
-                        SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "Microphone permission is required."
-                        else -> "Voice input failed. Please try again."
-                    }
-                }
-
-                override fun onResults(results: Bundle?) {
-                    isListening = false
-                    val spoken = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
-                    if (!spoken.isNullOrBlank()) input = appendVoiceTranscript(voiceInputBase, spoken)
-                }
-
-                override fun onPartialResults(partialResults: Bundle?) {
-                    val spoken = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
-                    if (!spoken.isNullOrBlank()) input = appendVoiceTranscript(voiceInputBase, spoken)
-                }
-
-                override fun onEvent(eventType: Int, params: Bundle?) = Unit
-            })
-            onDispose {
-                speechRecognizer.cancel()
-                speechRecognizer.destroy()
-            }
-        }
     }
 
     fun onVoiceButtonClick() {
@@ -1726,6 +1644,7 @@ fun HomeScreen(
             permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
         }
     }
+
 
     val shareCurrentChat: () -> Unit = {
         val thread = conversationId
