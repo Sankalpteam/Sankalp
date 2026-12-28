@@ -812,3 +812,8 @@
 .composer-round.composer-send .send-arrow {
   color: #fff;
 }
+
+/* The mic mark was a hand-drawn glyph. This is a clean vector: a capsule, a cradle and a stem. */
+.composer-mic .mic-svg {
+  display: block;
+}
