@@ -67,7 +67,13 @@
 
       bars.forEach((bar, index) => {
         const slice = data[Math.floor((index / bars.length) * data.length)] || 0;
-        const height = 4 + Math.round((slice / 255) * 26);
+
+        // The middle of the row is the tallest and the two ends are short, so it reads as a hill
+        // rather than a flat row of equal bars.
+        const distance = Math.abs(index - (bars.length - 1) / 2) / ((bars.length - 1) / 2);
+        const shape = 1 - distance * 0.65;
+
+        const height = 4 + Math.round((slice / 255) * 26 * shape);
         bar.style.animation = 'none';
         bar.style.height = `${height}px`;
       });
