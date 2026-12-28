@@ -163,7 +163,9 @@
         body: JSON.stringify({
           audio_base64: audioBase64,
           mime_type: blob.type || 'audio/webm',
-          language: navigator.language || 'en-IN'
+          // The browser's language is not the language spoken: it was forcing English letters
+          // on a Kannada sentence. The server reads the language from the audio.
+          language: ''
         }),
         signal: controller.signal
       });
