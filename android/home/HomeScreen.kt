@@ -2410,7 +2410,7 @@ fun HomeScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 15.dp, vertical = 13.dp)
-                            .heightIn(max = 120.dp),
+                            .heightIn(min = 45.dp, max = 225.dp),
                         // Keep the composer available while an AI reply is in progress.
                         // The send action remains locked until the current reply finishes.
                         enabled = true,
