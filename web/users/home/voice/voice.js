@@ -56,7 +56,17 @@
       return;
     }
 
-    const bars = Array.from(document.querySelectorAll('#composerBars i'));
+    // Enough bars to fill the box: one every ~7px, so they sit close together across the whole width
+    // instead of nine bars with wide gaps.
+    const holder = document.getElementById('composerBars');
+    if (!holder) return;
+
+    const width = holder.clientWidth || 300;
+    const count = Math.max(24, Math.floor(width / 7));
+    holder.innerHTML = '';
+    for (let i = 0; i < count; i += 1) holder.appendChild(document.createElement('i'));
+
+    const bars = Array.from(holder.querySelectorAll('i'));
     if (!bars.length) return;
 
     const data = new Uint8Array(analyser.frequencyBinCount);
