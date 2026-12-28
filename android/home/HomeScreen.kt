@@ -2365,11 +2365,11 @@ fun HomeScreen(
 
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(
-                    modifier = Modifier.padding(end = 8.dp).size(42.dp).clip(CircleShape).background(Color(0xFFF5F2FB)).clickable(enabled = !isSending && !isAddingAttachments) {
+                    modifier = Modifier.padding(end = 8.dp).size(42.dp).clip(CircleShape).background(Color(0xFF2A2A2A)).clickable(enabled = !isSending && !isAddingAttachments) {
                         isPlusMenuOpen = true
                     },
                     contentAlignment = Alignment.Center,
-                ) { Text("+", color = Color(0xFF2A2A2A), fontSize = 25.sp, fontWeight = FontWeight.Medium) }
+                ) { Text("+", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.Medium) }
 
                 Surface(
                     modifier = Modifier.weight(1f).pointerInput(isPlusMenuOpen) {
