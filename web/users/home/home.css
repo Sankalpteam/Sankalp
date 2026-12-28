@@ -738,3 +738,49 @@
   color: #9a9a9a;
   pointer-events: none;
 }
+
+
+/* The Sankalp label is a coloured bar across the whole width, sitting on the box's top edge. */
+.composer-row::before {
+  content: none;
+}
+
+.composer-row {
+  margin-top: 0;
+}
+
+.composer-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 14px;
+  background: #f6e9e4;
+  color: #8a4a3a;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 18px 18px 0 0;
+  border: 1px solid #e9d6cf;
+  border-bottom: 0;
+}
+
+.composer-label-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #c2543c;
+  color: #fff;
+  font-size: 11px;
+}
+
+.composer-label-icon:empty::after {
+  content: "✦";
+}
+
+.composer-label + .composer-row {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
