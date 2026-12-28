@@ -2430,7 +2430,7 @@ fun HomeScreen(
                         .padding(start = 8.dp)
                         .size(48.dp)
                         .clip(CircleShape)
-                        .background(if (isListening) Color(0xFF2A2A2A) else Color(0xFFF5F2FB))
+                        .background(Color(0xFF2A2A2A))
                         .clickable(enabled = !isSending) {
                             isPlusMenuOpen = false
                             onVoiceButtonClick()
@@ -2440,7 +2440,7 @@ fun HomeScreen(
                     Icon(
                         imageVector = Icons.Outlined.Mic,
                         contentDescription = if (isListening) "Stop voice input" else "Voice input",
-                        tint = if (isListening) Color.White else Color(0xFF4A4650),
+                        tint = Color.White,
                         modifier = Modifier.size(21.dp),
                     )
                 }
