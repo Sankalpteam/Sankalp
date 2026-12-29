@@ -48,28 +48,28 @@
       title: 'Terms of use',
       section: 'LEGAL',
       subtitle: 'The rules for using Sankalp',
-      icon: 'info',
+      icon: 'terms',
       action: () => window.open('/settings/legal/terms-of-use.html', '_blank')
     },
     {
       id: 'privacy-policy',
       title: 'Privacy policy',
       subtitle: 'What we collect and how we use it',
-      icon: 'info',
+      icon: 'privacy',
       action: () => window.open('/settings/legal/privacy-policy.html', '_blank')
     },
     {
       id: 'data-privacy',
       title: 'Data & privacy',
       subtitle: 'Your data and the choices you have',
-      icon: 'info',
+      icon: 'data',
       action: () => window.open('/settings/legal/data-privacy.html', '_blank')
     },
     {
       id: 'security',
       title: 'Security',
       subtitle: 'How your account and data are protected',
-      icon: 'info',
+      icon: 'security',
       action: () => window.open('/settings/legal/security.html', '_blank')
     },
     {
@@ -116,6 +116,28 @@
       <path d="M14.5 4.8H7a2 2 0 0 0-2 2v10.4a2 2 0 0 0 2 2h7.5"></path>
       <path d="m16.6 8.3 3.4 3.7-3.4 3.7"></path>
       <path d="M20 12H10"></path>
+    `,
+    // A document for the terms, a shield for privacy, a lock for security, a chart for data.
+    terms: `
+      <path d="M7 3.5h7l4 4v13H7z"></path>
+      <path d="M14 3.5v4h4"></path>
+      <path d="M10 12h5"></path>
+      <path d="M10 15.5h5"></path>
+    `,
+    privacy: `
+      <path d="M12 3.6 5 6.2v5.1c0 4.2 2.8 7.2 7 8.6 4.2-1.4 7-4.4 7-8.6V6.2z"></path>
+      <path d="M9.4 11.9l1.9 1.9 3.4-3.6"></path>
+    `,
+    data: `
+      <path d="M4.5 19.5v-5"></path>
+      <path d="M9.5 19.5v-9"></path>
+      <path d="M14.5 19.5v-13"></path>
+      <path d="M19.5 19.5v-7"></path>
+    `,
+    security: `
+      <rect x="5" y="10.5" width="14" height="9.5" rx="2"></rect>
+      <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path>
+      <path d="M12 14.4v2.4"></path>
     `,
     next: `
       <path d="m9 5 7 7-7 7"></path>
