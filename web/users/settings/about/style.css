@@ -1,84 +1,32 @@
-/* About Sankalp - android/settings/about/AboutScreen.kt.
- *
- * The app draws this as a sheet: the title at 21sp bold in #201C25, a 35dp
- * close box in #F5F2F8 with a #5D5666 ×, 37dp meta rows over an #e3dfe8
- * divider, and a full-width Done button on the #111111 to #9147ED gradient at
- * 44dp with 13dp corners. The web renders menu features as pages, so the same
- * values are applied to the page.
- */
-
-.about-page .modal-head h2
-{
-  color:#201C25;
-  font-size:21px;
-  font-weight:700
+.menu-feature-shell {
+  display: block;
 }
 
-.about-page .close-btn
-{
-  width:35px;
-  height:35px;
-  display:grid;
-  place-items:center;
-  border:0;
-  border-radius:11px;
-  background:#f5f2f8;
-  color:#5d5666;
-  font-size:22px;
-  line-height:22px;
-  cursor:pointer
+.menu-feature-list {
+  display: grid;
+  gap: 8px;
 }
 
-.about-meta
-{
-  margin-top:12px
+.menu-feature-row {
+  width: 100%;
 }
 
-.about-meta-row
-{
-  width:100%;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  height:37px;
-  padding:0;
-  border:0;
-  border-top:1px solid #e3dfe8;
-  background:transparent;
-  text-align:left;
-  font:inherit;
-  cursor:default
+.menu-feature-note {
+  margin: 8px 0 12px;
+  /* #756F7F, the muted grey the app draws this note in (AboutMuted). */
+  color: #756f7f;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
-.about-meta-button
-{
-  cursor:pointer
+.menu-feature-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
 }
 
-.about-meta-row span
-{
-  color:#756f7f;
-  font-size:12px
-}
-
-.about-meta-row strong
-{
-  margin-left:auto;
-  color:#24202a;
-  font-size:12px;
-  font-weight:700
-}
-
-.about-done
-{
-  width:100%;
-  height:44px;
-  margin-top:11px;
-  border:0;
-  border-radius:13px;
-  background:linear-gradient(90deg,#111111 0%,#9147ed 100%);
-  color:#fff;
-  font-size:13px;
-  font-weight:700;
-  cursor:pointer
+/* MenuAboutScreen.kt draws a 1px #e3dfe8 divider above every one of the six
+   rows. */
+.menu-about .settings-row {
+  border-top: 1px solid #e3dfe8;
 }
