@@ -299,18 +299,21 @@ def main() -> None:
     ]
     (SITE / "sitemap.xml").write_text(SITEMAP.format(urls="\n".join(urls)))
     (SITE / "robots.txt").write_text(ROBOTS.format(domain=DOMAIN))
-    # /signup and /signin at the root: the short addresses people are given. Each one opens the
-    # app on the signup or the sign-in screen.
+    # /signup and /signin at the root: the address stays short - the app itself is served there,
+    # with a base href so its assets load from /app/, and a start-screen flag so the sign-up or
+    # sign-in screen is the one that opens. A redirect would have put /app/?screen=login in the bar.
+    app_html = (SITE / "app" / "index.html").read_text(encoding="utf-8")
     for short, screen in (("signup", "signup"), ("signin", "login")):
         folder = SITE / short
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "index.html").write_text(
-            '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
-            f'<title>Sankalp</title><meta http-equiv="refresh" content="0; url=/app/?screen={screen}">'
-            f'<script>location.replace("/app/?screen={screen}");</script></head>'
-            f'<body><p>Continue to <a href="/app/?screen={screen}">Sankalp</a>.</p></body></html>\n',
-            encoding="utf-8",
+        page = app_html.replace(
+            "<head>",
+            '<head>\n  <base href="/app/">\n'
+            f'  <script>window.__SANKALP_START_SCREEN = "{screen}";'
+            " window.__SANKALP_KEEP_PATH = true;</script>",
+            1,
         )
+        (folder / "index.html").write_text(page, encoding="utf-8")
 
     (SITE / "404.html").write_text(NOT_FOUND)
     (SITE / "CNAME").write_text(DOMAIN + "\n")

@@ -18,6 +18,9 @@ window.SankalpVibePageState = window.SankalpVibePageState || {
 
     // The address bar follows the screen: a link copied while on Settings says Settings, not the
     // login screen the tab was opened on.
+    // /signup and /signin are addresses of their own; the query is not rewritten there.
+    if (window.__SANKALP_KEEP_PATH) return;
+
     try {
       const name = String(page || 'home');
       const url = new URL(window.location.href);
