@@ -1,6 +1,6 @@
 (() => {
   const CONTENT_ID = 'content';
-  const ADD_HASH = '#add-account';
+  const ADD_HASH = '/app/add-account';
   const ADD_SCRIPT = 'lobby/accounts/add-account/script.js?v=20261018b';
   const SCREENSHOT_SCRIPT = 'home/screenshot-protection.js?v=20261018b';
 
@@ -91,8 +91,8 @@
     ) return false;
 
     if (
-      window.location.hash === ADD_HASH ||
-      window.location.hash.startsWith(`${ADD_HASH}/`)
+      window.location.pathname === ADD_HASH ||
+      window.location.pathname.startsWith(`${ADD_HASH}/`)
     ) return false;
 
     const user = window.SankalpVibeFirebase?.auth?.currentUser;
@@ -189,8 +189,8 @@
     // nested feature hashes such as /manual, /qr, and /import. This prevents
     // a later browser refresh from restoring an Add Account child page.
     if (
-      window.location.hash === ADD_HASH ||
-      window.location.hash.startsWith(`${ADD_HASH}/`)
+      window.location.pathname === ADD_HASH ||
+      window.location.pathname.startsWith(`${ADD_HASH}/`)
     ) {
       history.replaceState(
         {},
@@ -221,7 +221,7 @@
   }
 
   function openAddHistory() {
-    if (window.location.hash !== ADD_HASH) {
+    if (window.location.pathname !== ADD_HASH) {
       history.pushState(
         {
           indoonePage: 'add-account'
@@ -233,7 +233,7 @@
   }
 
   function handleHistory() {
-    if (window.location.hash === ADD_HASH) {
+    if (window.location.pathname === ADD_HASH) {
       showAddAccount({
         push: false
       });
@@ -326,8 +326,8 @@
       });
 
     if (
-      window.location.hash === ADD_HASH ||
-      window.location.hash.startsWith(`${ADD_HASH}/`)
+      window.location.pathname === ADD_HASH ||
+      window.location.pathname.startsWith(`${ADD_HASH}/`)
     ) {
       showAddAccount({
         push: false

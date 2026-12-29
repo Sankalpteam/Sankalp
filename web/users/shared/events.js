@@ -43,7 +43,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const overlay = $('overlay');
-  const ADD_ROUTE_PREFIX = '#add-account';
+  const ADD_ROUTE_PREFIX = '/app/add-account';
 
   let authResolved = false;
   let authGateRunning = false;
@@ -227,7 +227,7 @@
   }
 
   async function restoreSavedPage() {
-    const hash = window.location.hash || '';
+    const hash = window.location.pathname || '';
     const savedPage =
       window.SankalpVibePageState?.get?.() || 'home';
 

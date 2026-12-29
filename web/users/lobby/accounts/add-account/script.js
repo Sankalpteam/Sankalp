@@ -105,7 +105,7 @@
   }
 
   function baseHash() {
-    return '#add-account';
+    return '/app/add-account';
   }
 
   function featureHash(name) {
@@ -113,7 +113,7 @@
   }
 
   function pushHash(hash, stateName) {
-    if (window.location.hash === hash) {
+    if (window.location.pathname === hash) {
       return;
     }
 
@@ -127,7 +127,7 @@
   }
 
   function backToHome() {
-    if (window.location.hash.startsWith(baseHash())) {
+    if (window.location.pathname.startsWith(baseHash())) {
       history.back();
       return;
     }
@@ -264,7 +264,7 @@
   }
 
   function handleHistory() {
-    const hash = window.location.hash;
+    const hash = window.location.pathname;
     const prefix = `${baseHash()}/`;
 
     if (hash === baseHash()) {
@@ -302,7 +302,7 @@
     mount.classList.add('home-sub-page');
     mount.hidden = false;
 
-    if (window.location.hash === baseHash()) {
+    if (window.location.pathname === baseHash()) {
       await showMenu({
         push: false
       });
@@ -311,7 +311,7 @@
 
     const prefix = `${baseHash()}/`;
 
-    if (window.location.hash.startsWith(prefix)) {
+    if (window.location.pathname.startsWith(prefix)) {
       handleHistory();
       return;
     }
