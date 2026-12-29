@@ -58,6 +58,35 @@
       // the colour of that rather than looking like the rows that open a page.
       destructive: true,
       action: () => window.openMenuFeature?.('logout')
+    },
+    // The legal pages used to sit in the drawer. They live here now, after the account rows.
+    {
+      id: 'terms-of-use',
+      title: 'Terms of use',
+      subtitle: 'The rules for using Sankalp',
+      icon: 'info',
+      action: () => window.open('/settings/legal/terms-of-use.html', '_blank')
+    },
+    {
+      id: 'privacy-policy',
+      title: 'Privacy policy',
+      subtitle: 'What we collect and how we use it',
+      icon: 'info',
+      action: () => window.open('/settings/legal/privacy-policy.html', '_blank')
+    },
+    {
+      id: 'data-privacy',
+      title: 'Data & privacy',
+      subtitle: 'Your data and the choices you have',
+      icon: 'info',
+      action: () => window.open('/settings/legal/data-privacy.html', '_blank')
+    },
+    {
+      id: 'security',
+      title: 'Security',
+      subtitle: 'How your account and data are protected',
+      icon: 'info',
+      action: () => window.open('/settings/legal/security.html', '_blank')
     }
   ];
 
