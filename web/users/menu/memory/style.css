@@ -180,7 +180,7 @@
   border-radius: 16px;
   background: #fbf9ff;
   /* the app's Add memory action is 0xFF703BE2 */
-  color: #703be2;
+  color: #2a2a2a;
   font: inherit;
   font-size: 13px;
   font-weight: 700;
@@ -281,6 +281,6 @@
 }
 
 .mm-confirm {
-  background: #703be2;
+  background: #2a2a2a;
   color: #fff;
 }

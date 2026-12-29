@@ -87,7 +87,7 @@
      A background is clipped to the radius for free, and it leaves the row's overflow alone, so
      the actions menu can still hang outside it. */
   background:
-    linear-gradient(180deg, #703be2, #b78bff) left / 3px 100% no-repeat,
+    linear-gradient(180deg, #2a2a2a, #b78bff) left / 3px 100% no-repeat,
     #fbf9ff;
 }
 
