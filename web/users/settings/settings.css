@@ -351,3 +351,49 @@
   font-size:18px;
   font-weight:900
 }
+
+/* The Settings rows are a wide, spaced list with a hairline between them - no card, no arrow. */
+.settings-option-row,
+.settings-row-toggle {
+  min-height: 0;
+  gap: 16px;
+  margin: 0;
+  padding: 22px 6px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #f2f0f6;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.settings-option-row:last-of-type,
+.settings-row-toggle:last-of-type {
+  border-bottom: 0;
+}
+
+.settings-row-text b {
+  font-size: 16px;
+}
+
+.settings-row-text small {
+  display: block;
+  margin-top: 3px;
+}
+
+.settings-arrow {
+  display: none;
+}
+
+/* A section name in small caps - the groups are read apart by their name, not a rule. */
+.settings-section-label {
+  margin: 26px 0 6px;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #a09bab;
+}
+
+.settings-section-label:first-of-type {
+  margin-top: 8px;
+}
