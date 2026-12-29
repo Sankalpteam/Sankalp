@@ -155,9 +155,9 @@
       trailing.className = 'settings-row-action';
       trailing.textContent = item.trailing;
     } else {
+      // The arrow mark on the right is gone: the row is a list line, not a chevron button.
       trailing.className = 'settings-arrow';
       trailing.setAttribute('aria-hidden', 'true');
-      trailing.appendChild(makeIcon('next'));
     }
 
     button.append(iconWrap, text, trailing);
