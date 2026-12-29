@@ -22,12 +22,17 @@ window.SankalpVibePageState = window.SankalpVibePageState || {
       const name = String(page || 'home');
       const url = new URL(window.location.href);
 
-      if (name === 'home' || name === 'login' || name === 'signup') {
+      // A sign-in or sign-up request in the address is the person's own ask and must survive the
+      // first screen the app paints - deleting it there sent /signup to the home screen.
+      const asked = url.searchParams.get('screen');
+      const authAsk = asked === 'login' || asked === 'signup' || asked === 'forgot-password';
+
+      if (!authAsk && (name === 'home' || name === 'login' || name === 'signup')) {
         if (url.searchParams.has('screen')) {
           url.searchParams.delete('screen');
           history.replaceState(null, '', url.toString());
         }
-      } else if (url.searchParams.get('screen') !== name) {
+      } else if (!authAsk && url.searchParams.get('screen') !== name) {
         url.searchParams.set('screen', name);
         history.replaceState(null, '', url.toString());
       }
