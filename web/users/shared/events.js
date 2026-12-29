@@ -260,8 +260,10 @@
         break;
 
       case 'profile':
+        // The drawer's Profile is the menu's own screen (menu/profile), not the Settings one.
+        // 'account' maps to settings/profile, which is a different screen.
         showSettingsPanel({ remember: false });
-        window.openMenuFeature?.('account');
+        window.openMenuFeature?.('profile');
         break;
 
       case 'mobile':
