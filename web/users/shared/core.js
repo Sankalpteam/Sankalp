@@ -16,28 +16,20 @@ window.SankalpVibePageState = window.SankalpVibePageState || {
       );
     } catch (_) {}
 
-    // The address bar follows the screen: a link copied while on Settings says Settings, not the
-    // login screen the tab was opened on.
-    // /signup and /signin are addresses of their own; the query is not rewritten there.
+    // The address bar follows the screen: /app/lobby, /app/settings. Home is the plain /app/.
     if (window.__SANKALP_KEEP_PATH) return;
 
     try {
       const name = String(page || 'home');
-      const url = new URL(window.location.href);
+      const asked = new URLSearchParams(window.location.search).get('screen');
 
-      // A sign-in or sign-up request in the address is the person's own ask and must survive the
-      // first screen the app paints - deleting it there sent /signup to the home screen.
-      const asked = url.searchParams.get('screen');
-      const authAsk = asked === 'login' || asked === 'signup' || asked === 'forgot-password';
+      if (asked === 'login' || asked === 'signup' || asked === 'forgot-password') return;
 
-      if (!authAsk && (name === 'home' || name === 'login' || name === 'signup')) {
-        if (url.searchParams.has('screen')) {
-          url.searchParams.delete('screen');
-          history.replaceState(null, '', url.toString());
-        }
-      } else if (!authAsk && url.searchParams.get('screen') !== name) {
-        url.searchParams.set('screen', name);
-        history.replaceState(null, '', url.toString());
+      const target = name === 'home' ? '/app/' : '/app/' + encodeURIComponent(name);
+      const here = window.location.pathname.replace(/\/+$/, '') || '/app';
+
+      if (here !== target.replace(/\/+$/, '')) {
+        history.replaceState(null, '', target + window.location.hash);
       }
     } catch (_) {}
   },

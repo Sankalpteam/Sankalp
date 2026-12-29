@@ -83,6 +83,13 @@ NOT_FOUND = """<!DOCTYPE html>
   // the closest thing it can do: read the path, and if it is one of the app's own folders,
   // send the visitor to the same place under /app/.
   (function () {
+    // The app's own screens have short addresses under /app/: /app/lobby, /app/settings.
+    var screens = ['lobby', 'settings', 'profile', 'memory', 'plugins', 'chat-history', 'usage', 'accounts', 'favorites', 'trash', 'vibe', 'about'];
+    var seg = location.pathname.replace(/^\/+/, '').split('/')[0];
+    if (screens.indexOf(seg) !== -1) {
+      location.replace('/app/?screen=' + seg);
+      return;
+    }
     var folders = ['authentication', 'home', 'lobby', 'menu', 'settings', 'shared', 'vibe', 'branding'];
     var path = location.pathname.replace(/^\\/+/, '');
     var first = path.split('/')[0];
