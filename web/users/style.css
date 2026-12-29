@@ -1593,3 +1593,40 @@ html.booting body {
     height: 100dvh !important;
   }
 }
+
+/* Desktop: the sidebar rests as a column of icons and opens when the pointer comes to it.
+   Only the labels hide - every icon stays on screen, the way the app's rail does. */
+@media (min-width: 48rem) {
+  :root {
+    --menu-w: 76px;
+  }
+
+  .drawer {
+    width: 76px;
+    overflow: hidden;
+    transition: width .18s ease;
+    z-index: 30;
+  }
+
+  .drawer:hover,
+  .drawer:focus-within {
+    width: 264px;
+    box-shadow: 0 12px 40px rgba(20, 18, 26, .14);
+  }
+
+  .drawer-item > span:not([data-app-icon]),
+  .drawer-section-label,
+  .drawer-brand small,
+  .drawer-powered {
+    opacity: 0;
+    white-space: nowrap;
+    transition: opacity .12s ease;
+  }
+
+  .drawer:hover .drawer-item > span:not([data-app-icon]),
+  .drawer:hover .drawer-section-label,
+  .drawer:hover .drawer-brand small,
+  .drawer:hover .drawer-powered {
+    opacity: 1;
+  }
+}
