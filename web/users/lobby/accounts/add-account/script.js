@@ -1,8 +1,8 @@
 (() => {
   const MENU_MARKUP_URL =
-    'lobby/accounts/add-account/index.html?v=20261018j';
+    '/app/lobby/accounts/add-account/index.html?v=20261018j';
   const MENU_STYLE_URL =
-    'lobby/accounts/add-account/style.css?v=20261018j';
+    '/app/lobby/accounts/add-account/style.css?v=20261018j';
 
   const FEATURES = {
     qr: {
