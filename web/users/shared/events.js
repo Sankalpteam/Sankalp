@@ -43,7 +43,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const overlay = $('overlay');
-  const ADD_ROUTE_PREFIX = '#lobby/accounts/add-account';
+  const ADD_ROUTE_PREFIX = '/app/add-account';
 
   let authResolved = false;
   let authGateRunning = false;
@@ -191,10 +191,6 @@
   // The accounts page itself is showAccounts above; this is the same view with
   // Lobby carrying the active tab instead of Home.
   function showLobbyPanel({ remember = true } = {}) {
-    if (remember) {
-      window.SankalpVibePageState?.set('lobby');
-    }
-
     closeDrawer();
     closeModal();
 
@@ -210,6 +206,12 @@
     $('settingsNav')?.classList.remove('active');
 
     window.SankalpVibeHome?.restoreHome?.();
+
+    // After restoreHome: it sets the page to home, and that put the address back to /app/home
+    // the moment Lobby was chosen.
+    if (remember) {
+      window.SankalpVibePageState?.set('lobby');
+    }
   }
 
   function clearStaleAddAccountRoute() {
@@ -225,7 +227,7 @@
   }
 
   async function restoreSavedPage() {
-    const hash = window.location.hash || '';
+    const hash = window.location.pathname || '';
     const savedPage =
       window.SankalpVibePageState?.get?.() || 'home';
 
@@ -258,8 +260,10 @@
         break;
 
       case 'profile':
+        // The drawer's Profile is the menu's own screen (menu/profile), not the Settings one.
+        // 'account' maps to settings/profile, which is a different screen.
         showSettingsPanel({ remember: false });
-        window.openMenuFeature?.('account');
+        window.openMenuFeature?.('profile');
         break;
 
       case 'mobile':

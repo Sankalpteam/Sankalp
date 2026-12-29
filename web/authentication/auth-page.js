@@ -566,7 +566,8 @@
     // Those have to work even when this browser still holds a session - which is exactly the
     // case that used to do nothing at all, because both session checks below returned first
     // and the parameter was never read.
-    const wanted = new URLSearchParams(location.search).get('screen');
+    const wanted =
+      window.__SANKALP_START_SCREEN || new URLSearchParams(location.search).get('screen');
     if (wanted === 'signup') return showSignup();
     if (wanted === 'forgot-password') return showForgotPassword();
     if (wanted === 'login') return showLogin();

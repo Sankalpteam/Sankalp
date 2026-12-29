@@ -261,7 +261,7 @@
   height: 14px;
   border-radius: 50%;
   border: 1.8px solid #d9cff2;
-  border-top-color: #703be2;
+  border-top-color: #2a2a2a;
   animation: chatSpin 800ms linear infinite;
 }
 

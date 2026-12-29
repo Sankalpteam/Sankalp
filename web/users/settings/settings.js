@@ -73,6 +73,23 @@
       action: () => window.open('/security/', '_blank')
     },
     {
+      id: 'about-sankalp',
+      title: 'About Sankalp',
+      section: 'ABOUT',
+      subtitle: 'What Sankalp is and who makes it',
+      icon: 'about',
+      action: () => window.openMenuFeature?.('about')
+    },
+    {
+      id: 'contact-us',
+      title: 'Contact us',
+      subtitle: 'Reach the team on email or Instagram',
+      icon: 'mail',
+      action: () => {
+        window.location.href = '../#contact';
+      }
+    },
+    {
       id: 'danger-zone',
       title: 'Danger Zone',
       section: 'ACCOUNT',
@@ -138,6 +155,15 @@
       <rect x="5" y="10.5" width="14" height="9.5" rx="2"></rect>
       <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path>
       <path d="M12 14.4v2.4"></path>
+    `,
+    about: `
+      <circle cx="12" cy="12" r="8.4"></circle>
+      <path d="M12 10.6v5.2"></path>
+      <path d="M12 7.4h.01"></path>
+    `,
+    mail: `
+      <rect x="3.6" y="5.6" width="16.8" height="12.8" rx="2"></rect>
+      <path d="m4.2 7.2 7.8 6 7.8-6"></path>
     `,
     next: `
       <path d="m9 5 7 7-7 7"></path>

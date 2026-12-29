@@ -60,7 +60,7 @@
 }
 
 .welcome-name {
-  color: #703be2;
+  color: #2a2a2a;
 }
 
 .welcome-sub {
@@ -91,7 +91,7 @@
   top: 0;
   bottom: 0;
   width: 3px;
-  background: linear-gradient(180deg, #703be2, #b78bff);
+  background: linear-gradient(180deg, #2a2a2a, #b78bff);
 }
 
 .welcome-hi {
@@ -188,7 +188,7 @@
   top: 0;
   bottom: 0;
   width: 3px;
-  background: linear-gradient(180deg, #703be2, #b78bff);
+  background: linear-gradient(180deg, #2a2a2a, #b78bff);
 }
 
 .welcome-resume-row b {
@@ -306,7 +306,7 @@
   border: 0;
   border-radius: 50%;
   background: #f5f2fb;
-  color: #703be2;
+  color: #2a2a2a;
   font-size: 25px;
   font-weight: 500;
   line-height: 1;
@@ -363,14 +363,14 @@
 }
 
 .composer-mic.listening {
-  background: #703be2;
+  background: #2a2a2a;
   color: #fff;
 }
 
 .composer-send {
   width: 48px;
   height: 48px;
-  background: #703be2;
+  background: #2a2a2a;
   color: #fff;
   font-size: 22px;
   font-weight: 700;
@@ -412,7 +412,7 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #703be2;
+  background: #2a2a2a;
   color: #fff;
   font-size: 18px;
   display: grid;
@@ -438,7 +438,7 @@
   height: 24px;
   border-radius: 50%;
   border: 2.2px solid #e3d9f8;
-  border-top-color: #703be2;
+  border-top-color: #2a2a2a;
   animation: chatSpin 800ms linear infinite;
 }
 
@@ -1056,4 +1056,27 @@
 .pending-thumb {
   flex: none;
   height: 76px;
+}
+
+/* The chat column carries its screen name, and who is signed in. */
+.chat-topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px 6px;
+}
+
+.chat-topbar-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #14121a;
+}
+
+.chat-topbar-who {
+  font-size: 12.5px;
+  color: #8b8694;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

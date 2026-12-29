@@ -8,12 +8,20 @@
     data-add-action="back"
     aria-label="Back to accounts"
   >
-    <span
+    <svg
       class="back-icon"
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
       aria-hidden="true"
     >
-      ‹
-    </span>
+      <path d="M14.5 5.5 8 12l6.5 6.5"></path>
+    </svg>
   </button>
 
   <div class="page-heading">
@@ -33,8 +41,14 @@
       class="add-account-option"
       data-add-action="qr"
     >
-      <span aria-hidden="true">
-        ▦
+      <span class="add-account-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.5" y="3.5" width="7" height="7" rx="1.4"></rect>
+          <rect x="13.5" y="3.5" width="7" height="7" rx="1.4"></rect>
+          <rect x="3.5" y="13.5" width="7" height="7" rx="1.4"></rect>
+          <path d="M13.5 13.5h3v3h-3z"></path>
+          <path d="M17.5 17.5h3v3h-3z"></path>
+        </svg>
       </span>
       <strong>
         Scan QR Code
@@ -49,8 +63,11 @@
       class="add-account-option"
       data-add-action="manual"
     >
-      <span aria-hidden="true">
-        ⌨
+      <span class="add-account-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.6" y="6.4" width="18.8" height="11.2" rx="2.2"></rect>
+          <path d="M6.4 10h.01M9.6 10h.01M12.8 10h.01M16 10h.01M8 14h8"></path>
+        </svg>
       </span>
       <strong>
         Enter Setup Key

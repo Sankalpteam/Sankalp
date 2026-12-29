@@ -339,12 +339,12 @@ body {
   width: 57px;
   height: 57px;
   border: 0;
-  border-radius: 19px;
-  background: #703be2;
+  border-radius: 50%;
+  background: #2a2a2a;
   color: #fff;
   font-size: 31px;
   line-height: 1;
-  box-shadow: 0 12px 26px #6735df45;
+  box-shadow: 0 10px 22px rgba(20, 18, 26, .28);
   cursor: pointer;
   z-index: 4;
 }
@@ -401,7 +401,7 @@ body {
   display: grid;
   place-items: center;
   background: #f0f0f0;
-  color: #703be2;
+  color: #2a2a2a;
   font-size: 30px;
 }
 
@@ -418,7 +418,7 @@ body {
   margin-top: 4px;
   border: 0;
   background: transparent;
-  color: #703be2;
+  color: #2a2a2a;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -668,17 +668,17 @@ body {
 /* New Chat is the one highlighted row: 0xFFEDE3FA behind it, a violet tile
    with a white icon, and a bold 0xFF6E35C8 label */
 .drawer-item-new {
-  background: #ede3fa;
+  background: #f1eff6;
 }
 
 .drawer-item-new > [data-app-icon] {
-  background: linear-gradient(160deg, #9a68e8, #6f35c5);
+  background: #2a2a2a;
   color: #fff;
-  box-shadow: 0 3px 7px rgba(111, 53, 197, 0.28);
+  box-shadow: 0 2px 6px rgba(20, 18, 26, 0.2);
 }
 
 .drawer-item-new span {
-  color: #6e35c8;
+  color: #14121a;
   font-weight: 700;
 }
 
@@ -1592,4 +1592,190 @@ html.booting body {
     margin: 0 !important;
     height: 100dvh !important;
   }
+}
+
+/* Desktop: the sidebar rests as a column of icons and opens when the pointer comes to it.
+   Only the labels hide - every icon stays on screen, the way the app's rail does. */
+@media (min-width: 48rem) {
+  :root {
+    --menu-w: 76px;
+  }
+
+  .drawer {
+    width: 76px;
+    overflow: hidden;
+    transition: width .18s ease;
+    z-index: 30;
+  }
+
+  .drawer:hover,
+  .drawer:focus-within {
+    width: 264px;
+    box-shadow: 0 12px 40px rgba(20, 18, 26, .14);
+  }
+
+  .drawer-item > span:not([data-app-icon]),
+  .drawer-section-label,
+  .drawer-brand small,
+  .drawer-powered {
+    opacity: 0;
+    white-space: nowrap;
+    transition: opacity .12s ease;
+  }
+
+  .drawer:hover .drawer-item > span:not([data-app-icon]),
+  .drawer:hover .drawer-section-label,
+  .drawer:hover .drawer-brand small,
+  .drawer:hover .drawer-powered {
+    opacity: 1;
+  }
+}
+
+/* The Lobby empty state: the plus is the same round disc as the composer, and Add account is a
+   real button rather than a text link. */
+.empty-state .empty-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #2a2a2a;
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+}
+
+.empty-state .empty-add {
+  margin-top: 16px;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: #2a2a2a;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.empty-state .empty-add:hover {
+  background: #14121a;
+}
+
+/* Add Account: the two ways to add are rows of a list, not two cards side by side. */
+.add-account-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 8px;
+}
+
+.add-account-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 6px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #f2f0f6;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.add-account-option:last-child {
+  border-bottom: 0;
+}
+
+.add-account-option h4,
+.add-account-option b {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.add-account-option p,
+.add-account-option small {
+  color: #8b8694;
+  font-size: 12.5px;
+  margin-top: 3px;
+}
+
+.add-account-import {
+  margin-top: 26px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: #f7f6fa;
+  border: 0;
+}
+
+/* The Add Account icon sits in a tinted disc, the back arrow in a round button. */
+.add-account-icon {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: #f1eff6;
+  color: #2a2a2a;
+  display: grid;
+  place-items: center;
+}
+
+.add-account-back {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #e6e4ee;
+  background: #fff;
+  color: #2a2a2a;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.add-account-back:hover {
+  background: #f6f5f9;
+}
+
+/* The New Chat button pinned to the foot of the drawer. */
+.drawer-new-chat {
+  display: block;
+  width: 100%;
+  margin: 10px 0 6px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #2a2a2a;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.drawer-new-chat:hover {
+  background: #14121a;
+}
+
+/* Option 20: the drawer is a tinted sheet and each group of rows is its own white card. */
+.drawer {
+  background: #f7f6fb;
+}
+
+.drawer-item,
+.drawer a.drawer-item {
+  background: #fff;
+  border-radius: 12px;
+  margin: 4px 0;
+  box-shadow: 0 1px 2px rgba(31, 27, 36, .05);
+}
+
+.drawer-section-label {
+  margin: 16px 6px 8px;
+}
+
+.drawer-divider {
+  display: none;
 }
