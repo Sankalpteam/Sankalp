@@ -73,6 +73,22 @@
       action: () => window.open('/security/', '_blank')
     },
     {
+      id: 'about-sankalp',
+      title: 'About Sankalp',
+      subtitle: 'What Sankalp is and who makes it',
+      icon: 'info',
+      action: () => window.openMenuFeature?.('about')
+    },
+    {
+      id: 'contact-us',
+      title: 'Contact us',
+      subtitle: 'Reach the team on email or Instagram',
+      icon: 'info',
+      action: () => {
+        window.location.href = '../#contact';
+      }
+    },
+    {
       id: 'danger-zone',
       title: 'Danger Zone',
       section: 'ACCOUNT',
