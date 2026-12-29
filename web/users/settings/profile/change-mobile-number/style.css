@@ -73,3 +73,26 @@
   width: 100%;
   margin-top: 16px;
 }
+
+/* The back control is a visible chip, not a tiny text line: it was inheriting a small body font and
+   read as if it were not there. */
+.change-email-page .page-back,
+.change-mobile-page .page-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 10px 16px;
+  border: 1px solid #ddd9e4;
+  border-radius: 999px;
+  background: #fff;
+  color: #14121a;
+  margin-bottom: 14px;
+}
+
+.change-email-page .page-back:hover,
+.change-mobile-page .page-back:hover {
+  background: #f6f5f9;
+}
