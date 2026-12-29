@@ -49,28 +49,28 @@
       section: 'LEGAL',
       subtitle: 'The rules for using Sankalp',
       icon: 'terms',
-      action: () => window.open('/settings/terms-of-use/', '_blank')
+      action: () => window.open('/terms/', '_blank')
     },
     {
       id: 'privacy-policy',
       title: 'Privacy policy',
       subtitle: 'What we collect and how we use it',
       icon: 'privacy',
-      action: () => window.open('/settings/privacy-policy/', '_blank')
+      action: () => window.open('/privacy/', '_blank')
     },
     {
       id: 'data-privacy',
       title: 'Data & privacy',
       subtitle: 'Your data and the choices you have',
       icon: 'data',
-      action: () => window.open('/settings/data-privacy/', '_blank')
+      action: () => window.open('/data/', '_blank')
     },
     {
       id: 'security',
       title: 'Security',
       subtitle: 'How your account and data are protected',
       icon: 'security',
-      action: () => window.open('/settings/security/', '_blank')
+      action: () => window.open('/security/', '_blank')
     },
     {
       id: 'danger-zone',

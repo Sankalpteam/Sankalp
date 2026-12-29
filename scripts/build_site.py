@@ -228,6 +228,18 @@ def main() -> None:
     # 3. one copy of the legal documents, at the address the company site links to
     shutil.move(str(SITE / "app" / "legal"), str(SITE / "legal"))
 
+    # The four documents also live at a short root address - /terms, /privacy, /data, /security -
+    # because that is the link people are given. Each one is a folder with an index.html.
+    for slug, short in (
+        ("terms-of-use", "terms"),
+        ("privacy-policy", "privacy"),
+        ("data-privacy", "data"),
+        ("security", "security"),
+    ):
+        folder = SITE / short
+        folder.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(SITE / "legal" / f"{slug}.html", folder / "index.html")
+
     # 4. the version manifest, readable from both addresses (see the module docstring of
     #    web/settings/update/script.js: the app fetches it relatively, so the copy inside
     #    /app/ is the one that matters, and the root copy keeps old links working)
