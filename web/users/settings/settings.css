@@ -383,3 +383,17 @@
 .settings-arrow {
   display: none;
 }
+
+/* A section name in small caps - the groups are read apart by their name, not a rule. */
+.settings-section-label {
+  margin: 26px 0 6px;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #a09bab;
+}
+
+.settings-section-label:first-of-type {
+  margin-top: 8px;
+}

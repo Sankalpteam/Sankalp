@@ -36,6 +36,7 @@
     {
       id: 'profile',
       title: 'Profile',
+      section: 'PROFILE',
       subtitle: 'Your name, email and mobile number',
       icon: 'profile',
       // Opened through the menu loader, exactly like Danger Zone and Log out,
@@ -43,26 +44,9 @@
       action: () => window.openMenuFeature?.('account')
     },
     {
-      id: 'danger-zone',
-      title: 'Danger Zone',
-      subtitle: 'Delete your account - this cannot be undone',
-      icon: 'warning',
-      action: () => window.openMenuFeature?.('danger-zone')
-    },
-    {
-      id: 'logout',
-      title: 'Log out',
-      subtitle: 'Sign out on this device',
-      icon: 'logout',
-      // Logging out ends the session on this device and cannot be undone, so it is drawn in
-      // the colour of that rather than looking like the rows that open a page.
-      destructive: true,
-      action: () => window.openMenuFeature?.('logout')
-    },
-    // The legal pages used to sit in the drawer. They live here now, after the account rows.
-    {
       id: 'terms-of-use',
       title: 'Terms of use',
+      section: 'LEGAL',
       subtitle: 'The rules for using Sankalp',
       icon: 'info',
       action: () => window.open('/settings/legal/terms-of-use.html', '_blank')
@@ -87,6 +71,23 @@
       subtitle: 'How your account and data are protected',
       icon: 'info',
       action: () => window.open('/settings/legal/security.html', '_blank')
+    },
+    {
+      id: 'danger-zone',
+      title: 'Danger Zone',
+      subtitle: 'Delete your account - this cannot be undone',
+      icon: 'warning',
+      action: () => window.openMenuFeature?.('danger-zone')
+    },
+    {
+      id: 'logout',
+      title: 'Log out',
+      subtitle: 'Sign out on this device',
+      icon: 'logout',
+      // Logging out ends the session on this device and cannot be undone, so it is drawn in
+      // the colour of that rather than looking like the rows that open a page.
+      destructive: true,
+      action: () => window.openMenuFeature?.('logout')
     }
   ];
 
@@ -250,6 +251,14 @@
 
     // Every row is drawn and every row is wired.
     SETTINGS.forEach(item => {
+      // A group name in small caps, not a line: the sections are read apart by their name.
+      if (item.section) {
+        const label = document.createElement('div');
+        label.className = 'settings-section-label';
+        label.textContent = item.section;
+        page.appendChild(label);
+      }
+
       const row = rowMarkup(item);
       row.addEventListener('click', () => item.action());
       page.appendChild(row);
