@@ -1709,3 +1709,31 @@ html.booting body {
   background: #f7f6fa;
   border: 0;
 }
+
+/* The Add Account icon sits in a tinted disc, the back arrow in a round button. */
+.add-account-icon {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: #f1eff6;
+  color: #2a2a2a;
+  display: grid;
+  place-items: center;
+}
+
+.add-account-back {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #e6e4ee;
+  background: #fff;
+  color: #2a2a2a;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.add-account-back:hover {
+  background: #f6f5f9;
+}
