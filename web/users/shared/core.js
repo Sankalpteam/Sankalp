@@ -15,6 +15,23 @@ window.SankalpVibePageState = window.SankalpVibePageState || {
         String(page || 'home')
       );
     } catch (_) {}
+
+    // The address bar follows the screen: a link copied while on Settings says Settings, not the
+    // login screen the tab was opened on.
+    try {
+      const name = String(page || 'home');
+      const url = new URL(window.location.href);
+
+      if (name === 'home' || name === 'login' || name === 'signup') {
+        if (url.searchParams.has('screen')) {
+          url.searchParams.delete('screen');
+          history.replaceState(null, '', url.toString());
+        }
+      } else if (url.searchParams.get('screen') !== name) {
+        url.searchParams.set('screen', name);
+        history.replaceState(null, '', url.toString());
+      }
+    } catch (_) {}
   },
 
   get() {
