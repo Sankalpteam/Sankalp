@@ -7,17 +7,17 @@
   const FEATURES = {
     qr: {
       script:
-        'lobby/accounts/add-account/scan-qr/account-details/script.js?v=20261018j',
+        '/app/lobby/accounts/add-account/scan-qr/account-details/script.js?v=20261018j',
       globalName: 'SankalpVibeAddAccountQr'
     },
     manual: {
       script:
-        'lobby/accounts/add-account/enter-setup-key/script.js?v=20261018r',
+        '/app/lobby/accounts/add-account/enter-setup-key/script.js?v=20261018r',
       globalName: 'SankalpVibeAddAccountManual'
     },
     import: {
       script:
-        'lobby/accounts/add-account/import-uri/script.js?v=20261018j',
+        '/app/lobby/accounts/add-account/import-uri/script.js?v=20261018j',
       globalName: 'SankalpVibeAddAccountImport'
     }
   };
