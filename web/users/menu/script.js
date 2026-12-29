@@ -21,9 +21,6 @@
     'plugins-custom': 'initMenuPluginsCustom',
     favorites: 'initMenuFavorites',
     trash: 'initMenuTrash',
-    security: 'initMenuSecurity',
-    'terms-of-use': 'initMenuTermsOfUse',
-    'privacy-policy': 'initMenuPrivacyPolicy',
     about: 'initMenuAbout',
     // The Settings row's About is a different screen from the drawer's About,
     // so it gets its own key and its own folder (see the note under
@@ -35,7 +32,6 @@
     account: 'initMenuAccount',
     memory: 'initMenuMemory',
     'chat-history': 'initMenuChatHistory',
-    'data-privacy': 'initMenuDataPrivacy',
     usage: 'initMenuUsage',
     plugins: 'initMenuPlugins',
     update: 'initMenuUpdate',
