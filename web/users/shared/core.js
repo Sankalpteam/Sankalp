@@ -25,7 +25,7 @@ window.SankalpVibePageState = window.SankalpVibePageState || {
 
       if (asked === 'login' || asked === 'signup' || asked === 'forgot-password') return;
 
-      const target = name === 'home' ? '/app/' : '/app/' + encodeURIComponent(name);
+      const target = '/app/' + encodeURIComponent(name);
       const here = window.location.pathname.replace(/\/+$/, '') || '/app';
 
       if (here !== target.replace(/\/+$/, '')) {
