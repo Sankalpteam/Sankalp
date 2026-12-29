@@ -232,3 +232,45 @@
 .menu-feature-form select:hover {
   border-color: #cdb8f5;
 }
+
+/* Option 46: the avatar is centred with the name under it, and a small row of counts follows. */
+.pf-hero,
+.pf-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.pf-avatar {
+  width: 64px;
+  height: 64px;
+  font-size: 20px;
+  margin: 0 auto;
+}
+
+.pf-stats {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  padding: 14px 0 6px;
+}
+
+.pf-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.pf-stat b {
+  font-size: 17px;
+  font-weight: 700;
+  color: #14121a;
+}
+
+.pf-stat span {
+  font-size: 11.5px;
+  color: #8b8694;
+}
