@@ -191,10 +191,6 @@
   // The accounts page itself is showAccounts above; this is the same view with
   // Lobby carrying the active tab instead of Home.
   function showLobbyPanel({ remember = true } = {}) {
-    if (remember) {
-      window.SankalpVibePageState?.set('lobby');
-    }
-
     closeDrawer();
     closeModal();
 
@@ -210,6 +206,12 @@
     $('settingsNav')?.classList.remove('active');
 
     window.SankalpVibeHome?.restoreHome?.();
+
+    // After restoreHome: it sets the page to home, and that put the address back to /app/home
+    // the moment Lobby was chosen.
+    if (remember) {
+      window.SankalpVibePageState?.set('lobby');
+    }
   }
 
   function clearStaleAddAccountRoute() {
