@@ -1758,3 +1758,24 @@ html.booting body {
 .drawer-new-chat:hover {
   background: #14121a;
 }
+
+/* Option 20: the drawer is a tinted sheet and each group of rows is its own white card. */
+.drawer {
+  background: #f7f6fb;
+}
+
+.drawer-item,
+.drawer a.drawer-item {
+  background: #fff;
+  border-radius: 12px;
+  margin: 4px 0;
+  box-shadow: 0 1px 2px rgba(31, 27, 36, .05);
+}
+
+.drawer-section-label {
+  margin: 16px 6px 8px;
+}
+
+.drawer-divider {
+  display: none;
+}
