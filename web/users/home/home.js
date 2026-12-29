@@ -1,6 +1,6 @@
 (() => {
   const CONTENT_ID = 'content';
-  const ADD_HASH = '#lobby/accounts/add-account';
+  const ADD_HASH = '#add-account';
   const ADD_SCRIPT = 'lobby/accounts/add-account/script.js?v=20261018b';
   const SCREENSHOT_SCRIPT = 'home/screenshot-protection.js?v=20261018b';
 

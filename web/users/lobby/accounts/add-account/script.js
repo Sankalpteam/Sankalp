@@ -105,7 +105,7 @@
   }
 
   function baseHash() {
-    return '#lobby/accounts/add-account';
+    return '#add-account';
   }
 
   function featureHash(name) {

@@ -56,7 +56,7 @@ window.SankalpVibePageState = window.SankalpVibePageState || {
 function clearHomeSubRoute() {
   const hash = window.location.hash || '';
 
-  if (!hash.startsWith('#lobby/accounts/add-account')) return;
+  if (!hash.startsWith('#add-account')) return;
 
   history.replaceState(
     {},
