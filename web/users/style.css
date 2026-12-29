@@ -1737,3 +1737,24 @@ html.booting body {
 .add-account-back:hover {
   background: #f6f5f9;
 }
+
+/* The New Chat button pinned to the foot of the drawer. */
+.drawer-new-chat {
+  display: block;
+  width: 100%;
+  margin: 10px 0 6px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #2a2a2a;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.drawer-new-chat:hover {
+  background: #14121a;
+}
