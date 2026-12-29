@@ -105,3 +105,9 @@
   padding: 12px 20px;
   margin-bottom: 18px;
 }
+
+/* The arrow reads thin at 16px: a heavier weight makes the mark as strong as the label. */
+.change-email-page .page-back,
+.change-mobile-page .page-back {
+  font-weight: 800;
+}
