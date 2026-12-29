@@ -108,8 +108,12 @@
     return '/app/add-account';
   }
 
+  // The address uses the words a person reads: .../qr and .../setup-key.
+  const ROUTE_NAMES = { manual: 'setup-key' };
+  const FEATURE_NAMES = { 'setup-key': 'manual' };
+
   function featureHash(name) {
-    return `${baseHash()}/${name}`;
+    return `${baseHash()}/${ROUTE_NAMES[name] || name}`;
   }
 
   function pushHash(hash, stateName) {
@@ -278,9 +282,9 @@
       return;
     }
 
-    const featureName = hash
-      .slice(prefix.length)
-      .split('/')[0];
+    const featureName =
+      FEATURE_NAMES[hash.slice(prefix.length).split('/')[0]] ||
+      hash.slice(prefix.length).split('/')[0];
 
     if (FEATURES[featureName]) {
       void showFeature(featureName, {
