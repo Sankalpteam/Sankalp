@@ -111,3 +111,16 @@
 .change-mobile-page .page-back {
   font-weight: 800;
 }
+
+/* The mark is drawn, so its stroke weight does not depend on the font. */
+.change-email-page .page-back,
+.change-mobile-page .page-back {
+  font-weight: 600;
+}
+
+.change-email-page .page-back-mark,
+.change-mobile-page .page-back-mark {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
