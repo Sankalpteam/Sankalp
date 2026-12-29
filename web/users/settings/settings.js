@@ -36,6 +36,7 @@
     {
       id: 'profile',
       title: 'Profile',
+      subtitle: 'Your name, email and mobile number',
       icon: 'profile',
       // Opened through the menu loader, exactly like Danger Zone and Log out,
       // so Profile is a full page rather than a dimmed card over the app.
@@ -44,12 +45,14 @@
     {
       id: 'danger-zone',
       title: 'Danger Zone',
+      subtitle: 'Delete your account - this cannot be undone',
       icon: 'warning',
       action: () => window.openMenuFeature?.('danger-zone')
     },
     {
       id: 'logout',
       title: 'Log out',
+      subtitle: 'Sign out on this device',
       icon: 'logout',
       // Logging out ends the session on this device and cannot be undone, so it is drawn in
       // the colour of that rather than looking like the rows that open a page.
