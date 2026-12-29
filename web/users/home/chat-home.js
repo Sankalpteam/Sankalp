@@ -155,6 +155,19 @@
     return 'Good evening';
   }
 
+  // Signed in on /signin or /signup: the short address has done its job, so the bar goes back to
+  // the chat's own address instead of staying on the sign-in page.
+  function leaveAuthAddress() {
+    const path = window.location.pathname.replace(/\/+$/, '');
+
+    if (path !== '/signin' && path !== '/signup') {
+      return;
+    }
+
+    window.__SANKALP_KEEP_PATH = false;
+    window.SankalpVibePageState?.set('home');
+  }
+
   async function paintGreeting() {
     leaveAuthAddress();
 
