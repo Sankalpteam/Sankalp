@@ -1630,3 +1630,34 @@ html.booting body {
     opacity: 1;
   }
 }
+
+/* The Lobby empty state: the plus is the same round disc as the composer, and Add account is a
+   real button rather than a text link. */
+.empty-state .empty-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #2a2a2a;
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+}
+
+.empty-state .empty-add {
+  margin-top: 16px;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: #2a2a2a;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.empty-state .empty-add:hover {
+  background: #14121a;
+}
