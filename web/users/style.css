@@ -668,17 +668,17 @@ body {
 /* New Chat is the one highlighted row: 0xFFEDE3FA behind it, a violet tile
    with a white icon, and a bold 0xFF6E35C8 label */
 .drawer-item-new {
-  background: #ede3fa;
+  background: #f1eff6;
 }
 
 .drawer-item-new > [data-app-icon] {
-  background: linear-gradient(160deg, #9a68e8, #6f35c5);
+  background: #2a2a2a;
   color: #fff;
-  box-shadow: 0 3px 7px rgba(111, 53, 197, 0.28);
+  box-shadow: 0 2px 6px rgba(20, 18, 26, 0.2);
 }
 
 .drawer-item-new span {
-  color: #6e35c8;
+  color: #14121a;
   font-weight: 700;
 }
 
