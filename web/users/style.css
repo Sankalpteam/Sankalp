@@ -339,12 +339,12 @@ body {
   width: 57px;
   height: 57px;
   border: 0;
-  border-radius: 19px;
-  background: #703be2;
+  border-radius: 50%;
+  background: #2a2a2a;
   color: #fff;
   font-size: 31px;
   line-height: 1;
-  box-shadow: 0 12px 26px #6735df45;
+  box-shadow: 0 10px 22px rgba(20, 18, 26, .28);
   cursor: pointer;
   z-index: 4;
 }
