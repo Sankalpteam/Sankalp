@@ -75,6 +75,7 @@
     {
       id: 'danger-zone',
       title: 'Danger Zone',
+      section: 'ACCOUNT',
       subtitle: 'Delete your account - this cannot be undone',
       icon: 'warning',
       action: () => window.openMenuFeature?.('danger-zone')
@@ -82,6 +83,7 @@
     {
       id: 'logout',
       title: 'Log out',
+      section: 'SESSION',
       subtitle: 'Sign out on this device',
       icon: 'logout',
       // Logging out ends the session on this device and cannot be undone, so it is drawn in
