@@ -1661,3 +1661,51 @@ html.booting body {
 .empty-state .empty-add:hover {
   background: #14121a;
 }
+
+/* Add Account: the two ways to add are rows of a list, not two cards side by side. */
+.add-account-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 8px;
+}
+
+.add-account-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 6px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #f2f0f6;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.add-account-option:last-child {
+  border-bottom: 0;
+}
+
+.add-account-option h4,
+.add-account-option b {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.add-account-option p,
+.add-account-option small {
+  color: #8b8694;
+  font-size: 12.5px;
+  margin-top: 3px;
+}
+
+.add-account-import {
+  margin-top: 26px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: #f7f6fa;
+  border: 0;
+}
