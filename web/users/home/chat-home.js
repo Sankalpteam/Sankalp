@@ -155,7 +155,33 @@
     return 'Good evening';
   }
 
+  // The signed-in account beside the screen name, so a shared screenshot says whose chat it is.
+  async function paintWho() {
+    const who = document.getElementById('chatWho');
+
+    if (!who) {
+      return;
+    }
+
+    let label = '';
+
+    try {
+      const profile = await window.SankalpVibeUserData?.readProfile?.();
+      label = String(profile?.email || profile?.phone || profile?.name || '').trim();
+    } catch (error) {
+      label = '';
+    }
+
+    if (!label) {
+      label = window.SankalpVibeFirebase?.auth?.currentUser?.uid || '';
+    }
+
+    who.textContent = label;
+  }
+
   async function paintGreeting() {
+    paintWho();
+
     const title = document.getElementById('welcomeTitle');
 
     if (!title) {

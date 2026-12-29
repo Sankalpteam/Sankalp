@@ -1057,3 +1057,26 @@
   flex: none;
   height: 76px;
 }
+
+/* The chat column carries its screen name, and who is signed in. */
+.chat-topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px 6px;
+}
+
+.chat-topbar-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #14121a;
+}
+
+.chat-topbar-who {
+  font-size: 12.5px;
+  color: #8b8694;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
