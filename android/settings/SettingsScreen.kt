@@ -74,6 +74,18 @@ private val BiometricIcon = Icons.Outlined.Fingerprint
 private val TimerIcon = Icons.Outlined.Timer
 private val InfoIcon = Icons.Outlined.Info
 private val NotificationsIcon = Icons.Outlined.NotificationsNone
+@Composable
+private fun SettingsSectionLabel(text: String) {
+    Text(
+        text = text,
+        modifier = Modifier.padding(start = 4.dp, top = 18.dp, bottom = 6.dp),
+        color = Color(0xFFA09BAB),
+        fontSize = 11.sp,
+        letterSpacing = 1.2.sp,
+        fontWeight = FontWeight.ExtraBold,
+    )
+}
+
 private val DangerZoneIcon = Icons.Outlined.WarningAmber
 private val LogoutIcon = Icons.Outlined.Logout
 
@@ -208,7 +220,10 @@ fun SettingsScreen(
                     Text("Manage your account, security and app preferences.", Modifier.padding(top = 7.dp), color = Color(0xFF77717F), fontSize = 12.sp, lineHeight = 19.sp)
                 }
 
+                SettingsSectionLabel("PROFILE")
                 SettingsMenuItem(ProfileIcon, "Profile", onClick = onProfileClick)
+
+                SettingsSectionLabel("SECURITY")
 
                 SettingsMenuItem(LockIcon, "App Lock") {
                     flow.sync(appLockStore.isEnabled())
@@ -225,6 +240,7 @@ fun SettingsScreen(
                 }
                 SettingsMenuItem(TimerIcon, "Auto-Lock") { autoLockPage = true }
 
+                SettingsSectionLabel("APP")
                 SettingsMenuItem(NotificationsIcon, "Notifications", onClick = onNotificationsClick)
                 SettingsMenuAction(
                     icon = InfoIcon,
@@ -234,7 +250,9 @@ fun SettingsScreen(
                     onClick = onCheckForUpdates,
                 )
 
+                SettingsSectionLabel("ACCOUNT")
                 SettingsMenuItem(DangerZoneIcon, "Danger Zone") { dangerZonePage = true }
+                SettingsSectionLabel("SESSION")
                 SettingsMenuItem(
                     icon = LogoutIcon,
                     title = "Log out",

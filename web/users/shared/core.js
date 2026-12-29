@@ -15,6 +15,23 @@ window.SankalpVibePageState = window.SankalpVibePageState || {
         String(page || 'home')
       );
     } catch (_) {}
+
+    // The address bar follows the screen: /app/lobby, /app/settings. Home is the plain /app/.
+    if (window.__SANKALP_KEEP_PATH) return;
+
+    try {
+      const name = String(page || 'home');
+      const asked = new URLSearchParams(window.location.search).get('screen');
+
+      if (asked === 'login' || asked === 'signup' || asked === 'forgot-password') return;
+
+      const target = '/app/' + encodeURIComponent(name);
+      const here = window.location.pathname.replace(/\/+$/, '') || '/app';
+
+      if (here !== target.replace(/\/+$/, '')) {
+        history.replaceState(null, '', target + window.location.hash);
+      }
+    } catch (_) {}
   },
 
   get() {
@@ -39,7 +56,7 @@ window.SankalpVibePageState = window.SankalpVibePageState || {
 function clearHomeSubRoute() {
   const hash = window.location.hash || '';
 
-  if (!hash.startsWith('#lobby/accounts/add-account')) return;
+  if (!hash.startsWith('#add-account')) return;
 
   history.replaceState(
     {},

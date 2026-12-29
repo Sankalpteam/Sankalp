@@ -38,6 +38,13 @@ SITE = ROOT / "site"
 
 DOMAIN = "sankalp.indoworkspace.in"
 LEGAL = ["privacy-policy", "terms-of-use", "data-privacy", "security"]
+# The short root address each document is linked by.
+SHORT = {
+    "terms-of-use": "terms",
+    "privacy-policy": "privacy",
+    "data-privacy": "data",
+    "security": "security",
+}
 ICONS = [
     "icon-48.png",
     "icon-96.png",
@@ -76,6 +83,13 @@ NOT_FOUND = """<!DOCTYPE html>
   // the closest thing it can do: read the path, and if it is one of the app's own folders,
   // send the visitor to the same place under /app/.
   (function () {
+    // The app's own screens have short addresses under /app/: /app/lobby, /app/settings.
+    var screens = ['add-account', 'lobby', 'settings', 'profile', 'memory', 'plugins', 'chat-history', 'usage', 'accounts', 'favorites', 'trash', 'vibe', 'about'];
+    var seg = location.pathname.replace(/^\/+/, '').split('/')[0];
+    if (screens.indexOf(seg) !== -1) {
+      location.replace('/app/?screen=' + seg);
+      return;
+    }
     var folders = ['authentication', 'home', 'lobby', 'menu', 'settings', 'shared', 'vibe', 'branding'];
     var path = location.pathname.replace(/^\\/+/, '');
     var first = path.split('/')[0];
@@ -194,7 +208,7 @@ def main() -> None:
     require(
         [LANDING / "index.html", LANDING / "style.css", LANDING / "manifest.json",
          APP / "index.html", APP / "update.json", APP / "manifest.json"]
-        + [APP / "legal" / f"{slug}.html" for slug in LEGAL]
+        + [APP / "settings" / slug / "index.html" for slug in LEGAL]
         + [APP / "favicon.ico"]
     )
 
@@ -225,20 +239,22 @@ def main() -> None:
     # trade; the alternative is a path built in three places.
     shutil.copytree(WEB / "assets", SITE / "app" / "assets")
 
-    # 3. one copy of the legal documents, at the address the company site links to
-    shutil.move(str(SITE / "app" / "legal"), str(SITE / "legal"))
-
-    # The four documents also live at a short root address - /terms, /privacy, /data, /security -
-    # because that is the link people are given. Each one is a folder with an index.html.
+    # 3. the four legal documents live at a short root address - /terms, /privacy, /data,
+    #    /security - because that is the link people are given. The page itself sits in
+    #    web/users/settings/<slug>/index.html; here it becomes <short>/index.html, and a copy
+    #    also goes to /legal/<slug>.html for the old links the company site still carries.
+    (SITE / "legal").mkdir(parents=True, exist_ok=True)
     for slug, short in (
         ("terms-of-use", "terms"),
         ("privacy-policy", "privacy"),
         ("data-privacy", "data"),
         ("security", "security"),
     ):
+        source = SITE / "app" / "settings" / slug / "index.html"
         folder = SITE / short
         folder.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(SITE / "legal" / f"{slug}.html", folder / "index.html")
+        shutil.copy2(source, folder / "index.html")
+        shutil.copy2(source, SITE / "legal" / f"{slug}.html")
 
     # 4. the version manifest, readable from both addresses (see the module docstring of
     #    web/settings/update/script.js: the app fetches it relatively, so the copy inside
@@ -284,12 +300,28 @@ def main() -> None:
     urls = [f"  <url><loc>https://{DOMAIN}/</loc><lastmod>{today}</lastmod>"
             f"<changefreq>weekly</changefreq><priority>1.0</priority></url>"]
     urls += [
-        f"  <url><loc>https://{DOMAIN}/legal/{slug}.html</loc><lastmod>{today}</lastmod>"
+        f"  <url><loc>https://{DOMAIN}/{SHORT[slug]}</loc><lastmod>{today}</lastmod>"
         f"<changefreq>yearly</changefreq><priority>{priority}</priority></url>"
         for slug, priority in zip(LEGAL, ("0.6", "0.6", "0.5", "0.5"))
     ]
     (SITE / "sitemap.xml").write_text(SITEMAP.format(urls="\n".join(urls)))
     (SITE / "robots.txt").write_text(ROBOTS.format(domain=DOMAIN))
+    # /signup and /signin at the root: the address stays short - the app itself is served there,
+    # with a base href so its assets load from /app/, and a start-screen flag so the sign-up or
+    # sign-in screen is the one that opens. A redirect would have put /app/?screen=login in the bar.
+    app_html = (SITE / "app" / "index.html").read_text(encoding="utf-8")
+    for short, screen in (("signup", "signup"), ("signin", "login")):
+        folder = SITE / short
+        folder.mkdir(parents=True, exist_ok=True)
+        page = app_html.replace(
+            "<head>",
+            '<head>\n  <base href="/app/">\n'
+            f'  <script>window.__SANKALP_START_SCREEN = "{screen}";'
+            " window.__SANKALP_KEEP_PATH = true;</script>",
+            1,
+        )
+        (folder / "index.html").write_text(page, encoding="utf-8")
+
     (SITE / "404.html").write_text(NOT_FOUND)
     (SITE / "CNAME").write_text(DOMAIN + "\n")
 

@@ -221,7 +221,32 @@ window.initMenuProfile = function () {
   // Paint what can be painted now, then again when the session arrives - which is the moment the
   // profile can actually be read. Reading currentUser at script time is what painted "Sankalp User"
   // over a real profile and answered "Please sign in again" to someone who was signed in.
+  // The counts under the avatar: real numbers, and a dash when a source is not there.
+  async function paintStats() {
+    const chats = document.getElementById('pfChatCount');
+    const plugins = document.getElementById('pfPluginCount');
+    const devices = document.getElementById('pfDeviceCount');
+
+    try {
+      const list = await window.SankalpVibeCloudChat?.listConversations?.(50);
+      if (chats && Array.isArray(list)) chats.textContent = String(list.length);
+    } catch (_) {}
+
+    try {
+      const providers = window.SankalpVibePlugins?.PROVIDERS || [];
+      let connected = 0;
+      for (const provider of providers) {
+        const status = await window.SankalpVibePlugins.statusOf?.(provider);
+        if (status?.connected || status === true) connected += 1;
+      }
+      if (plugins) plugins.textContent = String(connected);
+    } catch (_) {}
+
+    if (devices) devices.textContent = '—';
+  }
+
   paintAccount();
+  paintStats();
   void load();
 
   const authState = window.SankalpVibeFirebase?.auth;

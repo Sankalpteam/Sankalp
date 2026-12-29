@@ -1,53 +1,103 @@
-/* About Sankalp. The web counterpart of android/settings/about/AboutScreen.kt,
- * which is the Settings row's About - not the drawer's About, which is
- * android/menu/about/MenuAboutScreen.kt and opens under the 'about' key.
- *
- * The loader fetches the fragment into #modal, calls this initializer, then
- * shows the page. The × and the Done button both carry data-close, which
- * menu/script.js handles for every feature.
- */
-window.initSettingsAbout = function () {
+window.initMenuAbout = function () {
   const modal = document.getElementById('modal');
 
-  if (!modal) {
-    return;
-  }
+  // MenuAboutScreen.kt draws six rows, each with a 1px #EEE8F4 divider above
+  // it. It has no logo/tagline block and no copyright footer, so neither is
+  // drawn here - they used to be, and this initializer overwrites the fragment,
+  // so they were what actually rendered.
+  modal.innerHTML = `
+    <div
+      class="modal-head"
+    >
+      <h2>
+        About Sankalp
+      </h2>
+      <button
+        class="close-btn"
+        data-close
+      >
+        ×
+      </button>
+    </div>
 
-  // The app shows "Build " + CrashLogStore.buildNumber, which is the package's
-  // versionCode (CrashLogStore.kt). The web's update.json carries the same
-  // number, so the Version row reads it from there.
-  const versionNode = modal.querySelector('[data-about-version]');
+    <div class="menu-about">
+      <div
+        class="settings-row"
+      >
+        <span>
+          <b>
+            About Sankalp
+          </b>
+          <small>
+            Securely generate and manage time-based one-time passwords for your accounts.
+          </small>
+        </span>
+      </div>
 
-  async function fillVersion() {
-    if (!versionNode) {
-      return;
-    }
+      <div
+        class="settings-row"
+      >
+        <span>
+          <b>
+            Sync
+          </b>
+          <small>
+            Secure cloud sync across your signed-in devices
+          </small>
+        </span>
+      </div>
 
-    try {
-      const response = await fetch('../../update.json', { cache: 'no-store' });
+      <div
+        class="settings-row"
+      >
+        <span>
+          <b>
+            OTP Standard
+          </b>
+          <small>
+            TOTP • 6/8 digits • SHA-1 / SHA-256 / SHA-512
+          </small>
+        </span>
+      </div>
 
-      if (!response.ok) {
-        versionNode.textContent = '—';
-        return;
-      }
+      <div
+        class="settings-row"
+      >
+        <span>
+          <b>
+            Account Storage
+          </b>
+          <small>
+            Cloud synced with your Sankalp account
+          </small>
+        </span>
+      </div>
 
-      const metadata = await response.json();
-      const code = String(metadata.versionCode || '').trim();
+      <div
+        class="settings-row"
+      >
+        <span>
+          <b>
+            Legal
+          </b>
+          <small>
+            Privacy Policy • Terms of Service
+          </small>
+        </span>
+      </div>
 
-      versionNode.textContent = code ? `Build ${code}` : '—';
-    } catch (_) {
-      versionNode.textContent = '—';
-    }
-  }
-
-  fillVersion();
-
-  // The app's Updates row runs its update check (AboutMetaRow's
-  // onCheckForUpdates). The web's rendering of that check is the update screen,
-  // which this row opens.
-  modal
-    .querySelector('[data-about-updates]')
-    ?.addEventListener('click', () => {
-      window.openMenuFeature?.('update');
-    });
+      <div
+        class="settings-row"
+      >
+        <span>
+          <b>
+            Licenses
+          </b>
+          <small>
+            Open Source Licenses
+          </small>
+        </span>
+      </div>
+    </div>
+  `;
 };

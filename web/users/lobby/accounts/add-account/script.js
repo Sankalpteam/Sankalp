@@ -1,23 +1,23 @@
 (() => {
   const MENU_MARKUP_URL =
-    'lobby/accounts/add-account/index.html?v=20261018j';
+    '/app/lobby/accounts/add-account/index.html?v=20261018j';
   const MENU_STYLE_URL =
-    'lobby/accounts/add-account/style.css?v=20261018j';
+    '/app/lobby/accounts/add-account/style.css?v=20261018j';
 
   const FEATURES = {
     qr: {
       script:
-        'lobby/accounts/add-account/scan-qr/account-details/script.js?v=20261018j',
+        '/app/lobby/accounts/add-account/scan-qr/account-details/script.js?v=20261018j',
       globalName: 'SankalpVibeAddAccountQr'
     },
     manual: {
       script:
-        'lobby/accounts/add-account/enter-setup-key/script.js?v=20261018r',
+        '/app/lobby/accounts/add-account/enter-setup-key/script.js?v=20261018r',
       globalName: 'SankalpVibeAddAccountManual'
     },
     import: {
       script:
-        'lobby/accounts/add-account/import-uri/script.js?v=20261018j',
+        '/app/lobby/accounts/add-account/import-uri/script.js?v=20261018j',
       globalName: 'SankalpVibeAddAccountImport'
     }
   };
@@ -105,15 +105,19 @@
   }
 
   function baseHash() {
-    return '#lobby/accounts/add-account';
+    return '/app/add-account';
   }
 
+  // The address uses the words a person reads: .../qr and .../setup-key.
+  const ROUTE_NAMES = { manual: 'setup-key' };
+  const FEATURE_NAMES = { 'setup-key': 'manual' };
+
   function featureHash(name) {
-    return `${baseHash()}/${name}`;
+    return `${baseHash()}/${ROUTE_NAMES[name] || name}`;
   }
 
   function pushHash(hash, stateName) {
-    if (window.location.hash === hash) {
+    if (window.location.pathname === hash) {
       return;
     }
 
@@ -127,7 +131,7 @@
   }
 
   function backToHome() {
-    if (window.location.hash.startsWith(baseHash())) {
+    if (window.location.pathname.startsWith(baseHash())) {
       history.back();
       return;
     }
@@ -264,7 +268,7 @@
   }
 
   function handleHistory() {
-    const hash = window.location.hash;
+    const hash = window.location.pathname;
     const prefix = `${baseHash()}/`;
 
     if (hash === baseHash()) {
@@ -278,9 +282,9 @@
       return;
     }
 
-    const featureName = hash
-      .slice(prefix.length)
-      .split('/')[0];
+    const featureName =
+      FEATURE_NAMES[hash.slice(prefix.length).split('/')[0]] ||
+      hash.slice(prefix.length).split('/')[0];
 
     if (FEATURES[featureName]) {
       void showFeature(featureName, {
@@ -302,7 +306,7 @@
     mount.classList.add('home-sub-page');
     mount.hidden = false;
 
-    if (window.location.hash === baseHash()) {
+    if (window.location.pathname === baseHash()) {
       await showMenu({
         push: false
       });
@@ -311,7 +315,7 @@
 
     const prefix = `${baseHash()}/`;
 
-    if (window.location.hash.startsWith(prefix)) {
+    if (window.location.pathname.startsWith(prefix)) {
       handleHistory();
       return;
     }

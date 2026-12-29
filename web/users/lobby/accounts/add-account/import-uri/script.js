@@ -1,8 +1,8 @@
 (() => {
   const MARKUP_URL =
-    'lobby/accounts/add-account/import-uri/index.html?v=20261018j';
+    '/app/lobby/accounts/add-account/import-uri/index.html?v=20261018j';
   const STYLE_URL =
-    'lobby/accounts/add-account/import-uri/style.css?v=20261018j';
+    '/app/lobby/accounts/add-account/import-uri/style.css?v=20261018j';
 
   function loadStyle() {
     const baseUrl = STYLE_URL.split('?')[0];

@@ -105,7 +105,7 @@
 
 .manual-page .field input:focus,
 .manual-page .field select:focus {
-  border-color: #703be2;
+  border-color: #2a2a2a;
   border-width: 2px;
   background: #fff;
 }
