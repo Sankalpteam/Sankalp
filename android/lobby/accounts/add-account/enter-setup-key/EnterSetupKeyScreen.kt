@@ -86,7 +86,7 @@ fun EnterSetupKeyScreen(
                 Text(
                     "Enter the details used to generate your one-time codes.",
                     modifier = Modifier.padding(top = 8.dp),
-                    color = Color(0xFF2E2A33),
+                    color = Color(0xFF17151D),
                     fontSize = 14.sp,
                     lineHeight = 20.sp,
                 )
@@ -173,7 +173,7 @@ private fun SetupTextField(
             singleLine = true,
             textStyle = TextStyle(color = Color(0xFF17151D), fontSize = 13.sp),
             decorationBox = { inner ->
-                if (value.isBlank()) Text(placeholder, color = Color(0xFF9B95A1), fontSize = 13.sp)
+                if (value.isBlank()) Text(placeholder, color = Color(0xFF8B8694), fontSize = 13.sp)
                 inner()
             },
         )
