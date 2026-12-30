@@ -24,6 +24,7 @@ import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.PersonOutline
 import androidx.compose.material.icons.outlined.WorkOutline
 import androidx.compose.material3.Icon
+import com.indoone.menu.AppBackButton
 import androidx.compose.material3.IconButton
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.DropdownMenu
@@ -140,12 +141,10 @@ fun ProfileMenuScreen(onBack: () -> Unit) {
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back")
-                }
+                AppBackButton(onClick = onBack)
                 Text(
                     "Profile",
-                    color = Color(0xFF211B29),
+                    color = Color(0xFF17151D),
                     // 21, like every other menu title and like the web's own heading. These
                     // two screens were a point smaller than their siblings, which is the kind
                     // of difference nobody can name and everybody notices.
@@ -159,7 +158,7 @@ fun ProfileMenuScreen(onBack: () -> Unit) {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
-                color = Color(0xFFF8F3FF),
+                color = Color(0xFFF1EFF6),
             ) {
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(20.dp),
@@ -168,7 +167,7 @@ fun ProfileMenuScreen(onBack: () -> Unit) {
                     Surface(
                         modifier = Modifier.size(76.dp),
                         shape = CircleShape,
-                        color = Color(0xFFF0E7FF),
+                        color = Color(0xFFE6E4EE),
                     ) {
                         androidx.compose.foundation.layout.Box(
                             modifier = Modifier.fillMaxSize(),
