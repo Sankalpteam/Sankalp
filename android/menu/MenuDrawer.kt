@@ -258,7 +258,6 @@ fun MenuDrawer(
                 DrawerItem(Icons.Outlined.History, "Chat History", null) { showChatHistory = true }
 
                 DrawerSectionLabel("ACCOUNTS")
-                DrawerItem(Icons.Outlined.Lock, "Accounts", null, onClick = onAccounts)
                 DrawerItem(Icons.Outlined.StarBorder, "Favorites", null, onClick = onFavorites)
                 DrawerItem(Icons.Outlined.DeleteOutline, "Trash", null) { showTrash = true }
 
