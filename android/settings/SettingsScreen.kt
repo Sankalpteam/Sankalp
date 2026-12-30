@@ -111,6 +111,7 @@ fun SettingsScreen(
     onSettingsClick: () -> Unit = {},
     onNotificationsClick: () -> Unit = {},
     onCheckForUpdates: () -> Unit = {},
+    onContactUs: () -> Unit = {},
     startAtAppLock: Boolean = false,
     // Log out in the menu comes here rather than signing out on the spot: the log-out page is
     // where the confirmation is, and one place that ends a session is easier to be sure of than
@@ -265,6 +266,7 @@ fun SettingsScreen(
 
                 SettingsSectionLabel("ABOUT")
                 SettingsMenuItem(InfoIcon, "About Sankalp") { aboutPage = true }
+                SettingsMenuItem(InfoIcon, "Contact us", onClick = onContactUs)
 
                 SettingsSectionLabel("ACCOUNT")
                 SettingsMenuItem(DangerZoneIcon, "Danger Zone") { dangerZonePage = true }

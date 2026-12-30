@@ -300,10 +300,6 @@ fun MenuDrawer(
 
                 DrawerSectionLabel("SECURITY & INFORMATION")
                 // Beside About, because it answers the next question: "and how do I reach them?"
-                DrawerItem(Icons.Outlined.MailOutline, ContactUs.TITLE, null) {
-                    onDismiss()
-                    onContactUs()
-                }
                 DrawerItem(Icons.Outlined.Lock, "Lock App", null) {
                     if (AppLockStore(context).isEnabled()) {
                         onDismiss()
