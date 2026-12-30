@@ -567,7 +567,7 @@ private fun MailProviderRow(
         shape = RoundedCornerShape(18.dp),
         color = Color.White,
         shadowElevation = 2.dp,
-        border = BorderStroke(1.dp, Color(0xFFECE7F8)),
+        border = BorderStroke(1.dp, Color(0xFFE6E4EE)),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 15.dp),
@@ -665,7 +665,7 @@ private fun MailProviderRow(
                 Surface(
                     modifier = Modifier.size(42.dp),
                     shape = CircleShape,
-                    color = if (connected != true && !busy) AppPurple else Color(0xFFEAE5F7),
+                    color = if (connected != true && !busy) AppPurple else Color(0xFFF1EFF6),
                     onClick = { if (connected != true && !busy) onAdd() },
                 ) {
                     androidx.compose.foundation.layout.Box(
@@ -709,7 +709,7 @@ private fun GitHubProviderRow(
         shape = RoundedCornerShape(18.dp),
         color = Color.White,
         shadowElevation = 2.dp,
-        border = BorderStroke(1.dp, Color(0xFFECE7F8)),
+        border = BorderStroke(1.dp, Color(0xFFE6E4EE)),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 15.dp),
@@ -784,7 +784,7 @@ private fun GitHubProviderRow(
                 Surface(
                     modifier = Modifier.size(42.dp),
                     shape = CircleShape,
-                    color = if (!busy) AppPurple else Color(0xFFEAE5F7),
+                    color = if (!busy) AppPurple else Color(0xFFF1EFF6),
                     onClick = { if (!busy) onAdd() },
                 ) {
                     androidx.compose.foundation.layout.Box(
