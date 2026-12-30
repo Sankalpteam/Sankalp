@@ -312,7 +312,7 @@ fun ProfileMenuScreen(onBack: () -> Unit) {
             Surface(
                 modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
                 shape = RoundedCornerShape(15.dp),
-                color = Color(0xFFF9F7FC),
+                color = Color(0xFFFAF9FC),
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(13.dp),
