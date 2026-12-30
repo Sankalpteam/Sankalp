@@ -234,7 +234,7 @@ fun SettingsScreen(
                 }
 
                 SettingsSectionLabel("PROFILE")
-                SettingsMenuItem(ProfileIcon, "Profile", onClick = onProfileClick)
+                SettingsMenuItem(ProfileIcon, "Profile", subtitle = "Your name, email and mobile number", onClick = onProfileClick)
 
                 SettingsSectionLabel("SECURITY")
 
@@ -264,21 +264,22 @@ fun SettingsScreen(
                 )
 
                 SettingsSectionLabel("LEGAL")
-                SettingsMenuItem(Icons.Outlined.Description, "Terms of Use") { legalPage = "terms" }
-                SettingsMenuItem(Icons.Outlined.Visibility, "Privacy Policy") { legalPage = "privacy" }
-                SettingsMenuItem(Icons.Outlined.PrivacyTip, "Data & Privacy") { legalPage = "data" }
-                SettingsMenuItem(Icons.Outlined.Security, "Security") { legalPage = "security" }
+                SettingsMenuItem(Icons.Outlined.Description, "Terms of Use", subtitle = "The rules for using Sankalp") { legalPage = "terms" }
+                SettingsMenuItem(Icons.Outlined.Visibility, "Privacy Policy", subtitle = "What we collect and how we use it") { legalPage = "privacy" }
+                SettingsMenuItem(Icons.Outlined.PrivacyTip, "Data & Privacy", subtitle = "Your data and the choices you have") { legalPage = "data" }
+                SettingsMenuItem(Icons.Outlined.Security, "Security", subtitle = "How your account and data are protected") { legalPage = "security" }
 
                 SettingsSectionLabel("ABOUT")
-                SettingsMenuItem(InfoIcon, "About Sankalp") { aboutPage = true }
-                SettingsMenuItem(Icons.Outlined.MailOutline, "Contact us", onClick = onContactUs)
+                SettingsMenuItem(InfoIcon, "About Sankalp", subtitle = "What Sankalp is and who makes it") { aboutPage = true }
+                SettingsMenuItem(Icons.Outlined.MailOutline, "Contact us", subtitle = "Reach the team on email or Instagram", onClick = onContactUs)
 
                 SettingsSectionLabel("ACCOUNT")
-                SettingsMenuItem(DangerZoneIcon, "Danger Zone") { dangerZonePage = true }
+                SettingsMenuItem(DangerZoneIcon, "Danger Zone", subtitle = "Delete your account - this cannot be undone") { dangerZonePage = true }
                 SettingsSectionLabel("SESSION")
                 SettingsMenuItem(
                     icon = LogoutIcon,
                     title = "Log out",
+                    subtitle = "Sign out on this device",
                     onClick = { logoutPage = true },
                     destructive = true,
                 )
