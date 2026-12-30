@@ -2176,7 +2176,7 @@ fun HomeScreen(
                                         message.chips.forEach { chip ->
                                             Text(
                                                 text = chip.label,
-                                                color = Color(0xFF4B21B3),
+                                                color = Color(0xFF2A2A2A),
                                                 fontSize = 13.sp,
                                                 modifier = Modifier
                                                     .clip(RoundedCornerShape(999.dp))
@@ -2712,7 +2712,7 @@ private fun MessageActions(
                 IconAction(
                     icon = Icons.Outlined.ThumbUp,
                     label = "Good reply",
-                    tint = if (rating == MessageFeedbackStore.UP) Color(0xFF6330DB) else null,
+                    tint = if (rating == MessageFeedbackStore.UP) Color(0xFF2A2A2A) else null,
                 ) {
                     rating = MessageFeedbackStore.UP
                     onRate(MessageFeedbackStore.UP)
@@ -2721,7 +2721,7 @@ private fun MessageActions(
                 IconAction(
                     icon = Icons.Outlined.ThumbDown,
                     label = "Bad reply",
-                    tint = if (rating == MessageFeedbackStore.DOWN) Color(0xFF6330DB) else null,
+                    tint = if (rating == MessageFeedbackStore.DOWN) Color(0xFF2A2A2A) else null,
                 ) {
                     rating = MessageFeedbackStore.DOWN
                     onRate(MessageFeedbackStore.DOWN)
@@ -2798,7 +2798,7 @@ private fun MarkdownLink(
                 Icon(
                     Icons.Outlined.OpenInBrowser,
                     contentDescription = "Open in browser",
-                    tint = Color(0xFF6330DB),
+                    tint = Color(0xFF2A2A2A),
                     modifier = Modifier.size(15.dp),
                 )
             }
@@ -2817,7 +2817,7 @@ private fun MarkdownLink(
                     }
                 }
             },
-            color = Color(0xFF4B21B3),
+            color = Color(0xFF2A2A2A),
             fontSize = 16.sp,
         )
     }
@@ -2850,7 +2850,7 @@ private fun ReplyLinkRow(
             Text(
                 url,
                 modifier = Modifier.weight(1f),
-                color = Color(0xFF6330DB),
+                color = Color(0xFF2A2A2A),
                 fontSize = 13.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -2868,7 +2868,7 @@ private fun ReplyLinkRow(
                     Icon(
                         imageVector = Icons.Outlined.OpenInBrowser,
                         contentDescription = "Open in browser",
-                        tint = Color(0xFF6330DB),
+                        tint = Color(0xFF2A2A2A),
                         modifier = Modifier.size(16.dp),
                     )
                 }
@@ -2890,7 +2890,7 @@ private fun ReplyLinkRow(
                 Icon(
                     imageVector = Icons.Outlined.ContentCopy,
                     contentDescription = "Copy link",
-                    tint = Color(0xFF6330DB),
+                    tint = Color(0xFF2A2A2A),
                     modifier = Modifier.size(16.dp),
                 )
             }
