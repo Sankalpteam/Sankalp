@@ -225,7 +225,7 @@ internal fun PinPadScaffold(
                         onClick = onCancel,
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Text("Cancel", color = Color(0xFF655B70), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text("Cancel", color = Color(0xFF655B70), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
