@@ -137,6 +137,7 @@ fun SettingsScreen(
     val versionName = remember { installedVersionName(context) }
 
     var appLockPage by remember { mutableStateOf(false) }
+    var biometricAfterPin by remember { mutableStateOf(false) }
     var autoLockPage by remember { mutableStateOf(false) }
     var dangerZonePage by remember { mutableStateOf(false) }
     var legalPage by remember { mutableStateOf("") }
@@ -170,6 +171,19 @@ fun SettingsScreen(
         appLockPage = false
     }
 
+    // Turns the fingerprint on once the App PIN has been given.
+    fun enableBiometricNow() {
+        val authenticator = biometricAuthenticator
+        if (authenticator == null || !authenticator.canAuthenticate()) {
+            showBiometricUnavailable = true
+            return
+        }
+        authenticator.authenticate(
+            onSuccess = { biometricStore.setEnabled(true); biometricOn = true; biometricError = null },
+            onError = { message -> biometricError = message },
+        )
+    }
+
     fun requestBiometricEnable() {
         if (!appLockStore.isEnabled()) {
             showAppLockRequired = true
@@ -180,10 +194,12 @@ fun SettingsScreen(
             showBiometricUnavailable = true
             return
         }
-        authenticator.authenticate(
-            onSuccess = { biometricStore.setEnabled(true); biometricOn = true; biometricError = null },
-            onError = { message -> biometricError = message },
-        )
+        // The App PIN is asked once before biometric is turned on: a fingerprint already enrolled
+        // on the phone is not proof that the person holding it is the account's owner.
+        biometricAfterPin = true
+        flow.sync(true)
+        flow.startChange()
+        appLockPage = true
     }
 
     if (showAppLockRequired) {
@@ -337,8 +353,14 @@ fun SettingsScreen(
                     flow::clear,
                     {
                         if (appLockStore.verifyPin(state.pin)) {
-                            flow.setStep(AppLockViewModel.Step.NEW)
-                            flow.resetInput()
+                            if (biometricAfterPin) {
+                                biometricAfterPin = false
+                                resetToSettings()
+                                enableBiometricNow()
+                            } else {
+                                flow.setStep(AppLockViewModel.Step.NEW)
+                                flow.resetInput()
+                            }
                         } else flow.error("Incorrect current PIN")
                     },
                     ::resetToSettings,
