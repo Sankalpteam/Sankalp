@@ -51,7 +51,7 @@
   padding: 12px 15px;
   /* The same 16px the app reads at (HomeScreen.kt). 15px was the size of the buttons around
      the conversation, so the conversation had no size of its own. */
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.45;
   white-space: pre-wrap;
   word-break: break-word;
