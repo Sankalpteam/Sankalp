@@ -268,7 +268,7 @@ fun ProfileScreen(
                             Text(
                                 it,
                                 modifier = Modifier.padding(top = 14.dp),
-                                color = Color(0xFF6330DB),
+                                color = Color(0xFF2A2A2A),
                                 fontSize = 12.sp,
                                 lineHeight = 16.sp,
                             )
@@ -481,7 +481,7 @@ private fun SheetTextField(
             singleLine = true,
             textStyle = androidx.compose.ui.text.TextStyle(color = Color(0xFF2C2733), fontSize = 12.sp, lineHeight = 16.sp),
             visualTransformation = if (password) PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
-            cursorBrush = SolidColor(Color(0xFF6330DB)),
+            cursorBrush = SolidColor(Color(0xFF2A2A2A)),
             modifier = Modifier.fillMaxWidth(),
             decorationBox = { inner ->
                 if (value.isEmpty() && placeholder.isNotEmpty()) {
@@ -517,7 +517,7 @@ private fun FormFeedback(error: String?, message: String?) {
         Text(it, Modifier.padding(top = 12.dp), color = Color(0xFFD93025), fontSize = 11.sp)
     }
     message?.let {
-        Text(it, Modifier.padding(top = 12.dp), color = Color(0xFF6330DB), fontSize = 11.sp)
+        Text(it, Modifier.padding(top = 12.dp), color = Color(0xFF2A2A2A), fontSize = 11.sp)
     }
 }
 

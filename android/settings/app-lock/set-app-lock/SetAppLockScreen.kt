@@ -37,8 +37,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.indoone.R
 
-private val Purple = Color(0xFF6330DB)
-private val PurpleLight = Color(0xFF9147ED)
+private val Purple = Color(0xFF2A2A2A)
+private val PurpleLight = Color(0xFF14121A)
 private val TextDark = Color(0xFF231D2B)
 private val Muted = Color(0xFF76717D)
 private val KeyBorder = Color(0xFFE5DFEC)
