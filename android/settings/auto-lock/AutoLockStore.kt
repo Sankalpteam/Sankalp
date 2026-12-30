@@ -15,8 +15,8 @@ class AutoLockStore(context: Context) {
     }
 
     companion object {
-        const val DEFAULT_MINUTES = 1
-        val ALLOWED_MINUTES = setOf(1, 5, 15)
+        const val DEFAULT_MINUTES = 5
+        val ALLOWED_MINUTES = setOf(1, 5, 10)
         private const val PREFS_NAME = "indoone_auto_lock"
         private const val KEY_MINUTES = "minutes"
     }
