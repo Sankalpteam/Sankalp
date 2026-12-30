@@ -73,15 +73,6 @@ fun AppLockScreen(
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF2C2733),
                     )
-                    IconButton(
-                        onClick = onBack,
-                        modifier = Modifier
-                            .size(35.dp)
-                            .clip(RoundedCornerShape(11.dp))
-                            .background(Color(0xFFF5F2F8)),
-                    ) {
-                        Text("×", fontSize = 21.sp, color = Color(0xFF2C2733))
-                    }
                 }
 
                 Text(
