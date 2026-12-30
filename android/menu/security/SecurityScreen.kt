@@ -21,7 +21,7 @@ fun SecurityScreen(
 ) {
     LegalWebScreen(
         title = "Security",
-        path = "/legal/security.html",
+        path = "/security",
         assetFile = "legal/security.html",
         onBack = onBack,
     )
