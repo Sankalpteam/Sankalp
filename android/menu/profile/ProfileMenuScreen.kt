@@ -35,6 +35,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import com.indoone.home.message.CloudChatRepository
+import com.indoone.menu.plugins.email.gmail.GmailPluginApi
+import com.indoone.menu.plugins.github.GitHubPluginApi
+import com.indoone.menu.plugins.zoho_mail.ZohoMailPluginApi
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -60,12 +63,22 @@ private val AccentColor = Color(0xFF703BE2)
 @Composable
 fun ProfileMenuScreen(onBack: () -> Unit) {
     val repository = remember { UserDataRepository() }
+    val scope = rememberCoroutineScope()
+    var chatCount by remember { mutableStateOf<String>("—") }
+    var pluginCount by remember { mutableStateOf<String>("—") }
+
     LaunchedEffect(Unit) {
         runCatching { CloudChatRepository().loadConversations().size }
             .onSuccess { chatCount = it.toString() }
+
+        // How many of the three connections are live. A provider that cannot be reached is
+        // simply not counted rather than failing the whole line.
+        var connected = 0
+        runCatching { GmailPluginApi.getConnectionStatus() }.onSuccess { if (it.connected) connected += 1 }
+        runCatching { ZohoMailPluginApi.getConnectionStatus() }.onSuccess { if (it.connected) connected += 1 }
+        runCatching { GitHubPluginApi.getConnectionStatus() }.onSuccess { if (it.connected) connected += 1 }
+        pluginCount = connected.toString()
     }
-    val scope = rememberCoroutineScope()
-    var chatCount by remember { mutableStateOf<String>("—") }
     var name by remember { mutableStateOf("") }
     var nickname by remember { mutableStateOf("") }
     var profession by remember { mutableStateOf("") }
@@ -197,7 +210,7 @@ fun ProfileMenuScreen(onBack: () -> Unit) {
                     ) {
                         ProfileStat(chatCount, "chats")
                         Spacer(Modifier.width(26.dp))
-                        ProfileStat("—", "plugins")
+                        ProfileStat(pluginCount, "plugins")
                         Spacer(Modifier.width(26.dp))
                         ProfileStat("—", "devices")
                     }
