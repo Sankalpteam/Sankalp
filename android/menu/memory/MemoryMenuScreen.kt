@@ -107,7 +107,7 @@ fun MemoryMenuScreen(onBack: () -> Unit) {
                         Text(
                             "${memories.size} saved",
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
-                            color = Color(0xFF5E2DD2),
+                            color = Color(0xFF2A2A2A),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                         )

@@ -58,7 +58,7 @@ import java.util.Locale
 
 // The brand purple, the same one the drawer, Settings and the welcome use.
 // This screen used to be blue (#2168D6), which nothing else in the app is.
-private val ChatHistoryPurple = Color(0xFF703BE2)
+private val ChatHistoryPurple = Color(0xFF2A2A2A)
 private val ChatHistoryPurpleSoft = Color(0xFFB78BFF)
 private val ChatHistoryInk = Color(0xFF24212A)
 private val ChatHistoryMuted = Color(0xFF9A929F)
@@ -159,7 +159,7 @@ fun ChatHistoryMenuScreen(
                     Icon(
                         Icons.AutoMirrored.Outlined.ArrowBack,
                         contentDescription = "Back",
-                        tint = Color(0xFF5E2DD2),
+                        tint = Color(0xFF2A2A2A),
                     )
                 }
                 Text(
@@ -178,7 +178,7 @@ fun ChatHistoryMenuScreen(
                         Text(
                             if (conversations.size == 1) "1 chat" else "${conversations.size} chats",
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
-                            color = Color(0xFF5E2DD2),
+                            color = Color(0xFF2A2A2A),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                         )

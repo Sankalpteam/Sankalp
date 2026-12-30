@@ -212,7 +212,7 @@ fun AppTopBar(
                 )
                 Text(
                     "Sankalp",
-                    color = Color(0xFF5E2DD2),
+                    color = Color(0xFF2A2A2A),
                     fontSize = 19.sp,
                     fontWeight = FontWeight.Bold,
                     lineHeight = 18.sp,
