@@ -69,9 +69,6 @@ private fun LogoutRoot(onBack: () -> Unit, onThisDevice: () -> Unit) {
         Spacer(Modifier.height(12.dp))
         LogoutRow("Log out on this device", "Sign out only from this device", onThisDevice)
         Spacer(Modifier.height(12.dp))
-        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth().height(48.dp)) {
-            Text("Cancel", fontWeight = FontWeight.Bold, color = Color(0xFF2A2A2A))
-        }
     }
 }
 
@@ -158,9 +155,6 @@ private fun LogoutThisDevice(onBack: () -> Unit, onLoggedOut: () -> Unit) {
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2A2A2A)),
         ) { Text("Log out on this device", fontWeight = FontWeight.Bold) }
         Spacer(Modifier.height(8.dp))
-        TextButton(onClick = onBack, enabled = !working, modifier = Modifier.fillMaxWidth().height(48.dp)) {
-            Text("Cancel", fontWeight = FontWeight.Bold, color = Color(0xFF2A2A2A))
-        }
     }
 }
 
@@ -169,7 +163,7 @@ private fun LogoutModalShell(onBack: () -> Unit, title: String, content: @Compos
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color(0x5519141F))
+            .background(Color(0x3319141F))
             .clickable(onClick = onBack),
         contentAlignment = Alignment.BottomCenter,
     ) {
@@ -185,9 +179,6 @@ private fun LogoutModalShell(onBack: () -> Unit, title: String, content: @Compos
             Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 16.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(title, Modifier.weight(1f), fontSize = 21.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1E1A22))
-                    Box(Modifier.size(35.dp).background(Color(0xFFF5F2F8), RoundedCornerShape(11.dp)).clickable(onClick = onBack), contentAlignment = Alignment.Center) {
-                        Text("×", fontSize = 23.sp, lineHeight = 23.sp, color = Color(0xFF5D5666))
-                    }
                 }
                 Spacer(Modifier.height(14.dp))
                 content()
