@@ -119,7 +119,7 @@ internal fun PinPadScaffold(
                         modifier = Modifier.size(34.dp),
                         contentScale = ContentScale.Fit,
                     )
-                    Text("Sankalp", color = Color(0xFF5E2DD2), fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text("Sankalp", color = Color(0xFF2A2A2A), fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 }
 
                 Text(title, fontSize = 27.sp, lineHeight = 30.sp, fontWeight = FontWeight.Bold, color = TextDark)
