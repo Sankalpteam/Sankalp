@@ -58,7 +58,7 @@ private val LabelColor = Color(0xFF77717F)
 private val ValueColor = Color(0xFF201B28)
 // The brand purple. This screen used to be blue (#2168D6), which nothing else
 // in the app is - the drawer, Settings, the welcome and Plugins are all purple.
-private val AccentColor = Color(0xFF703BE2)
+private val AccentColor = Color(0xFF2A2A2A)
 
 @Composable
 fun ProfileMenuScreen(onBack: () -> Unit) {
@@ -297,7 +297,7 @@ fun ProfileMenuScreen(onBack: () -> Unit) {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(18.dp),
-                    color = Color(0xFFF7F5FB),
+                    color = Color(0xFFF1EFF6),
                 ) {
                     Column(Modifier.fillMaxWidth().padding(16.dp)) {
                         DetailRow(Icons.Outlined.PersonOutline, "Name", name)
@@ -321,7 +321,7 @@ fun ProfileMenuScreen(onBack: () -> Unit) {
                     Icon(
                         Icons.Outlined.PersonOutline,
                         contentDescription = null,
-                        tint = Color(0xFF6B3FD1),
+                        tint = Color(0xFF2A2A2A),
                     )
                     Text(
                         "These profile fields stay under your control.",
@@ -362,7 +362,7 @@ private fun RoundActionButton(
     Surface(
         modifier = Modifier.size(36.dp),
         shape = CircleShape,
-        color = Color(0xFFEFEBF8),
+        color = Color(0xFFF1EFF6),
     ) {
         IconButton(onClick = onClick, modifier = Modifier.size(36.dp)) {
             Icon(icon, contentDescription = description, tint = tint, modifier = Modifier.size(18.dp))
