@@ -300,10 +300,24 @@ fun SettingsScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color(0x3319141F)),
+                .background(Color(0x3319141F))
+                // A tap on the empty area closes the sheet, the way a dialog does on a phone
+                // with no pointer to cancel with.
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = ::resetToSettings,
+                ),
             contentAlignment = Alignment.BottomCenter,
         ) {
             val state by flow.state.collectAsState()
+            Box(
+                modifier = Modifier.clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = {},
+                ),
+            ) {
             when (state.step) {
                 AppLockViewModel.Step.CREATE -> SetAppLockScreen(state.pin, state.error, flow::appendDigit, flow::backspace, flow::clear, {
                     if (state.pin.length !in 4..12) flow.error("PIN must contain 4–12 digits.")
@@ -386,6 +400,7 @@ fun SettingsScreen(
                     { flow.startDisable(); appLockPage = true },
                     ::resetToSettings,
                 )
+            }
             }
         }
     }
