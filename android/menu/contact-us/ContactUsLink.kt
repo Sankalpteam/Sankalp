@@ -24,4 +24,11 @@ object ContactUs {
 
     /** The label on the menu row, and in the browser's title bar while it loads. */
     const val TITLE: String = "Contact us"
+
+    /** The inbox a question goes to. */
+    const val EMAIL: String = "contactsankalp@indoworkspace.in"
+
+    /** The handle, and the address it opens. */
+    const val HANDLE: String = "@ai__sankalp"
+    const val INSTAGRAM_URL: String = "https://www.instagram.com/ai__sankalp"
 }
