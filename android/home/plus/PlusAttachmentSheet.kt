@@ -108,13 +108,13 @@ fun PlusMenuOption(
         Surface(
             modifier = Modifier.size(40.dp),
             shape = RoundedCornerShape(12.dp),
-            color = Color(0xFFF3EDFF),
+            color = Color(0xFFF1EFF6),
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = Color(0xFF7040C8),
+                    tint = Color(0xFF2A2A2A),
                     modifier = Modifier.size(22.dp),
                 )
             }
