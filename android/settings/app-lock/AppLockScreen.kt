@@ -99,7 +99,7 @@ fun AppLockScreen(
                             modifier = Modifier
                                 .fillMaxSize()
                                 .clip(RoundedCornerShape(13.dp))
-                                .background(Brush.horizontalGradient(listOf(Color(0xFF6330DB), Color(0xFF9147ED)))),
+                                .background(Brush.horizontalGradient(listOf(Color(0xFF2A2A2A), Color(0xFF14121A)))),
                             contentAlignment = Alignment.Center,
                         ) { Text("Change App PIN", fontWeight = FontWeight.Bold) }
                     }
@@ -122,7 +122,7 @@ fun AppLockScreen(
                             .fillMaxWidth()
                             .height(44.dp)
                             .background(
-                                Brush.horizontalGradient(listOf(Color(0xFF6330DB), Color(0xFF9147ED))),
+                                Brush.horizontalGradient(listOf(Color(0xFF2A2A2A), Color(0xFF14121A))),
                                 RoundedCornerShape(13.dp),
                             ),
                         shape = RoundedCornerShape(13.dp),
