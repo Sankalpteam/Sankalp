@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -46,8 +47,6 @@ fun PlusAttachmentSheet(
     modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
-        val sheetHeight = maxHeight * 0.40f
-
         // Keep the chat viewport visually unchanged while the popup is open.
         // This transparent hit area lets taps outside the popup dismiss it without dimming chat.
         Box(
@@ -59,26 +58,18 @@ fun PlusAttachmentSheet(
         Surface(
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .fillMaxWidth(0.75f)
-                .height(sheetHeight),
-            shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
+                .padding(start = 18.dp, bottom = 84.dp)
+                .width(220.dp),
+            shape = RoundedCornerShape(14.dp),
             color = Color.White,
             border = BorderStroke(1.dp, Color(0xFFE9E4EF)),
             shadowElevation = 12.dp,
             tonalElevation = 0.dp,
         ) {
             Column(
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                verticalArrangement = Arrangement.spacedBy(0.dp),
             ) {
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .size(width = 34.dp, height = 4.dp)
-                        .clip(CircleShape)
-                        .background(Color(0xFFDAD5E1)),
-                )
-                Spacer(Modifier.height(1.dp))
                 CameraOption(onClick = onCamera)
                 HorizontalDivider(color = Color(0xFFEFEAF4), thickness = 1.dp)
                 PhotosOption(onClick = onPhotos)
