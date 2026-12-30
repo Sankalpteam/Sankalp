@@ -19,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.Icon
+import com.indoone.menu.AppBackButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -32,11 +33,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.indoone.R
 
-private val AboutPurple = Color(0xFF6330DB)
+private val AboutPurple = Color(0xFF2A2A2A)
 private val AboutInk = Color(0xFF211D27)
 private val AboutMuted = Color(0xFF756F7F)
-private val AboutBorder = Color(0xFFECE7F8)
-private val AboutChip = Color(0xFFF3EDFF)
+private val AboutBorder = Color(0xFFE6E4EE)
+private val AboutChip = Color(0xFFF1EFF6)
 
 private data class AboutFact(val label: String, val value: String)
 
@@ -52,6 +53,14 @@ fun MenuAboutScreen(
         AboutFact("Sync", "Secure cloud sync across your signed-in devices"),
         AboutFact("OTP standard", "TOTP • 6/8 digits • SHA-1 / SHA-256 / SHA-512"),
         AboutFact("Account storage", "Cloud synced with your Sankalp account"),
+        AboutFact("WHAT SANKALP IS", "An assistant app by Indo Workspace. Ask in any of 22 Indian languages, keep your one-time codes beside the conversation, and connect the accounts you already work in."),
+        AboutFact("Android and web", "One account: a conversation started on the phone continues in the browser, at the message you stopped at."),
+        AboutFact("Free", "No trial, no card and no ads. Usage limits exist so the service stays available for everyone."),
+        AboutFact("WHAT IT DOES", "Chat with attachments and voice input, Vibe live voice, an authenticator beside the chat, plugins for Gmail, Zoho Mail and GitHub, memory you can review and delete, and masking of Aadhaar, PAN, IFSC, UPI, card numbers, phone numbers and email addresses before the model sees them."),
+        AboutFact("THE COMPANY", "Indo Workspace — a registered MSME and pure-play Indian product company. Sankalp is one of its apps."),
+        AboutFact("Made in India", "Built in India, for India first: languages, identifiers and the way people actually type on a phone."),
+        AboutFact("Website", "indoworkspace.in"),
+        AboutFact("REACH US", "contactsankalp@indoworkspace.in — Sankalp's own inbox. contact@indoworkspace.in — the company address for Indo Workspace. Instagram @ai__sankalp."),
         AboutFact("Legal", "Privacy Policy • Terms of Service"),
         AboutFact("Licenses", "Open Source Licenses"),
     )
@@ -63,12 +72,8 @@ fun MenuAboutScreen(
                 .padding(horizontal = 18.dp, vertical = 10.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onBack) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                        contentDescription = "Back",
-                    )
-                }
+                // The round back chip every other screen uses.
+                AppBackButton(onClick = onBack)
                 Text(
                     "About Sankalp",
                     modifier = Modifier.padding(start = 4.dp),
