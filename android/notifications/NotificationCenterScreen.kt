@@ -63,7 +63,7 @@ fun NotificationCenterScreen(
                         onClick = { scope.launch { repository.markAllRead() } },
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
                     ) {
-                        Text("Mark all as read", color = Color(0xFF5E2DD2), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Mark all as read", color = Color(0xFF2A2A2A), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
