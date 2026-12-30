@@ -283,7 +283,6 @@ fun MenuDrawer(
                 DrawerItem(Icons.Outlined.Memory, "Memory", null) { showMemory = true }
                 DrawerItem(Icons.Outlined.Apps, "Plugins", null) { showPlugins = true }
                 DrawerItem(Icons.Outlined.History, "Chat History", null) { showChatHistory = true }
-                DrawerItem(Icons.Outlined.PrivacyTip, "Data & Privacy", null) { showDataPrivacy = true }
 
                 DrawerSectionLabel("ACCOUNTS")
                 DrawerItem(Icons.Outlined.StarBorder, "Favorites", null, onClick = onFavorites)
@@ -300,10 +299,6 @@ fun MenuDrawer(
                 }
 
                 DrawerSectionLabel("SECURITY & INFORMATION")
-                DrawerItem(Icons.Outlined.Security, "Security", null) { showSecurity = true }
-                DrawerItem(Icons.Outlined.Description, "Terms of Use", null) { showTerms = true }
-                DrawerItem(Icons.Outlined.Visibility, "Privacy Policy", null) { showPrivacy = true }
-                DrawerItem(Icons.Outlined.Info, "About Sankalp", null) { showAbout = true }
                 // Beside About, because it answers the next question: "and how do I reach them?"
                 DrawerItem(Icons.Outlined.MailOutline, ContactUs.TITLE, null) {
                     onDismiss()

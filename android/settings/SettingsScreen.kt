@@ -51,6 +51,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.indoone.authentication.AuthActivity
+import com.indoone.menu.dataprivacy.DataPrivacyMenuScreen
+import com.indoone.menu.privacypolicy.PrivacyPolicyScreen
+import com.indoone.menu.security.SecurityScreen
+import com.indoone.menu.termsofuse.TermsOfUseScreen
+import com.indoone.menu.about.MenuAboutScreen
 import com.indoone.menu.AppBottomNav
 import com.indoone.menu.AppChevron
 import com.indoone.menu.AppTab
@@ -126,6 +131,8 @@ fun SettingsScreen(
     var appLockPage by remember { mutableStateOf(false) }
     var autoLockPage by remember { mutableStateOf(false) }
     var dangerZonePage by remember { mutableStateOf(false) }
+    var legalPage by remember { mutableStateOf("") }
+    var aboutPage by remember { mutableStateOf(false) }
     var logoutPage by remember { mutableStateOf(false) }
     var biometricOn by remember { mutableStateOf(biometricStore.isEnabled()) }
     var showAppLockRequired by remember { mutableStateOf(false) }
@@ -250,6 +257,15 @@ fun SettingsScreen(
                     onClick = onCheckForUpdates,
                 )
 
+                SettingsSectionLabel("LEGAL")
+                SettingsMenuItem(InfoIcon, "Terms of Use") { legalPage = "terms" }
+                SettingsMenuItem(InfoIcon, "Privacy Policy") { legalPage = "privacy" }
+                SettingsMenuItem(InfoIcon, "Data & Privacy") { legalPage = "data" }
+                SettingsMenuItem(InfoIcon, "Security") { legalPage = "security" }
+
+                SettingsSectionLabel("ABOUT")
+                SettingsMenuItem(InfoIcon, "About Sankalp") { aboutPage = true }
+
                 SettingsSectionLabel("ACCOUNT")
                 SettingsMenuItem(DangerZoneIcon, "Danger Zone") { dangerZonePage = true }
                 SettingsSectionLabel("SESSION")
@@ -370,6 +386,19 @@ fun SettingsScreen(
         )
     }
 
+    if (legalPage.isNotEmpty()) {
+        when (legalPage) {
+            "terms" -> TermsOfUseScreen(onBack = { legalPage = "" }, onAccountsClick = onAccountsClick, onLobbyClick = onLobbyClick, onVibeClick = onVibeClick, onSettingsClick = onSettingsClick)
+            "privacy" -> PrivacyPolicyScreen(onBack = { legalPage = "" }, onAccountsClick = onAccountsClick, onLobbyClick = onLobbyClick, onVibeClick = onVibeClick, onSettingsClick = onSettingsClick)
+            "data" -> DataPrivacyMenuScreen(onBack = { legalPage = "" })
+            "security" -> SecurityScreen(onBack = { legalPage = "" }, onAccountsClick = onAccountsClick, onLobbyClick = onLobbyClick, onVibeClick = onVibeClick, onSettingsClick = onSettingsClick)
+        }
+        return
+    }
+    if (aboutPage) {
+        MenuAboutScreen(onBack = { aboutPage = false }, onAccountsClick = onAccountsClick, onLobbyClick = onLobbyClick, onVibeClick = onVibeClick, onSettingsClick = onSettingsClick)
+        return
+    }
     if (dangerZonePage) {
         DangerZoneScreen(
             onBack = { dangerZonePage = false },
