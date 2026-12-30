@@ -60,6 +60,7 @@ import com.indoone.home.HomeScreen
 import com.indoone.home.browser.InAppBrowserScreen
 import com.indoone.menu.contactus.ContactUs
 import com.indoone.menu.contactus.ContactUsScreen
+import com.indoone.menu.usage.UsageMenuScreen
 import com.indoone.menu.developerconsole.DeveloperConsole
 import com.indoone.vibe.VibeScreen
 import com.indoone.menu.MenuDrawer
@@ -86,6 +87,7 @@ import kotlinx.coroutines.withContext
 
 private enum class AppRoute {
     HOME,
+    USAGE,
     CONTACT,
     BROWSER,
     LOBBY,
@@ -426,6 +428,8 @@ class MainActivity : ComponentActivity() {
                     }
 
                     AppRoute.CONTACT -> ContactUsScreen(onBack = { navigate(AppRoute.SETTINGS) })
+
+                    AppRoute.USAGE -> UsageMenuScreen(onBack = { navigate(AppRoute.HOME) })
 
                     AppRoute.SETTINGS -> SettingsScreen(
                         onMenuClick = ::openMenu,
@@ -909,6 +913,7 @@ class MainActivity : ComponentActivity() {
                         onDismiss = { menuOpen = false },
                         onAccounts = { navigate(AppRoute.LOBBY) },
                         onFavorites = { navigate(AppRoute.FAVORITES) },
+                        onUsage = { navigate(AppRoute.USAGE) },
                         onSecurity = { navigate(AppRoute.SECURITY) },
                         onPrivacy = { navigate(AppRoute.PRIVACY_POLICY) },
                         onAbout = { navigate(AppRoute.SETTINGS) },

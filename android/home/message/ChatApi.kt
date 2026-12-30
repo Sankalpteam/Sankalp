@@ -336,6 +336,22 @@ private const val MAX_AUDIO_BYTES = 8 * 1024 * 1024
         }
     }
 
+    /** Reads the signed-in user's usage window from the backend. */
+    fun usageLimits(): String {
+        val backendUrl = requireBackendUrl()
+        val connection = openConnection("$backendUrl/api/usage/limits", requireAuthToken())
+        connection.requestMethod = "GET"
+        return try {
+            val code = connection.responseCode
+            val stream = if (code in 200..299) connection.inputStream else connection.errorStream
+            val body = stream?.bufferedReader()?.use { it.readText() }.orEmpty()
+            if (code !in 200..299) throw ChatApiException("Usage could not be read just now.")
+            body
+        } finally {
+            connection.disconnect()
+        }
+    }
+
     private fun requireBackendUrl(): String {
         val backendUrl = BuildConfig.INDOONE_BACKEND_URL.trimEnd('/')
         if (backendUrl.isBlank()) throw ChatApiException("Sankalp backend URL is not configured")
