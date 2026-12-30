@@ -1,6 +1,7 @@
 package com.indoone.menu.memory
 
 import com.indoone.menu.AppBackButton
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -86,6 +87,31 @@ fun MemoryMenuScreen(onBack: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 AppBackButton(onClick = onBack)
+                Text(
+                    "Memory",
+                    color = Color(0xFF17151D),
+                    // 21, like every other menu title and like the web's own heading. These
+                    // two screens were a point smaller than their siblings, which is the kind
+                    // of difference nobody can name and everybody notices.
+                    fontSize = 21.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+
+                // How much is remembered, at a glance.
+                if (memories.isNotEmpty()) {
+                    Surface(
+                        modifier = Modifier.padding(start = 10.dp),
+                        shape = RoundedCornerShape(999.dp),
+                        color = Color(0xFFF0E7FF),
+                    ) {
+                        Text(
+                            "${memories.size} saved",
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
+                            color = Color(0xFF2A2A2A),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
                 }
             }
 
