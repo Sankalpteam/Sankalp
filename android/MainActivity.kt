@@ -429,7 +429,7 @@ class MainActivity : ComponentActivity() {
 
                     AppRoute.CONTACT -> ContactUsScreen(onBack = { navigate(AppRoute.SETTINGS) })
 
-                    AppRoute.USAGE -> UsageMenuScreen(onBack = { navigate(AppRoute.HOME) })
+                    AppRoute.USAGE -> UsageMenuScreen(onBack = ::backToMenu)
 
                     AppRoute.SETTINGS -> SettingsScreen(
                         onMenuClick = ::openMenu,
