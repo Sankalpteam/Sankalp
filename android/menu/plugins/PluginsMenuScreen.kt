@@ -10,6 +10,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -387,6 +388,27 @@ fun PluginsMenuScreen(
                     fontSize = 21.sp,
                     fontWeight = FontWeight.Bold,
                 )
+                Spacer(Modifier.weight(1f))
+                // Custom is locked: the button is there so the option is visible, and a tap does
+                // nothing - the lock icon is what says so.
+                Row(
+                    modifier = Modifier.padding(start = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Lock,
+                        contentDescription = "Locked",
+                        tint = Color(0xFF8B8694),
+                        modifier = Modifier.size(15.dp),
+                    )
+                    Text(
+                        "Custom",
+                        modifier = Modifier.padding(start = 5.dp),
+                        color = Color(0xFF8B8694),
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
             }
 
             // Three providers, in this order, on both clients: Zoho Mail, GitHub, Gmail.
