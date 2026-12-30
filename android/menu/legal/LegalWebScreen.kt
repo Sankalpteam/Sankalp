@@ -209,7 +209,7 @@ private fun LegalAddressBar(title: String, url: String, modifier: Modifier = Mod
             Icon(
                 imageVector = Icons.Outlined.ContentCopy,
                 contentDescription = if (copied) "Link copied" else "Copy link",
-                tint = Color(0xFF703BE2),
+                tint = Color(0xFF2A2A2A),
             )
         }
     }
