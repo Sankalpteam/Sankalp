@@ -624,8 +624,8 @@ private fun SettingsMenuToggle(
             onCheckedChange = onCheckedChange,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = Color.White,
-                checkedTrackColor = Color(0xFF5E2DD2),
-                checkedBorderColor = Color(0xFF5E2DD2),
+                checkedTrackColor = Color(0xFF2A2A2A),
+                checkedBorderColor = Color(0xFF2A2A2A),
             ),
         )
     }
