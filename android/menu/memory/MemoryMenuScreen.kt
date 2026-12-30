@@ -92,7 +92,7 @@ fun MemoryMenuScreen(onBack: () -> Unit) {
             Surface(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 6.dp),
                 shape = RoundedCornerShape(18.dp),
-                color = Color(0xFFF8F3FF),
+                color = Color(0xFFF1EFF6),
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -137,7 +137,7 @@ fun MemoryMenuScreen(onBack: () -> Unit) {
             Surface(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 8.dp),
                 shape = RoundedCornerShape(15.dp),
-                color = Color(0xFFF6F0FF),
+                color = Color(0xFFF1EFF6),
             ) {
                 TextButton(
                     onClick = { showAdd = true },
