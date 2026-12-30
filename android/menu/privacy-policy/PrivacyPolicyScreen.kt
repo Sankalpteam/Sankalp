@@ -23,7 +23,7 @@ fun PrivacyPolicyScreen(
 
     LegalWebScreen(
         title = "Privacy Policy",
-        path = "/legal/privacy-policy.html",
+        path = "/privacy",
         assetFile = "legal/privacy-policy.html",
         onBack = onBack,
     )

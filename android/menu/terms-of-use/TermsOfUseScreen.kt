@@ -21,7 +21,7 @@ fun TermsOfUseScreen(
 
     LegalWebScreen(
         title = "Terms of Use",
-        path = "/legal/terms-of-use.html",
+        path = "/terms",
         assetFile = "legal/terms-of-use.html",
         onBack = onBack,
     )
