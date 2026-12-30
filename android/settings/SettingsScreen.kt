@@ -33,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -219,7 +220,12 @@ fun SettingsScreen(
         )
     }
 
-    Surface(Modifier.fillMaxSize(), color = Color.White) {
+    // The screen behind the App Lock sheet stays readable but soft, the way a blurred backdrop
+    // reads as "this is a sheet over the page", not as a broken screen.
+    Surface(
+        Modifier.fillMaxSize().blur(if (appLockPage) 16.dp else 0.dp),
+        color = Color.White,
+    ) {
         Column(Modifier.fillMaxSize()) {
             AppTopBar(onMenuClick = onMenuClick)
             Column(
@@ -294,7 +300,7 @@ fun SettingsScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color(0x5519141F)),
+                .background(Color(0x3319141F)),
             contentAlignment = Alignment.BottomCenter,
         ) {
             val state by flow.state.collectAsState()
