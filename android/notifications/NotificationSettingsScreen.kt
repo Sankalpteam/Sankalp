@@ -24,6 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import com.indoone.menu.AppBackButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Surface
 import androidx.compose.material3.SwitchDefaults
@@ -73,13 +74,8 @@ fun NotificationSettingsScreen(
                 .padding(horizontal = 6.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(onClick = onBack) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                    contentDescription = "Back",
-                    tint = Color(0xFF2C2733),
-                )
-            }
+            // The round back chip every other screen uses.
+            AppBackButton(onClick = onBack)
         }
 
         Column(Modifier.padding(horizontal = 18.dp, vertical = 8.dp)) {
@@ -190,8 +186,8 @@ private fun NotificationToggle(
                 onCheckedChange = onCheckedChange,
                 colors = SwitchDefaults.colors(
                     checkedThumbColor = Color.White,
-                    checkedTrackColor = Color(0xFF5E2DD2),
-                    checkedBorderColor = Color(0xFF5E2DD2),
+                    checkedTrackColor = Color(0xFF2A2A2A),
+                    checkedBorderColor = Color(0xFF2A2A2A),
                     uncheckedThumbColor = Color.White,
                     uncheckedTrackColor = Color(0xFFE9E6EC),
                     uncheckedBorderColor = Color(0xFFB8B2BE),
