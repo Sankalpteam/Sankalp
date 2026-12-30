@@ -1966,17 +1966,17 @@ fun HomeScreen(
                                     // the screen.
                                     Surface(
                                         shape = RoundedCornerShape(
-                                            topStart = 18.dp,
-                                            topEnd = 18.dp,
-                                            bottomStart = 18.dp,
-                                            bottomEnd = 5.dp,
+                                            topStart = 20.dp,
+                                            topEnd = 20.dp,
+                                            bottomStart = 20.dp,
+                                            bottomEnd = 6.dp,
                                         ),
-                                        color = Color(0x0E14121A),
-                                        border = BorderStroke(1.dp, Color(0x17141212)),
+                                        color = Color(0x1A14121A),
+                                        border = BorderStroke(1.dp, Color(0x2914121A)),
                                     ) {
                                         Text(
                                             message.text,
-                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
                                             color = Color(0xFF17151D),
                                             // 16sp is the size body text is read at on Android;
                                             // 15sp was the size of the buttons around it.
