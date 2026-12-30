@@ -2013,7 +2013,12 @@ fun HomeScreen(
                             verticalAlignment = Alignment.Bottom,
                         ) {
 
-                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            // Every reply stops at 88% of the line, the cap the web puts on its
+                            // answer card, so a long reply and a short one are the same shape.
+                            Column(
+                                modifier = Modifier.fillMaxWidth(0.88f),
+                                verticalArrangement = Arrangement.spacedBy(2.dp),
+                            ) {
                                 // The answer is a card: a white panel with a hairline edge and a
                                 // soft shadow, the way the web draws it. It used to be plain text
                                 // on the page, so a reply had no background at all.
