@@ -303,7 +303,7 @@ private fun AttachmentImage(
         )
     } else {
         Box(
-            modifier = modifier.clip(RoundedCornerShape(9.dp)).background(Color(0xFFEDEDED)),
+            modifier = modifier.clip(RoundedCornerShape(9.dp)).background(Color(0xFFF1EFF6)),
             contentAlignment = Alignment.Center,
         ) {
             Text("IMG", color = Color(0xFF2A2A2A), fontSize = 11.sp, fontWeight = FontWeight.Bold)
@@ -494,7 +494,7 @@ private fun SentAttachmentContent(attachments: List<ChatAttachment>) {
                 modifier = Modifier.widthIn(max = 220.dp),
                 shape = RoundedCornerShape(9.dp),
                 color = Color(0xFF2A2A2A),
-                border = BorderStroke(1.dp, Color(0xFFD0D0D0)),
+                border = BorderStroke(1.dp, Color(0xFFE6E4EE)),
             ) {
                 Text(
                     attachment.displayName,
@@ -1865,7 +1865,7 @@ fun HomeScreen(
                                     .fillMaxWidth()
                                     .padding(top = 16.dp),
                                 shape = RoundedCornerShape(20.dp),
-                                color = Color(0xFFF8F2FF),
+                                color = Color(0xFFF1EFF6),
                                 border = BorderStroke(1.dp, Color(0xFFE2D5F8)),
                             ) {
                                 Row(Modifier.height(IntrinsicSize.Min)) {
@@ -2039,7 +2039,7 @@ fun HomeScreen(
                                                 is ReplyPart.Prose -> Text(
                                                     markdownText(part.text),
                                                     Modifier.padding(top = gap),
-                                                    color = Color(0xFF292331),
+                                                    color = Color(0xFF17151D),
                                                     fontSize = 16.sp,
                                                     lineHeight = 23.sp,
                                                 )
@@ -2190,7 +2190,7 @@ fun HomeScreen(
                                                 fontSize = 13.sp,
                                                 modifier = Modifier
                                                     .clip(RoundedCornerShape(999.dp))
-                                                    .background(Color(0xFFF4F2FF))
+                                                    .background(Color(0xFFF1EFF6))
                                                     .clickable {
                                                         input = chip.action
                                                         sendMessage()
@@ -2736,7 +2736,7 @@ private fun IconAction(
     Icon(
         imageVector = icon,
         contentDescription = label,
-        tint = tint ?: Color(0xFF8A8F98),
+        tint = tint ?: Color(0xFF8B8694),
         modifier = Modifier
             .size(30.dp)
             .clip(RoundedCornerShape(8.dp))
@@ -2769,7 +2769,7 @@ private fun MarkdownLink(
                     .padding(end = 6.dp)
                     .size(26.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFFF3EEFC))
+                    .background(Color(0xFFF1EFF6))
                     .clickable(onClickLabel = "Open in browser") { onOpenInApp(url) },
                 contentAlignment = Alignment.Center,
             ) {
@@ -2818,7 +2818,7 @@ private fun ReplyLinkRow(
         modifier = modifier.width(250.dp),
         shape = RoundedCornerShape(12.dp),
         color = Color.White,
-        border = BorderStroke(1.dp, Color(0xFFE6DEF4)),
+        border = BorderStroke(1.dp, Color(0xFFE6E4EE)),
     ) {
         Row(
             modifier = Modifier.padding(start = 12.dp, end = 5.dp, top = 5.dp, bottom = 5.dp),
@@ -2839,7 +2839,7 @@ private fun ReplyLinkRow(
                         .padding(start = 8.dp)
                         .size(32.dp)
                         .clip(RoundedCornerShape(9.dp))
-                        .background(Color(0xFFF3EEFC))
+                        .background(Color(0xFFF1EFF6))
                         .clickable(onClickLabel = "Open in browser") { onOpenInApp(url) },
                     contentAlignment = Alignment.Center,
                 ) {
@@ -2857,7 +2857,7 @@ private fun ReplyLinkRow(
                     .padding(start = 8.dp)
                     .size(32.dp)
                     .clip(RoundedCornerShape(9.dp))
-                    .background(Color(0xFFF3EEFC))
+                    .background(Color(0xFFF1EFF6))
                     .clickable {
                         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                         clipboard.setPrimaryClip(ClipData.newPlainText("Sankalp link", url))
