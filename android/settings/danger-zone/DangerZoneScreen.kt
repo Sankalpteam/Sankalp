@@ -110,7 +110,7 @@ private fun DeleteAccountScreen(onBack: () -> Unit, onDeleted: () -> Unit) {
         DangerModalShell(onBack, "Delete Sankalp account?") {
             Text("Please login first.", color = Color(0xFF8A8492), fontSize = 12.sp, lineHeight = 19.sp)
             Spacer(Modifier.height(16.dp))
-            TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth().height(48.dp)) { Text("Close", fontWeight = FontWeight.Bold, color = Color(0xFF6330DB)) }
+            TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth().height(48.dp)) { Text("Close", fontWeight = FontWeight.Bold, color = Color(0xFF2A2A2A)) }
         }
         return
     }
@@ -139,7 +139,7 @@ private fun DeleteAccountScreen(onBack: () -> Unit, onDeleted: () -> Unit) {
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFB42318)),
         ) { Text("Delete Sankalp account", fontWeight = FontWeight.Bold) }
         Spacer(Modifier.height(8.dp))
-        TextButton(onClick = onBack, enabled = !working, modifier = Modifier.fillMaxWidth().height(48.dp)) { Text("Cancel", fontWeight = FontWeight.Bold, color = Color(0xFF6330DB)) }
+        TextButton(onClick = onBack, enabled = !working, modifier = Modifier.fillMaxWidth().height(48.dp)) { Text("Cancel", fontWeight = FontWeight.Bold, color = Color(0xFF2A2A2A)) }
     }
 }
 
