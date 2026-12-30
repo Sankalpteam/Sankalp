@@ -88,16 +88,16 @@ fun AutoLockScreen(
 
                 Spacer(Modifier.height(14.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf(1, 5, 15).forEach { minutes ->
+                    listOf(1, 5, 10).forEach { minutes ->
                         Surface(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable { onSelectMinutes(minutes) },
                             shape = RoundedCornerShape(12.dp),
-                            color = if (currentMinutes == minutes) Color(0xFFFAF7FF) else Color.White,
+                            color = if (currentMinutes == minutes) Color(0xFFF1EFF6) else Color.White,
                             border = BorderStroke(
                                 1.dp,
-                                if (currentMinutes == minutes) Color(0xFFCBB8EC) else Color(0xFFE6E0EE),
+                                if (currentMinutes == minutes) Color(0xFF2A2A2A) else Color(0xFFE6E0EE),
                             ),
                         ) {
                             Row(
@@ -111,14 +111,14 @@ fun AutoLockScreen(
                                     modifier = Modifier.weight(1f),
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = if (currentMinutes == minutes) Color(0xFF5C2AC7) else Color(0xFF2C2733),
+                                    color = if (currentMinutes == minutes) Color(0xFF2A2A2A) else Color(0xFF2C2733),
                                 )
                                 if (currentMinutes == minutes) {
                                     Icon(
                                         imageVector = Icons.Filled.Check,
                                         contentDescription = null,
                                         modifier = Modifier.size(20.dp),
-                                        tint = Color(0xFF5C2AC7),
+                                        tint = Color(0xFF2A2A2A),
                                     )
                                 } else {
                                     AppChevron()
