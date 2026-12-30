@@ -58,6 +58,7 @@ import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.PersonOutline
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.AddComment
 import androidx.compose.material.icons.outlined.Apps
@@ -84,6 +85,7 @@ fun MenuDrawer(
     onDismiss: () -> Unit,
     onAccounts: () -> Unit,
     onFavorites: () -> Unit,
+    onUsage: () -> Unit = {},
     onSecurity: () -> Unit,
     onPrivacy: () -> Unit,
     onAbout: () -> Unit,
@@ -256,6 +258,7 @@ fun MenuDrawer(
                 DrawerItem(Icons.Outlined.Memory, "Memory", null) { showMemory = true }
                 DrawerItem(Icons.Outlined.Apps, "Plugins", null) { showPlugins = true }
                 DrawerItem(Icons.Outlined.History, "Chat History", null) { showChatHistory = true }
+                DrawerItem(Icons.Outlined.Insights, "Usage", null, onClick = onUsage)
 
                 DrawerSectionLabel("ACCOUNTS")
                 DrawerItem(Icons.Outlined.StarBorder, "Favorites", null, onClick = onFavorites)
