@@ -70,7 +70,7 @@ private fun LogoutRoot(onBack: () -> Unit, onThisDevice: () -> Unit) {
         LogoutRow("Log out on this device", "Sign out only from this device", onThisDevice)
         Spacer(Modifier.height(12.dp))
         TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth().height(48.dp)) {
-            Text("Cancel", fontWeight = FontWeight.Bold, color = Color(0xFF6330DB))
+            Text("Cancel", fontWeight = FontWeight.Bold, color = Color(0xFF2A2A2A))
         }
     }
 }
@@ -155,11 +155,11 @@ private fun LogoutThisDevice(onBack: () -> Unit, onLoggedOut: () -> Unit) {
             enabled = !working,
             modifier = Modifier.fillMaxWidth().height(48.dp),
             shape = RoundedCornerShape(14.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6330DB)),
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2A2A2A)),
         ) { Text("Log out on this device", fontWeight = FontWeight.Bold) }
         Spacer(Modifier.height(8.dp))
         TextButton(onClick = onBack, enabled = !working, modifier = Modifier.fillMaxWidth().height(48.dp)) {
-            Text("Cancel", fontWeight = FontWeight.Bold, color = Color(0xFF6330DB))
+            Text("Cancel", fontWeight = FontWeight.Bold, color = Color(0xFF2A2A2A))
         }
     }
 }
