@@ -110,7 +110,6 @@ private fun DeleteAccountScreen(onBack: () -> Unit, onDeleted: () -> Unit) {
         DangerModalShell(onBack, "Delete Sankalp account?") {
             Text("Please login first.", color = Color(0xFF8A8492), fontSize = 12.sp, lineHeight = 19.sp)
             Spacer(Modifier.height(16.dp))
-            TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth().height(48.dp)) { Text("Close", fontWeight = FontWeight.Bold, color = Color(0xFF2A2A2A)) }
         }
         return
     }
@@ -138,8 +137,6 @@ private fun DeleteAccountScreen(onBack: () -> Unit, onDeleted: () -> Unit) {
             shape = RoundedCornerShape(14.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFB42318)),
         ) { Text("Delete Sankalp account", fontWeight = FontWeight.Bold) }
-        Spacer(Modifier.height(8.dp))
-        TextButton(onClick = onBack, enabled = !working, modifier = Modifier.fillMaxWidth().height(48.dp)) { Text("Cancel", fontWeight = FontWeight.Bold, color = Color(0xFF2A2A2A)) }
     }
 }
 
@@ -148,7 +145,7 @@ private fun DangerModalShell(onBack: () -> Unit, title: String? = null, content:
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0x5519141F))
+            .background(Color(0x3319141F))
             .clickable(onClick = onBack),
         contentAlignment = Alignment.BottomCenter,
     ) {
@@ -177,15 +174,6 @@ private fun DangerModalShell(onBack: () -> Unit, title: String? = null, content:
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF1E1A22),
                     )
-                    Box(
-                        Modifier
-                            .size(35.dp)
-                            .background(Color(0xFFF5F2F8), RoundedCornerShape(11.dp))
-                            .clickable(onClick = onBack),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text("×", fontSize = 23.sp, lineHeight = 23.sp, color = Color(0xFF5D5666))
-                    }
                 }
                 Spacer(Modifier.height(14.dp))
                 content()
