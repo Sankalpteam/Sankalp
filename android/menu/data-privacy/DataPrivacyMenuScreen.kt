@@ -17,7 +17,7 @@ fun DataPrivacyMenuScreen(
 ) {
     LegalWebScreen(
         title = "Data & Privacy",
-        path = "/legal/data-privacy.html",
+        path = "/data",
         assetFile = "legal/data-privacy.html",
         onBack = onBack,
     )
