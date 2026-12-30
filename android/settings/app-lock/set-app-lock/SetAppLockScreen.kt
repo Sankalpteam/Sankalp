@@ -219,15 +219,6 @@ internal fun PinPadScaffold(
                     }
                 }
 
-                Spacer(Modifier.height(5.dp))
-                if (onCancel != null) {
-                    TextButton(
-                        onClick = onCancel,
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text("Cancel", color = Color(0xFF655B70), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                    }
-                }
             }
         }
     }
