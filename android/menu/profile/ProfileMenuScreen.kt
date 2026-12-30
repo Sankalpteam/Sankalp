@@ -34,6 +34,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import com.indoone.home.message.CloudChatRepository
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -59,7 +60,12 @@ private val AccentColor = Color(0xFF703BE2)
 @Composable
 fun ProfileMenuScreen(onBack: () -> Unit) {
     val repository = remember { UserDataRepository() }
+    LaunchedEffect(Unit) {
+        runCatching { CloudChatRepository().loadConversations().size }
+            .onSuccess { chatCount = it.toString() }
+    }
     val scope = rememberCoroutineScope()
+    var chatCount by remember { mutableStateOf<String>("—") }
     var name by remember { mutableStateOf("") }
     var nickname by remember { mutableStateOf("") }
     var profession by remember { mutableStateOf("") }
@@ -184,6 +190,17 @@ fun ProfileMenuScreen(onBack: () -> Unit) {
                         color = LabelColor,
                         fontSize = 12.sp,
                     )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
+                        horizontalArrangement = Arrangement.Center,
+                    ) {
+                        ProfileStat(chatCount, "chats")
+                        Spacer(Modifier.width(26.dp))
+                        ProfileStat("—", "plugins")
+                        Spacer(Modifier.width(26.dp))
+                        ProfileStat("—", "devices")
+                    }
                 }
             }
 
@@ -350,6 +367,14 @@ fun ProfileMenuScreen(onBack: () -> Unit) {
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun ProfileStat(value: String, label: String) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(value, color = ValueColor, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+        Text(label, color = LabelColor, fontSize = 11.sp)
     }
 }
 
