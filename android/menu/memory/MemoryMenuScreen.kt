@@ -136,7 +136,7 @@ fun MemoryMenuScreen(onBack: () -> Unit) {
                             Icon(
                                 Icons.Outlined.Memory,
                                 contentDescription = null,
-                                tint = Color(0xFF6B3FD1),
+                                tint = Color(0xFF2A2A2A),
                             )
                         }
                     }
@@ -169,11 +169,11 @@ fun MemoryMenuScreen(onBack: () -> Unit) {
                     onClick = { showAdd = true },
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Icon(Icons.Outlined.Add, contentDescription = null, tint = Color(0xFF703BE2))
+                    Icon(Icons.Outlined.Add, contentDescription = null, tint = Color(0xFF2A2A2A))
                     Spacer(Modifier.size(7.dp))
                     Text(
                         "Add memory",
-                        color = Color(0xFF703BE2),
+                        color = Color(0xFF2A2A2A),
                         fontWeight = FontWeight.Bold,
                     )
                 }
@@ -227,7 +227,7 @@ fun MemoryMenuScreen(onBack: () -> Unit) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
                                         memoryLabel(memory.key),
-                                        color = Color(0xFF6B3FD1),
+                                        color = Color(0xFF2A2A2A),
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold,
                                     )
