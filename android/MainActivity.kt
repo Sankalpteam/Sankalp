@@ -59,6 +59,7 @@ import com.indoone.lobby.accounts.storage.AccountRepositoryProvider
 import com.indoone.home.HomeScreen
 import com.indoone.home.browser.InAppBrowserScreen
 import com.indoone.menu.contactus.ContactUs
+import com.indoone.menu.contactus.ContactUsScreen
 import com.indoone.menu.developerconsole.DeveloperConsole
 import com.indoone.vibe.VibeScreen
 import com.indoone.menu.MenuDrawer
@@ -85,6 +86,7 @@ import kotlinx.coroutines.withContext
 
 private enum class AppRoute {
     HOME,
+    CONTACT,
     BROWSER,
     LOBBY,
     SETTINGS,
@@ -423,6 +425,8 @@ class MainActivity : ComponentActivity() {
                         )
                     }
 
+                    AppRoute.CONTACT -> ContactUsScreen(onBack = { navigate(AppRoute.SETTINGS) })
+
                     AppRoute.SETTINGS -> SettingsScreen(
                         onMenuClick = ::openMenu,
                         onProfileClick = {
@@ -439,12 +443,7 @@ class MainActivity : ComponentActivity() {
                         startAtLogout = settingsOpenLogout,
                         onStartAtLogoutHandled = { settingsOpenLogout = false },
                         onStartAtAppLockHandled = { settingsOpenAppLock = false },
-                        onContactUs = {
-                            browserUrl = ContactUs.URL
-                            browserTitle = ContactUs.TITLE
-                            browserToken = ""
-                            navigate(AppRoute.BROWSER)
-                        },
+                        onContactUs = { navigate(AppRoute.CONTACT) },
                     )
 
                     AppRoute.NOTIFICATIONS -> NotificationSettingsScreen(
