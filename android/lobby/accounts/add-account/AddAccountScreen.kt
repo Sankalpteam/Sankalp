@@ -107,10 +107,9 @@ fun AddAccountScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 18.dp)
-                    .border(1.dp, Color(0xFFEEE9F1), RoundedCornerShape(18.dp))
-                    .background(Color(0xFFFAF9FC), RoundedCornerShape(18.dp))
-                    .padding(18.dp),
+                    .padding(top = 26.dp)
+                    .background(Color(0xFFF7F6FA), RoundedCornerShape(16.dp))
+                    .padding(horizontal = 22.dp, vertical = 20.dp),
             ) {
                 Text(
                     "PASTE OTPAUTH URI",
