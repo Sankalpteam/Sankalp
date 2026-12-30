@@ -439,6 +439,12 @@ class MainActivity : ComponentActivity() {
                         startAtLogout = settingsOpenLogout,
                         onStartAtLogoutHandled = { settingsOpenLogout = false },
                         onStartAtAppLockHandled = { settingsOpenAppLock = false },
+                        onContactUs = {
+                            browserUrl = ContactUs.URL
+                            browserTitle = ContactUs.TITLE
+                            browserToken = ""
+                            navigate(AppRoute.BROWSER)
+                        },
                     )
 
                     AppRoute.NOTIFICATIONS -> NotificationSettingsScreen(
