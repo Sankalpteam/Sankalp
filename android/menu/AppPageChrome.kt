@@ -9,6 +9,7 @@ import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -414,14 +415,16 @@ fun AppBackButton(
     IconButton(
         onClick = onClick,
         modifier = modifier
-            .size(35.dp)
-            .background(AppBackButtonBackground, RoundedCornerShape(11.dp)),
+            .size(40.dp)
+            .background(Color.White, CircleShape)
+            .border(1.dp, Color(0xFFE6E4EE), CircleShape),
     ) {
+        // A round chip with a hairline edge, as the web draws it.
         Icon(
             imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
             contentDescription = contentDescription,
             modifier = Modifier.size(20.dp),
-            tint = AppBackButtonTint,
+            tint = Color(0xFF14121A),
         )
     }
 }
