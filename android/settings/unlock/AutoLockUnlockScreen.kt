@@ -45,9 +45,9 @@ import androidx.compose.ui.unit.sp
 import com.indoone.R
 
 // The app's own palette, so the lock screen looks like the rest of Sankalp.
-private val LockPurple = Color(0xFF6330DB)
-private val LockPurpleLight = Color(0xFF9147ED)
-private val LockPurpleDark = Color(0xFF5E2DD2)
+private val LockPurple = Color(0xFF2A2A2A)
+private val LockPurpleLight = Color(0xFF14121A)
+private val LockPurpleDark = Color(0xFF2A2A2A)
 private val LockText = Color(0xFF17151D)
 private val LockBorder = Color(0xFFE3DFE8)
 private val LockBackground = Color(0xFFF8F4FF)
