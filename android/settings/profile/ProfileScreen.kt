@@ -159,44 +159,43 @@ fun ProfileScreen(
                             shape = RoundedCornerShape(14.dp),
                             color = Color(0xFFFAF8FD),
                         ) {
-                            Row(
+                            // Centred avatar over the account lines, the way the web card is laid out.
+                            Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(14.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    .padding(horizontal = 18.dp, vertical = 22.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
                                 Surface(
-                                    modifier = Modifier.size(42.dp),
+                                    modifier = Modifier.size(64.dp),
                                     shape = CircleShape,
-                                    color = Color(0xFFEEE6FF),
+                                    color = Color(0xFFF1EFF6),
                                 ) {
                                     Box(contentAlignment = Alignment.Center) {
                                         Text(
                                             "P",
-                                            color = Color(0xFF6330DB),
-                                            fontSize = 16.sp,
-                                            lineHeight = 19.sp,
+                                            color = Color(0xFF5B5668),
+                                            fontSize = 22.sp,
+                                            lineHeight = 24.sp,
                                             fontWeight = FontWeight.Bold,
                                         )
                                     }
                                 }
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        state.email,
-                                        color = Color(0xFF17151D),
-                                        fontSize = 15.sp,
-                                        lineHeight = 18.sp,
-                                        fontWeight = FontWeight.Bold,
-                                    )
-                                    Text(
-                                        state.mobile,
-                                        modifier = Modifier.padding(top = 4.dp),
-                                        color = Color(0xFF77707F),
-                                        fontSize = 12.sp,
-                                        lineHeight = 16.sp,
-                                    )
-                                }
+                                Text(
+                                    state.email,
+                                    modifier = Modifier.padding(top = 10.dp),
+                                    color = Color(0xFF17151D),
+                                    fontSize = 17.sp,
+                                    lineHeight = 21.sp,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                                Text(
+                                    state.mobile,
+                                    modifier = Modifier.padding(top = 2.dp),
+                                    color = Color(0xFF8B8694),
+                                    fontSize = 12.5.sp,
+                                    lineHeight = 16.sp,
+                                )
                             }
                         }
 
