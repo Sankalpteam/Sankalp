@@ -3,6 +3,7 @@ package com.indoone.lobby.accounts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -123,7 +124,8 @@ fun AccountsScreen(
                 .align(Alignment.BottomEnd)
                 .padding(end = 20.dp, bottom = 88.dp + navigationInset)
                 .size(57.dp)
-                .background(Color(0xFF703BE2), RoundedCornerShape(19.dp))
+                .shadow(10.dp, CircleShape)
+                .background(Color(0xFF2A2A2A), CircleShape)
                 .clickable(onClick = onAddAccount),
             contentAlignment = Alignment.Center,
         ) {
