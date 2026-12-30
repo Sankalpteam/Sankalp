@@ -51,7 +51,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.google.firebase.auth.FirebaseAuth
 import com.indoone.menu.data.UserDataRepository
-import com.indoone.vibe.VibeLanguage
 import kotlinx.coroutines.launch
 
 private val LabelColor = Color(0xFF77717F)
@@ -86,8 +85,6 @@ fun ProfileMenuScreen(onBack: () -> Unit) {
     // The language Sankalp Vibe greets in. Kept on the device, because it is a preference of this
     // person rather than a field other people see.
     val context = LocalContext.current
-    var language by remember { mutableStateOf(VibeLanguage.DEFAULT) }
-    var languageMenuOpen by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
     var editing by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
@@ -120,7 +117,6 @@ fun ProfileMenuScreen(onBack: () -> Unit) {
 
                 // On the device, because this is what the voice session reads to tell the AI which
                 // language to greet in. Saving it with the profile keeps one Save button honest.
-                VibeLanguage.store(context, language)
             }.onSuccess {
                 // Best effort: the backend then knows the name, so a reply can use it.
                 runCatching { repository.publishNameToBackend(name, nickname) }
@@ -246,7 +242,6 @@ fun ProfileMenuScreen(onBack: () -> Unit) {
                                     nickname = profile["nickname"]?.toString().orEmpty()
                                     profession = profile["profession"]?.toString().orEmpty()
                                 }
-                            language = VibeLanguage.stored(context)
                         }
                     }
                     Spacer(Modifier.width(8.dp))
@@ -299,37 +294,6 @@ fun ProfileMenuScreen(onBack: () -> Unit) {
                     singleLine = true,
                 )
 
-                // A picker, not a text field: the language is one of a known list, and a person
-                // typing "kannada" into a free field would be told the app does not have it.
-                Box(Modifier.fillMaxWidth()) {
-                    OutlinedTextField(
-                        value = VibeLanguage.name(language),
-                        onValueChange = {},
-                        readOnly = true,
-                        label = { Text("Default language") },
-                        leadingIcon = { Icon(Icons.Outlined.Language, contentDescription = null) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { languageMenuOpen = true },
-                        singleLine = true,
-                    )
-
-                    DropdownMenu(
-                        expanded = languageMenuOpen,
-                        onDismissRequest = { languageMenuOpen = false },
-                    ) {
-                        VibeLanguage.choices.forEach { (code, label) ->
-                            DropdownMenuItem(
-                                text = { Text(label) },
-                                onClick = {
-                                    language = code
-                                    status = null
-                                    languageMenuOpen = false
-                                },
-                            )
-                        }
-                    }
-                }
             } else {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
@@ -340,8 +304,6 @@ fun ProfileMenuScreen(onBack: () -> Unit) {
                         DetailRow(Icons.Outlined.PersonOutline, "Name", name)
                         Spacer(Modifier.size(12.dp))
                         DetailRow(Icons.Outlined.PersonOutline, "Nickname", nickname)
-                        Spacer(Modifier.size(12.dp))
-                        DetailRow(Icons.Outlined.Language, "Default language", VibeLanguage.name(language))
                         Spacer(Modifier.size(12.dp))
                         DetailRow(Icons.Outlined.WorkOutline, "Profession", profession)
                     }
