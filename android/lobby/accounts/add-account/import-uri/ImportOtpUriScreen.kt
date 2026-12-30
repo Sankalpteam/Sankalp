@@ -63,7 +63,7 @@ fun ImportOtpUriScreen(
         Text(
             text = "Paste an otpauth:// URI to continue.",
             modifier = Modifier.padding(top = 10.dp),
-            color = Color(0xFF2E2A33),
+            color = Color(0xFF17151D),
             fontSize = 14.sp,
             lineHeight = 20.sp,
         )
