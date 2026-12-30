@@ -1,6 +1,8 @@
 package com.indoone.lobby.accounts
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.clip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -229,13 +231,29 @@ private fun CountdownRing(secondsRemaining: Int, periodSeconds: Int) {
 @Composable
 private fun EmptyAccountsState(onAddAccount: () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(vertical = 70.dp, horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.size(64.dp).background(Color(0xFFF3EDFF), RoundedCornerShape(20.dp)), contentAlignment = Alignment.Center) {
-            Text("+", color = Color(0xFF703BE2), fontSize = 30.sp)
+        // The round black disc the web draws, not a purple square.
+        Box(
+            Modifier.size(64.dp).clip(CircleShape).background(Color(0xFF2A2A2A)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text("+", color = Color.White, fontSize = 30.sp)
         }
-        Text("No accounts found", Modifier.padding(top = 14.dp), color = Color(0xFF17151D), fontSize = 17.sp, fontWeight = FontWeight.Bold)
+        Text("No accounts found", Modifier.padding(top = 18.dp), color = Color(0xFF17151D), fontSize = 17.sp, fontWeight = FontWeight.Bold)
         Text("Add an account or try a different search.", Modifier.padding(top = 5.dp), color = Color(0xFF85808B), fontSize = 13.sp)
-        TextButton(onClick = onAddAccount, Modifier.padding(top = 4.dp)) {
-            Text("Add account", color = Color(0xFF703BE2), fontWeight = FontWeight.Bold)
+        // Add account is a black pill button, not a purple text link.
+        Surface(
+            onClick = onAddAccount,
+            modifier = Modifier.padding(top = 16.dp),
+            shape = RoundedCornerShape(999.dp),
+            color = Color(0xFF2A2A2A),
+        ) {
+            Text(
+                "Add account",
+                modifier = Modifier.padding(horizontal = 26.dp, vertical = 12.dp),
+                color = Color.White,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold,
+            )
         }
     }
 }
