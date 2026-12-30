@@ -35,6 +35,7 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -2311,6 +2312,11 @@ fun HomeScreen(
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp))
                             .background(Color(0xFFF6E9E4))
+                            .border(
+                                width = 1.dp,
+                                color = Color(0xFFE9D6CF),
+                                shape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp),
+                            )
                             .padding(horizontal = 14.dp, vertical = 8.dp)
                             .padding(bottom = 6.dp),
                     ) {
