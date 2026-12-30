@@ -106,7 +106,7 @@ fun ScanQrScreen(
                 Text(
                     "Place the TOTP QR code inside the frame.",
                     modifier = Modifier.padding(top = 8.dp),
-                    color = Color(0xFF2E2A33),
+                    color = Color(0xFF17151D),
                     fontSize = 14.sp,
                     lineHeight = 20.sp,
                 )
