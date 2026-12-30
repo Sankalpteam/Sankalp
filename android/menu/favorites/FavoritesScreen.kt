@@ -83,7 +83,7 @@ fun FavoritesScreen(
                     modifier = Modifier.padding(start = 4.dp),
                     fontSize = 21.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF2C2733),
+                    color = Color(0xFF17151D),
                 )
             }
 
