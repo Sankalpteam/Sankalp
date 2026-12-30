@@ -607,7 +607,7 @@ private fun SettingsMenuAction(
         subtitle = subtitle,
         onClick = onClick,
     ) {
-        Text(action, color = Color(0xFF6330DB), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+        Text(action, color = Color(0xFF20883E), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 
