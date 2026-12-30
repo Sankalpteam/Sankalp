@@ -27,6 +27,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.ui.platform.LocalContext
+import com.indoone.vibe.VibeLanguage
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -65,6 +69,14 @@ fun ProfileScreen(
     onVibeClick: () -> Unit,
     onSettingsClick: () -> Unit,
 ) {
+    val context = LocalContext.current
+    var language by remember { mutableStateOf(VibeLanguage.DEFAULT) }
+    var languageMenuOpen by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        language = VibeLanguage.stored(context)
+    }
+
     var sheet by remember { mutableStateOf(ProfileSheet.NONE) }
     // These hold the NEW values the person types, not the ones on the account. The
     // saved values stay in state and are only shown, read-only. Keying on the sheet
@@ -200,6 +212,31 @@ fun ProfileScreen(
                         }
 
                         Spacer(Modifier.height(12.dp))
+                        // The language Sankalp Vibe greets in. It sat only in the menu's profile;
+                        // the web keeps it here, in Settings.
+                        Box {
+                            ProfileActionRow(
+                                title = "Default language",
+                                description = "The language Sankalp Vibe greets you in",
+                                onClick = { languageMenuOpen = true },
+                            )
+                            DropdownMenu(
+                                expanded = languageMenuOpen,
+                                onDismissRequest = { languageMenuOpen = false },
+                            ) {
+                                VibeLanguage.choices.forEach { (code, label) ->
+                                    DropdownMenuItem(
+                                        text = { Text(label) },
+                                        onClick = {
+                                            language = code
+                                            VibeLanguage.store(context, code)
+                                            languageMenuOpen = false
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                        Spacer(Modifier.height(10.dp))
                         ProfileActionRow(
                             title = "Change mobile number",
                             description = "Update your verified phone number",
