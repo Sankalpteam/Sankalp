@@ -2502,38 +2502,6 @@ fun HomeScreen(
                 )
             }
 
-            if (isListening) {
-                Surface(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 4.dp),
-                    shape = RoundedCornerShape(16.dp),
-                    color = Color(0xFFF5F2FB),
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Box(
-                            modifier = Modifier.size(34.dp).clip(CircleShape).background(Color(0xFF2A2A2A)),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.Mic,
-                                contentDescription = null,
-                                tint = Color.White,
-                                modifier = Modifier.size(18.dp),
-                            )
-                        }
-                        Text(
-                            "Listening… tap mic to stop",
-                            modifier = Modifier.padding(start = 10.dp),
-                            color = Color(0xFF4A4650),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium,
-                        )
-                    }
-                }
-            }
-
             AppBottomNav(activeTab = AppTab.HOME, onAccountsClick = {}, onLobbyClick = onLobbyClick, onVibeClick = onVibeClick, onSettingsClick = onSettingsClick)
         }
     }
