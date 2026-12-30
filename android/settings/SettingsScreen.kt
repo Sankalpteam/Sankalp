@@ -39,6 +39,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Fingerprint
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.MailOutline
+import androidx.compose.material.icons.outlined.PrivacyTip
+import androidx.compose.material.icons.outlined.Security
+import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Logout
@@ -259,14 +264,14 @@ fun SettingsScreen(
                 )
 
                 SettingsSectionLabel("LEGAL")
-                SettingsMenuItem(InfoIcon, "Terms of Use") { legalPage = "terms" }
-                SettingsMenuItem(InfoIcon, "Privacy Policy") { legalPage = "privacy" }
-                SettingsMenuItem(InfoIcon, "Data & Privacy") { legalPage = "data" }
-                SettingsMenuItem(InfoIcon, "Security") { legalPage = "security" }
+                SettingsMenuItem(Icons.Outlined.Description, "Terms of Use") { legalPage = "terms" }
+                SettingsMenuItem(Icons.Outlined.Visibility, "Privacy Policy") { legalPage = "privacy" }
+                SettingsMenuItem(Icons.Outlined.PrivacyTip, "Data & Privacy") { legalPage = "data" }
+                SettingsMenuItem(Icons.Outlined.Security, "Security") { legalPage = "security" }
 
                 SettingsSectionLabel("ABOUT")
                 SettingsMenuItem(InfoIcon, "About Sankalp") { aboutPage = true }
-                SettingsMenuItem(InfoIcon, "Contact us", onClick = onContactUs)
+                SettingsMenuItem(Icons.Outlined.MailOutline, "Contact us", onClick = onContactUs)
 
                 SettingsSectionLabel("ACCOUNT")
                 SettingsMenuItem(DangerZoneIcon, "Danger Zone") { dangerZonePage = true }
