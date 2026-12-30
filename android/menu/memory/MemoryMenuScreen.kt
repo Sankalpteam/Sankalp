@@ -101,7 +101,7 @@ fun MemoryMenuScreen(onBack: () -> Unit) {
                     Surface(
                         modifier = Modifier.size(46.dp),
                         shape = RoundedCornerShape(14.dp),
-                        color = Color(0xFFE9E0FF),
+                        color = Color(0xFFF1EFF6),
                     ) {
                         androidx.compose.foundation.layout.Box(
                             modifier = Modifier.fillMaxSize(),
