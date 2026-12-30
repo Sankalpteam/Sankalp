@@ -1,5 +1,6 @@
 package com.indoone.menu.chathistory
 
+import com.indoone.menu.AppBackButton
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -155,13 +156,7 @@ fun ChatHistoryMenuScreen(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconButton(onClick = onBack) {
-                    Icon(
-                        Icons.AutoMirrored.Outlined.ArrowBack,
-                        contentDescription = "Back",
-                        tint = Color(0xFF2A2A2A),
-                    )
-                }
+                AppBackButton(onClick = onBack)
                 Text(
                     "Chat History",
                     color = Color(0xFF272238),

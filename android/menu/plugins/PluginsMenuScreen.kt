@@ -1,5 +1,6 @@
 package com.indoone.menu.plugins
 
+import com.indoone.menu.AppBackButton
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -379,12 +380,7 @@ fun PluginsMenuScreen(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconButton(onClick = onBack) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                        contentDescription = "Back",
-                    )
-                }
+                AppBackButton(onClick = onBack)
                 Text(
                     text = "Plugins",
                     color = Ink,
