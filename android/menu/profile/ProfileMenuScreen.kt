@@ -137,15 +137,13 @@ fun ProfileMenuScreen(onBack: () -> Unit) {
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 18.dp, vertical = 10.dp),
         ) {
-            // Centred, as the web's profile header is: the back chip above the title.
-            Column(
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 AppBackButton(onClick = onBack)
                 Text(
                     "Profile",
-                    modifier = Modifier.padding(top = 6.dp),
                     color = Color(0xFF17151D),
                     // 21, like every other menu title and like the web's own heading. These
                     // two screens were a point smaller than their siblings, which is the kind
