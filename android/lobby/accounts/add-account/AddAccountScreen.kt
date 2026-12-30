@@ -1,6 +1,10 @@
 package com.indoone.lobby.accounts.addaccount
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -84,24 +88,18 @@ fun AddAccountScreen(
                 )
             }
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 22.dp),
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
-            ) {
+            // Two rows of a list, the way the web draws them, not two cards side by side.
+            Column(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                 AddAccountOption(
                     icon = Icons.Outlined.QrCode2,
                     title = "Scan QR Code",
                     description = "Use your camera to scan a TOTP QR code.",
-                    modifier = Modifier.weight(1f),
                     onClick = onScanQr,
                 )
                 AddAccountOption(
                     icon = Icons.Outlined.Keyboard,
                     title = "Enter Setup Key",
                     description = "Enter the secret key and account details manually.",
-                    modifier = Modifier.weight(1f),
                     onClick = onEnterSetupKey,
                 )
             }
@@ -183,22 +181,32 @@ private fun AddAccountOption(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
-    Column(
+    Row(
         modifier = modifier
-            .height(150.dp)
-            .background(Color.White, RoundedCornerShape(18.dp))
-            .border(1.dp, Color(0xFFE8E3EC), RoundedCornerShape(18.dp))
+            .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(vertical = 22.dp, horizontal = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            modifier = Modifier.height(28.dp),
-            tint = Color(0xFF302A38),
-        )
-        Text(title, color = Color(0xFF17141B), fontSize = 17.sp, fontWeight = FontWeight.Bold)
-        Text(description, color = Color(0xFF77717F), fontSize = 12.sp, lineHeight = 18.sp)
+        // The icon sits in the tinted disc the web uses.
+        Box(
+            modifier = Modifier
+                .size(44.dp)
+                .clip(CircleShape)
+                .background(Color(0xFFF1EFF6)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                modifier = Modifier.size(22.dp),
+                tint = Color(0xFF2A2A2A),
+            )
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(title, color = Color(0xFF14121A), fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Text(description, color = Color(0xFF8B8694), fontSize = 12.sp, lineHeight = 17.sp)
+        }
     }
 }
