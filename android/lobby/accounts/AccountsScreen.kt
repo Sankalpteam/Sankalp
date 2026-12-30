@@ -193,7 +193,7 @@ private fun AccountRow(account: AccountItem, onClick: () -> Unit, onFavoriteClic
         onClick = onClick,
         shape = RoundedCornerShape(18.dp),
         color = Color.White,
-        border = BorderStroke(1.dp, Color(0xFFECE9F0)),
+        border = BorderStroke(1.dp, Color(0xFFE6E2ED)),
         shadowElevation = 2.dp,
     ) {
         Row(Modifier.fillMaxWidth().padding(13.dp), verticalAlignment = Alignment.CenterVertically) {
