@@ -111,7 +111,7 @@
 
 /* HomeScreen.kt's ReplyLinkRow. A URL in a reply is pulled onto its own row:
    the URL in violet on one line, ellipsis if it is long, and a copy button at
-   the end. The row is a 12dp-cornered white card with a #E6DEF4 hairline, capped
+   the end. The row is a 12dp-cornered white card with a #E6E4EE hairline, capped
    at 250dp, and it sits inside the reply's bubble - which is why it is white
    against the lilac bubble. */
 .chat-link-row {
@@ -125,7 +125,7 @@
   width: 100%;
   /* 5px on the left now: the open button sits there, as it does in the app. */
   padding: 5px;
-  border: 1px solid #e6def4;
+  border: 1px solid #e6e4ee;
   border-radius: 12px;
   background: #fff;
 }
@@ -260,7 +260,7 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  border: 1.8px solid #d9cff2;
+  border: 1.8px solid #dcd8e6;
   border-top-color: #2a2a2a;
   animation: chatSpin 800ms linear infinite;
 }
@@ -299,8 +299,8 @@
   max-width: 220px;
   padding: 9px 10px;
   border-radius: 9px;
-  border: 1px solid #b69aef;
-  background: #8055dc;
+  border: 1px solid #a09bab;
+  background: #2a2a2a;
   color: #fff;
   font-size: 11px;
   line-height: 15px;
@@ -355,9 +355,9 @@
 }
 
 .chat-chip:hover {
-  background: #f4f2ff;
+  background: #f1eff6;
   border-color: #111111;
-  color: #4b21b3;
+  color: #2a2a2a;
 }
 
 .chat-chip:active {
@@ -367,7 +367,7 @@
 /* A [label](url) link: the label only, inline with the sentence it belongs to. The URL
    stays in the href, so the line reads as prose rather than as a pasted address. */
 .chat-link {
-  color: #4b21b3;
+  color: #2a2a2a;
   text-decoration: none;
   word-break: break-word;
 }
