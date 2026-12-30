@@ -322,6 +322,22 @@ def main() -> None:
         )
         (folder / "index.html").write_text(page, encoding="utf-8")
 
+    # The app's own screens are addresses too (/app/home, /app/lobby, /app/settings,
+    # /app/add-account). Without a file at each one a reload on those addresses got the 404 page
+    # and landed back on the landing page. Each is the same shell with a base href, and the
+    # screen it names opens.
+    for screen in ("home", "lobby", "settings", "add-account"):
+        folder = SITE / "app" / screen
+        folder.mkdir(parents=True, exist_ok=True)
+        page = app_html.replace(
+            "<head>",
+            '<head>\n  <base href="/app/">\n'
+            f'  <script>window.__SANKALP_START_SCREEN = "{screen}";'
+            " window.__SANKALP_KEEP_PATH = true;</script>",
+            1,
+        )
+        (folder / "index.html").write_text(page, encoding="utf-8")
+
     (SITE / "404.html").write_text(NOT_FOUND)
     (SITE / "CNAME").write_text(DOMAIN + "\n")
 
