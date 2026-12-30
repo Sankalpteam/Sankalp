@@ -102,7 +102,7 @@ fun MemoryMenuScreen(onBack: () -> Unit) {
                     Surface(
                         modifier = Modifier.padding(start = 10.dp),
                         shape = RoundedCornerShape(999.dp),
-                        color = Color(0xFFF0E7FF),
+                        color = Color(0xFFF1EFF6),
                     ) {
                         Text(
                             "${memories.size} saved",
