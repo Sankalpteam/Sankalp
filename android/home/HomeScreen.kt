@@ -2014,11 +2014,16 @@ fun HomeScreen(
                         ) {
 
                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                // No bubble: the reply is the page, plain text on the
-                                // background, so a long answer reads like writing rather than
-                                // a boxed message.
-                                Box {
-                                    Column(Modifier.padding(horizontal = 0.dp, vertical = 2.dp)) {
+                                // The answer is a card: a white panel with a hairline edge and a
+                                // soft shadow, the way the web draws it. It used to be plain text
+                                // on the page, so a reply had no background at all.
+                                Surface(
+                                    shape = RoundedCornerShape(18.dp),
+                                    color = Color.White,
+                                    border = BorderStroke(1.dp, Color(0xFFE6E6E6)),
+                                    shadowElevation = 6.dp,
+                                ) {
+                                    Column(Modifier.padding(horizontal = 18.dp, vertical = 16.dp)) {
                                         // A reply that carries links reads better as its prose and
                                         // then one row per link, each with a copy button, than as
                                         // one run of text with the URLs buried inside it.
