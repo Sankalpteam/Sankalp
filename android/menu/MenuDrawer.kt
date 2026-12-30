@@ -94,16 +94,11 @@ fun MenuDrawer(
 ) {
     val context = LocalContext.current
     val repository = remember(context) { AccountRepositoryProvider(context.applicationContext) }
-    var showTerms by remember { mutableStateOf(false) }
-    var showAbout by remember { mutableStateOf(false) }
     var showSetLockPrompt by remember { mutableStateOf(false) }
     var showTrash by remember { mutableStateOf(false) }
-    var showSecurity by remember { mutableStateOf(false) }
-    var showPrivacy by remember { mutableStateOf(false) }
     var showProfile by remember { mutableStateOf(false) }
     var showMemory by remember { mutableStateOf(false) }
     var showChatHistory by remember { mutableStateOf(false) }
-    var showDataPrivacy by remember { mutableStateOf(false) }
     var showPlugins by remember { mutableStateOf(false) }
     var showZohoMailPlugin by remember { mutableStateOf(false) }
 
@@ -158,30 +153,8 @@ fun MenuDrawer(
         }
         return
     }
-    if (showDataPrivacy) {
-        Surface(modifier = Modifier.fillMaxSize(), color = Color.White) {
-            DataPrivacyMenuScreen(onBack = { showDataPrivacy = false; onDismiss() })
-        }
-        return
-    }
-    if (showAbout) {
-        MenuAboutScreen(onBack = onDismiss, onAccountsClick = onAccounts, onLobbyClick = onDismiss, onVibeClick = onDismiss, onSettingsClick = onDismiss)
-        return
-    }
-    if (showTerms) {
-        TermsOfUseScreen(onBack = onDismiss, onAccountsClick = onAccounts, onLobbyClick = onDismiss, onVibeClick = onDismiss, onSettingsClick = onDismiss)
-        return
-    }
     if (showTrash) {
         TrashScreen(repository = repository, onBack = onDismiss, onAccountsClick = onAccounts, onLobbyClick = onDismiss, onVibeClick = onDismiss, onSettingsClick = onDismiss)
-        return
-    }
-    if (showSecurity) {
-        SecurityScreen(onBack = onDismiss, onAccountsClick = onAccounts, onLobbyClick = onDismiss, onVibeClick = onDismiss, onSettingsClick = onDismiss)
-        return
-    }
-    if (showPrivacy) {
-        PrivacyPolicyScreen(onBack = onDismiss, onAccountsClick = onAccounts, onLobbyClick = onDismiss, onVibeClick = onDismiss, onSettingsClick = onDismiss)
         return
     }
 
