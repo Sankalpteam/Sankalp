@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
+import com.indoone.menu.AppBackButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -75,15 +76,7 @@ fun AutoLockScreen(
                             color = Color(0xFF756F7F),
                         )
                     }
-                    IconButton(
-                        onClick = onBack,
-                        modifier = Modifier
-                            .size(35.dp)
-                            .clip(RoundedCornerShape(11.dp))
-                            .background(Color(0xFFF5F2F8)),
-                    ) {
-                        Text("×", fontSize = 21.sp, color = Color(0xFF2C2733))
-                    }
+                    AppBackButton(onClick = onBack)
                 }
 
                 Spacer(Modifier.height(14.dp))

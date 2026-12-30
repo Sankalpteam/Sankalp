@@ -151,17 +151,7 @@ fun ProfileScreen(
                                 lineHeight = 25.sp,
                                 fontWeight = FontWeight.Bold,
                             )
-                            Surface(
-                                modifier = Modifier
-                                    .size(35.dp)
-                                    .clickable(onClick = onBack),
-                                shape = RoundedCornerShape(11.dp),
-                                color = Color(0xFFF5F2F8),
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Text("×", color = Color(0xFF242129), fontSize = 21.sp, lineHeight = 21.sp)
-                                }
-                            }
+                            AppBackButton(onClick = onBack)
                         }
 
                         Surface(
@@ -430,15 +420,7 @@ private fun ProfileFormSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(title, color = Color(0xFF17151D), fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Bold)
-                Surface(
-                    modifier = Modifier.size(35.dp).clickable(onClick = onClose),
-                    shape = RoundedCornerShape(11.dp),
-                    color = Color(0xFFF5F2F8),
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Text("×", color = Color(0xFF242129), fontSize = 21.sp, lineHeight = 21.sp)
-                    }
-                }
+                AppBackButton(onClick = onClose)
             }
             Text(
                 description,
