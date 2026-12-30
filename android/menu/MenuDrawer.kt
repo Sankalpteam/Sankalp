@@ -181,7 +181,7 @@ fun MenuDrawer(
     Row(modifier = Modifier.fillMaxSize()) {
         Surface(
             modifier = Modifier.width(320.dp).fillMaxHeight(),
-            color = Color(0xFFF7F3FC),
+            color = Color(0xFFFAF9FC),
             shadowElevation = 22.dp,
             shape = RoundedCornerShape(topEnd = 26.dp, bottomEnd = 26.dp),
         ) {
@@ -192,8 +192,8 @@ fun MenuDrawer(
                         Brush.verticalGradient(
                             colors = listOf(
                                 Color(0xFFFAF8FF),
-                                Color(0xFFF2ECFA),
-                                Color(0xFFF8F4FC),
+                                Color(0xFFF1EFF6),
+                                Color(0xFFF1EFF6),
                             ),
                         ),
                     ),
@@ -305,7 +305,7 @@ fun MenuDrawer(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxHeight()
-                .background(Color(0xFF101827).copy(alpha = 0.30f))
+                .background(Color(0xFF19141F).copy(alpha = 0.30f))
                 .clickable(onClick = onDismiss),
         )
     }
@@ -340,12 +340,12 @@ private fun DrawerItem(
 ) {
     val shape = RoundedCornerShape(15.dp)
     val iconColor = if (highlighted) Color.White else Color(0xFF51627D)
-    val labelColor = if (highlighted) Color(0xFF6E35C8) else Color(0xFF34445F)
-    val rowBackground = if (highlighted) Color(0xFFEDE3FA) else Color.Transparent
+    val labelColor = if (highlighted) Color(0xFF2A2A2A) else Color(0xFF17151D)
+    val rowBackground = if (highlighted) Color(0xFFF1EFF6) else Color.Transparent
     val iconBackground = if (highlighted) {
-        Brush.linearGradient(listOf(Color(0xFF9A68E8), Color(0xFF6F35C5)))
+        Brush.linearGradient(listOf(Color(0xFF2A2A2A), Color(0xFF14121A)))
     } else {
-        Brush.linearGradient(listOf(Color.White, Color(0xFFF8F4FC)))
+        Brush.linearGradient(listOf(Color.White, Color(0xFFF1EFF6)))
     }
 
     Row(
