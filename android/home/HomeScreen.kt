@@ -2532,8 +2532,22 @@ private val MARKDOWN_LINK_PATTERN = Regex("""\[([^\]\n]+)\]\((https?://[^\s)]+)\
  * page. The redirect is unwrapped here, at the one place every link in a reply passes through, so
  * the row shows the address the reader would have opened anyway.
  */
+// Trailing punctuation is the sentence's, not the address's - except a closing bracket whose
+// opener is inside the address (https://en.wikipedia.org/wiki/Foo_(bar)), which is part of the
+// link and was being cut off.
+private fun trimTrailingLink(raw: String): String {
+    var s = raw.trim()
+    while (s.isNotEmpty() && s.last() in ".,]>\"'") s = s.dropLast(1)
+    while (s.endsWith(")")) {
+        val open = s.count { it == '(' }
+        val close = s.count { it == ')' }
+        if (close > open) s = s.dropLast(1) else break
+    }
+    return s
+}
+
 private fun cleanLinkUrl(raw: String): String {
-    val trimmed = raw.trim().trimEnd('.', ',', ')', ']', '>', '"', '\'')
+    val trimmed = trimTrailingLink(raw)
     val uri = runCatching { java.net.URI(trimmed) }.getOrNull() ?: return trimmed
 
     val host = uri.host?.lowercase().orEmpty()

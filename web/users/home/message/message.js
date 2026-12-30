@@ -19,8 +19,23 @@
   // row then shows a hundred characters of encoding, and the copy button copies the redirect
   // instead of the page. It is unwrapped here, at the one place every link in a reply passes
   // through - the app does the same, in cleanLinkUrl.
+  // Trailing punctuation is the sentence's, not the address's - except a closing bracket that
+  // has its opener inside the address (https://en.wikipedia.org/wiki/Foo_(bar)), which is part
+  // of the link and was being cut off.
+  function trimTrailing(raw) {
+    let s = String(raw || '').trim();
+    while (/[.,\]>"']$/.test(s)) s = s.slice(0, -1);
+    while (s.endsWith(')')) {
+      const open = (s.match(/\(/g) || []).length;
+      const close = (s.match(/\)/g) || []).length;
+      if (close > open) s = s.slice(0, -1);
+      else break;
+    }
+    return s;
+  }
+
   function cleanLinkUrl(raw) {
-    const trimmed = String(raw || '').trim().replace(/[.,)\]>'"']+$/, '');
+    const trimmed = trimTrailing(raw);
 
     try {
       const url = new URL(trimmed);
