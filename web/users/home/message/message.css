@@ -421,6 +421,9 @@
   height: 16px;
   border-radius: 4px;
   object-fit: contain;
+  /* The icon is a network fetch, so the row keeps its shape until it arrives: a soft grey
+     disc in the same 16px box instead of a hole that jumps when the image lands. */
+  background: #eceaf2;
 }
 
 .chat-sources-list[hidden] {
