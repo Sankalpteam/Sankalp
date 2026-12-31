@@ -259,6 +259,24 @@
     const signIn = kind === 'login';
 
     return `
+      <aside class="auth-brand">
+        <div class="auth-brand-mark">
+          <span class="auth-brand-dot" aria-hidden="true"></span>
+          <span class="auth-brand-name">Sankalp</span>
+        </div>
+        <h2 class="auth-brand-title">${signIn
+          ? 'One account for every Indo Workspace app.'
+          : 'An account made once, used everywhere.'}</h2>
+        <p class="auth-brand-text">Your Sankalp account is your Indo Account: the same address
+          and password you use across Indo Workspace.</p>
+        <ul class="auth-brand-points">
+          <li>One sign-in for every Indo Workspace app</li>
+          <li>Your chats stay with your account</li>
+          <li>Change your password in one place</li>
+        </ul>
+        <p class="auth-brand-foot">SANKALP · POWERED BY INDO WORKSPACE</p>
+      </aside>
+      <div class="auth-side">
       <div class="auth-copy">
         <h1>${signIn ? 'Sign in to Sankalp' : 'Create your Sankalp account'}</h1>
         <p>${signIn
@@ -274,6 +292,7 @@
       <button type="button" class="auth-action-button" id="indoAccountButton" disabled>
         ${signIn ? 'Sign in with Indo Account' : 'Create my Indo Account'}
       </button>
+      </div>
     `;
   }
 

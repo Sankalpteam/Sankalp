@@ -656,3 +656,111 @@
 .auth-terms input {
   margin-top: 2px;
 }
+
+/* ---- Two-panel account screen: brand on the left, the action on the right ---- */
+.auth-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  width: min(980px, 94vw);
+  max-width: none;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 36px 32px;
+  background: #111111;
+  color: #ffffff;
+  min-height: 480px;
+}
+
+.auth-brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.auth-brand-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.auth-brand-title {
+  font-size: 26px;
+  line-height: 1.25;
+  margin: 8px 0 0;
+}
+
+.auth-brand-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #d6d6d6;
+  margin: 0;
+}
+
+.auth-brand-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  color: #e8e8e8;
+}
+
+.auth-brand-points li::before {
+  content: '✓';
+  margin-right: 8px;
+}
+
+.auth-brand-foot {
+  margin-top: auto;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #9a9a9a;
+}
+
+.auth-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px 32px;
+  background: #ffffff;
+}
+
+/* One column on a phone: the brand block sits above the action, shorter. */
+@media (max-width: 48rem) {
+  .auth-page {
+    grid-template-columns: 1fr;
+    width: 94vw;
+  }
+
+  .auth-brand {
+    min-height: 0;
+    padding: 22px 20px;
+    gap: 10px;
+  }
+
+  .auth-brand-title {
+    font-size: 20px;
+  }
+
+  .auth-brand-points,
+  .auth-brand-foot {
+    display: none;
+  }
+
+  .auth-side {
+    padding: 22px 20px 26px;
+  }
+}
