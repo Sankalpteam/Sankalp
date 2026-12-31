@@ -959,6 +959,7 @@ fun HomeScreen(
 
             // The turn is settled, so the indicator belongs to nothing any more.
             activeTurnId = null
+            liveStatus = null
             chatActivityState = ChatActivityState.IDLE
             isSending = false
         }
@@ -1226,6 +1227,9 @@ fun HomeScreen(
                 isSending = true
                 activeTurnId = turn.id
                 activeTurnStartedAt = System.currentTimeMillis()
+                // The stream may have sent a status before it died ("Searching the web…").
+                // The worker owns the indicator from here, so that label goes with it.
+                liveStatus = null
                 chatActivityState = ChatActivityState.RECEIVED
 
                 scope.launch {
