@@ -2371,6 +2371,7 @@ fun HomeScreen(
                     color = Color(0xFFFAF9FC),
                     border = BorderStroke(1.dp, Color(0xFFE5E0ED)),
                 ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
                     BasicTextField(
                         value = input,
                         onValueChange = { input = it },
@@ -2382,7 +2383,7 @@ fun HomeScreen(
                         // could not read what you had typed. No singleLine means the text
                         // wraps, which is what makes it grow.
                         modifier = Modifier
-                            .fillMaxWidth()
+                            .weight(1f).fillMaxWidth()
                             .padding(horizontal = 15.dp, vertical = 13.dp)
                             .heightIn(min = 45.dp, max = 225.dp),
                         // Keep the composer available while an AI reply is in progress.
@@ -2401,99 +2402,100 @@ fun HomeScreen(
                             }
                         },
                     )
-                }
-                }
+                    val hasPendingAttachment = pendingAttachments.isNotEmpty()
+                    val showSendButton = input.isNotBlank() || hasPendingAttachment
+                    val canSend = showSendButton && !isSending && !isAddingAttachments && !isListening
 
-                val hasPendingAttachment = pendingAttachments.isNotEmpty()
-                val showSendButton = input.isNotBlank() || hasPendingAttachment
-                val canSend = showSendButton && !isSending && !isAddingAttachments && !isListening
-
-                // Keep the microphone available even after text is typed. Voice input
-                // can append to the draft, while Send appears alongside the microphone.
-                Box(
-                    modifier = Modifier
-                        .padding(start = 8.dp)
-                        .size(48.dp)
-                        .clip(CircleShape)
-                        .background(Color(0xFF2A2A2A))
-                        .clickable(enabled = !isSending) {
-                            isPlusMenuOpen = false
-                            onVoiceButtonClick()
-                        },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    when {
-                        // While the clip is sent the button shows a spinning ring, as on the web.
-                        isTranscribing -> CircularProgressIndicator(
-                            modifier = Modifier.size(20.dp),
-                            color = Color.White,
-                            strokeWidth = 2.dp,
-                        )
-                        // While listening the microphone becomes the tick that finishes the clip.
-                        isListening -> Icon(
-                            imageVector = Icons.Outlined.Check,
-                            contentDescription = "Finish voice input",
-                            tint = Color.White,
-                            modifier = Modifier.size(21.dp),
-                        )
-                        else -> Icon(
-                            imageVector = Icons.Outlined.Mic,
-                            contentDescription = "Voice input",
-                            tint = Color.White,
-                            modifier = Modifier.size(21.dp),
-                        )
-                    }
-                }
-
-                // The cancel button beside the microphone while listening: same disc, a cross mark.
-                if (isListening) {
+                    // Keep the microphone available even after text is typed. Voice input
+                    // can append to the draft, while Send appears alongside the microphone.
                     Box(
                         modifier = Modifier
                             .padding(start = 8.dp)
                             .size(48.dp)
                             .clip(CircleShape)
                             .background(Color(0xFF2A2A2A))
-                            .clickable {
+                            .clickable(enabled = !isSending) {
                                 isPlusMenuOpen = false
-                                cancelVoiceInput()
+                                onVoiceButtonClick()
                             },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Close,
-                            contentDescription = "Cancel voice input",
-                            tint = Color.White,
-                            modifier = Modifier.size(21.dp),
-                        )
-                    }
-                }
-
-                if (showSendButton) {
-                    Box(
-                        modifier = Modifier
-                            .padding(start = 8.dp)
-                            .size(48.dp)
-                            .clip(CircleShape)
-                            .background(if (canSend) Color(0xFF2A2A2A) else Color(0xFF9A9A9A))
-                            .clickable(enabled = canSend, onClick = ::sendMessage),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        if (isSending) {
-                            CircularProgressIndicator(
-                                Modifier.size(20.dp),
+                        when {
+                            // While the clip is sent the button shows a spinning ring, as on the web.
+                            isTranscribing -> CircularProgressIndicator(
+                                modifier = Modifier.size(20.dp),
                                 color = Color.White,
-                                strokeWidth = 2.2.dp,
+                                strokeWidth = 2.dp,
                             )
-                        } else {
-                            Text(
-                                "➤",
-                                color = if (canSend) Color.White else Color(0xFF9B95A3),
-                                fontSize = 22.sp,
-                                fontWeight = FontWeight.Bold,
+                            // While listening the microphone becomes the tick that finishes the clip.
+                            isListening -> Icon(
+                                imageVector = Icons.Outlined.Check,
+                                contentDescription = "Finish voice input",
+                                tint = Color.White,
+                                modifier = Modifier.size(21.dp),
+                            )
+                            else -> Icon(
+                                imageVector = Icons.Outlined.Mic,
+                                contentDescription = "Voice input",
+                                tint = Color.White,
+                                modifier = Modifier.size(21.dp),
                             )
                         }
                     }
+
+                    // The cancel button beside the microphone while listening: same disc, a cross mark.
+                    if (isListening) {
+                        Box(
+                            modifier = Modifier
+                                .padding(start = 8.dp)
+                                .size(48.dp)
+                                .clip(CircleShape)
+                                .background(Color(0xFF2A2A2A))
+                                .clickable {
+                                    isPlusMenuOpen = false
+                                    cancelVoiceInput()
+                                },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Close,
+                                contentDescription = "Cancel voice input",
+                                tint = Color.White,
+                                modifier = Modifier.size(21.dp),
+                            )
+                        }
+                    }
+
+                    if (showSendButton) {
+                        Box(
+                            modifier = Modifier
+                                .padding(start = 8.dp)
+                                .size(48.dp)
+                                .clip(CircleShape)
+                                .background(if (canSend) Color(0xFF2A2A2A) else Color(0xFF9A9A9A))
+                                .clickable(enabled = canSend, onClick = ::sendMessage),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (isSending) {
+                                CircularProgressIndicator(
+                                    Modifier.size(20.dp),
+                                    color = Color.White,
+                                    strokeWidth = 2.2.dp,
+                                )
+                            } else {
+                                Text(
+                                    "➤",
+                                    color = if (canSend) Color.White else Color(0xFF9B95A3),
+                                    fontSize = 22.sp,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
+                        }
+                    }
+                    }
                 }
+                }
+
             }
 
             voiceError?.let { error ->
