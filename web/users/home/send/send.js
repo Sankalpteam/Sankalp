@@ -455,6 +455,7 @@
         // reply offered.
         streamedMessage.text = result.reply;
         streamedMessage.chips = result.chips || [];
+        streamedMessage.sources = result.sources || [];
         paint(null);
       } else {
         // The app's last beat before a whole answer appears: Received, Thinking, Preparing,
@@ -466,12 +467,12 @@
         // Add, then draw. store.add() only stores - it does not render - so the reply went
         // into the thread and nothing put it on screen, and the last thing painted was the
         // activity bubble, which is why it sat there over an answer that had already arrived.
-        store.add({ text: result.reply, mine: false, chips: result.chips || [] });
+        store.add({ text: result.reply, mine: false, chips: result.chips || [], sources: result.sources || [] });
         paint(null);
       }
 
       void window.SankalpVibeCloudChat
-        ?.appendMessage?.(result.conversationId, 'assistant', result.reply)
+        ?.appendMessage?.(result.conversationId, 'assistant', result.reply, result.sources || [])
         .catch(error => console.warn('Sankalp chat save failed:', error));
     } catch (error) {
       if (error?.name === 'AbortError') {
