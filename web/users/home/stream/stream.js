@@ -49,5 +49,26 @@
     return row;
   }
 
-  window.SankalpVibeStream = { bubble, labels: ACTIVITY_LABELS };
+  // A tool's own status line, from its own file under stream/tools/.
+  function labelFor(status) {
+    const tools = window.SankalpVibeStreamTools || {};
+    const stage = String(status?.stage || '');
+
+    if (stage === 'searching') {
+      return 'Searching the web…';
+    }
+
+    if (stage === 'reading') {
+      return `Reading ${status?.site || 'the page'}…`;
+    }
+
+    if (stage === 'working') {
+      const tool = tools[String(status?.detail || '')];
+      return tool?.label || 'Working…';
+    }
+
+    return ACTIVITY_LABELS[stage] || ACTIVITY_LABELS.thinking;
+  }
+
+  window.SankalpVibeStream = { bubble, labels: ACTIVITY_LABELS, labelFor };
 })();

@@ -337,15 +337,10 @@
               if (activeTurnId !== turnId) {
                 return;
               }
-              const stage = String(status?.stage || '');
-              const label = stage === 'searching'
-                ? 'Searching the web\u2026'
-                : stage === 'reading'
-                  ? `Reading ${status?.site || 'the page'}\u2026`
-                  : stage === 'working'
-                    ? 'Working\u2026'
-                    : 'Thinking\u2026';
-              setActivity({ label, icon: String(status?.icon || '') });
+              setActivity({
+                label: window.SankalpVibeStream?.labelFor?.(status) || 'Thinking\u2026',
+                icon: String(status?.icon || '')
+              });
             },
             onDelta: (chunk, full) => {
               if (activeTurnId !== turnId) {
