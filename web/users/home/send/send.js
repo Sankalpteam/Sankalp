@@ -456,6 +456,7 @@
         streamedMessage.text = result.reply;
         streamedMessage.chips = result.chips || [];
         streamedMessage.sources = result.sources || [];
+        store.save?.();
         paint(null);
       } else {
         // The app's last beat before a whole answer appears: Received, Thinking, Preparing,

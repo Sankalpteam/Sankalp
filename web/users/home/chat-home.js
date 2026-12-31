@@ -9,11 +9,11 @@
     // to send. It goes first, because the others call it.
     'home/message/chat-api.js?v=20261115a',
     'home/message/cloud-chat.js?v=20261231a',
-    'home/message/chat-store.js?v=20261231a',
+    'home/message/chat-store.js?v=20261231c',
     // The in-flight record. It has to load with the store, before anything can send.
     'home/message/inflight.js?v=20261026a',
-    'home/message/message.js?v=20261231b',
-    'home/send/send.js?v=20261231a',
+    'home/message/message.js?v=20261231c',
+    'home/send/send.js?v=20261231c',
     // Share chat and rename chat: the two actions the app has and the web did not.
     'home/message/chat-actions.js?v=20261128a',
     'home/voice/voice.js?v=20261019f',

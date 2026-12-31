@@ -143,6 +143,9 @@
     add,
     remove,
     clear,
+    // A message changed after it was added (the sources arrive with the final event), so the
+    // cached copy has to be written again or a reload loses the change.
+    save: cache,
     ensureConversationId,
     getMessages: () => messages,
     getConversationId: () => conversationId,
