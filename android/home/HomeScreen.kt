@@ -45,7 +45,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -129,7 +128,6 @@ import com.indoone.menu.AppBottomNav
 import com.indoone.menu.AppTab
 import com.indoone.menu.AppTopBar
 import com.indoone.menu.IndooneTopBarLogo
-import com.indoone.menu.data.UserDataRepository
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
@@ -607,17 +605,6 @@ private fun ChatActivityState.label(): String = when (this) {
     ChatActivityState.PREPARING -> "Preparing your answer…"
 }
 
-// The welcome greets by the hour, the way the web's welcome does.
-private fun greetingLine(): String {
-    val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
-
-    return when {
-        hour < 12 -> "Good morning"
-        hour < 17 -> "Good afternoon"
-        else -> "Good evening"
-    }
-}
-
 // The web shows a time for today's conversation and a date for an older one.
 private fun chatWhenLabel(updatedAtMillis: Long): String {
     if (updatedAtMillis <= 0L) {
@@ -692,35 +679,6 @@ private fun RecentChatRow(
 }
 
 @Composable
-private fun RowScope.QuickPromptChip(
-    label: String,
-    onClick: () -> Unit,
-) {
-    Surface(
-        modifier = Modifier
-            .weight(1f)
-            .clickable(onClick = onClick),
-        // Filled, not outlined: an outline reads as a secondary button, and on
-        // an empty screen these are the first thing to press.
-        shape = RoundedCornerShape(16.dp),
-        color = Color(0xFFF0E7FF),
-        border = BorderStroke(1.dp, Color(0xFFE0D1FA)),
-    ) {
-        Box(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                label,
-                color = Color(0xFF2A2A2A),
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-            )
-        }
-    }
-}
-
-@Composable
 fun HomeScreen(
     onMenuClick: () -> Unit,
     onLobbyClick: () -> Unit,
@@ -735,7 +693,6 @@ fun HomeScreen(
     val context = LocalContext.current
     val userKey = remember { FirebaseAuth.getInstance().currentUser?.uid?.takeIf { it.isNotBlank() } ?: "" }
     val cloudChatRepository = remember { CloudChatRepository() }
-    val userDataRepository = remember { UserDataRepository() }
 
     var input by remember { mutableStateOf("") }
     var messages by remember(userKey, startNewChat) { mutableStateOf(emptyList<ChatMessage>()) }
@@ -805,8 +762,6 @@ fun HomeScreen(
     var voiceInputBase by remember { mutableStateOf("") }
     var voiceError by remember { mutableStateOf<String?>(null) }
     var isLoadingHistory by remember { mutableStateOf(!startNewChat) }
-    var welcomeMessageIndex by remember { mutableStateOf(0) }
-    var welcomeName by remember { mutableStateOf("") }
     var recentChats by remember { mutableStateOf(emptyList<CloudChatConversation>()) }
     val scope = rememberCoroutineScope()
     val chatListState = rememberLazyListState()
@@ -890,16 +845,6 @@ fun HomeScreen(
         engine.stop()
         speakingText = text
         engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "indoone-reply")
-    }
-
-    LaunchedEffect(messages.isEmpty()) {
-        if (messages.isEmpty()) {
-            welcomeMessageIndex = 0
-            while (true) {
-                kotlinx.coroutines.delay(2000)
-                welcomeMessageIndex = 1 - welcomeMessageIndex
-            }
-        }
     }
 
     // A text-only turn is sent by SendTurnWorker, so nothing here waits on the network.
@@ -992,19 +937,13 @@ fun HomeScreen(
         }
     }
 
-    // The greeting's name and the "pick up where you left off" rows. Both come
-    // from the account - the profile in users/<uid>/profile, and the same
-    // conversations Chat History lists - which is where the web reads them too.
+    // The "pick up where you left off" rows: the same conversations Chat History
+    // lists, which is where the web reads them too.
     LaunchedEffect(userKey) {
         if (userKey.isBlank()) {
-            welcomeName = ""
             recentChats = emptyList()
             return@LaunchedEffect
         }
-
-        welcomeName = runCatching {
-            (userDataRepository.readProfile()["name"] as? String)?.trim().orEmpty()
-        }.getOrDefault("")
 
         recentChats = runCatching {
             cloudChatRepository.loadConversations(limit = 3)
@@ -1827,103 +1766,6 @@ fun HomeScreen(
                                 .padding(top = 26.dp, bottom = 8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
-                            // The greeting. It used to say a flat "Sankalp";
-                            // it now greets you by name and by the hour, the
-                            // same way the web's welcome does.
-                            Row(
-                                modifier = Modifier.padding(top = 12.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(
-                                    if (welcomeName.isBlank()) greetingLine() else "${greetingLine()},",
-                                    color = Color(0xFF352742),
-                                    fontSize = 19.sp,
-                                    fontWeight = FontWeight.ExtraBold,
-                                )
-                                if (welcomeName.isNotBlank()) {
-                                    Text(
-                                        " $welcomeName",
-                                        color = Color(0xFF2A2A2A),
-                                        fontSize = 19.sp,
-                                        fontWeight = FontWeight.ExtraBold,
-                                    )
-                                }
-                                Text(
-                                    " 👋",
-                                    color = Color(0xFF352742),
-                                    fontSize = 19.sp,
-                                    fontWeight = FontWeight.ExtraBold,
-                                )
-                            }
-                            Text(
-                                "Your Personal AI Assistant",
-                                modifier = Modifier.padding(top = 4.dp),
-                                color = Color(0xFF81758D),
-                                fontSize = 12.sp,
-                            )
-                            // The panel carries the purple, with a 3dp accent
-                            // down its left edge - the same panel the web draws.
-                            Surface(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(top = 16.dp),
-                                shape = RoundedCornerShape(20.dp),
-                                color = Color(0xFFF1EFF6),
-                                border = BorderStroke(1.dp, Color(0xFFE2D5F8)),
-                            ) {
-                                Row(Modifier.height(IntrinsicSize.Min)) {
-                                    Box(
-                                        Modifier
-                                            .width(3.dp)
-                                            .fillMaxHeight()
-                                            .background(
-                                                androidx.compose.ui.graphics.Brush.linearGradient(
-                                                    listOf(
-                                                        Color(0xFF2A2A2A),
-                                                        Color(0xFFB78BFF),
-                                                    ),
-                                                ),
-                                            ),
-                                    )
-                                    Column(Modifier.padding(horizontal = 18.dp, vertical = 15.dp)) {
-                                        Text(
-                                            "What shall we do?",
-                                            color = Color(0xFF352742),
-                                            fontSize = 16.sp,
-                                            fontWeight = FontWeight.SemiBold,
-                                        )
-                                        Text(
-                                            if (welcomeMessageIndex == 0) {
-                                                "I can read a screenshot, plan a trip, draft a message or explain something dense."
-                                            } else {
-                                                "Ask me anything."
-                                            },
-                                            modifier = Modifier.padding(top = 3.dp),
-                                            color = Color(0xFF6F6578),
-                                            fontSize = 13.sp,
-                                        )
-                                    }
-                                }
-                            }
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(top = 14.dp),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                QuickPromptChip("Explain this") { input = "Explain this" }
-                                QuickPromptChip("Create image") { input = "Create image" }
-                            }
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(top = 8.dp),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                QuickPromptChip("Help me plan") { input = "Help me plan" }
-                                QuickPromptChip("More…") { input = "Tell me more" }
-                            }
-
                             // Pick up where you left off.
                             if (recentChats.isNotEmpty()) {
                                 Text(
