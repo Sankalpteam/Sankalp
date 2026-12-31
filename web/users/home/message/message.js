@@ -730,6 +730,14 @@
         body.appendChild(text);
       });
 
+      // The sources belong to this answer, so they sit inside its bubble at the end: outside,
+      // under the action buttons, they read as if they belonged to the whole conversation.
+      const sources = sourcesBlock(message.sources);
+
+      if (sources) {
+        body.appendChild(sources);
+      }
+
       column.appendChild(body);
     }
 
@@ -737,12 +745,6 @@
 
     if (actions) {
       column.appendChild(actions);
-    }
-
-    const sources = sourcesBlock(message.sources);
-
-    if (sources) {
-      column.appendChild(sources);
     }
 
     const chips = chipsRow(message.chips);

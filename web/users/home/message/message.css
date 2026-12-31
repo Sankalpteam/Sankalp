@@ -392,6 +392,10 @@
 }
 
 /* The folded sources row: a few site icons and the count. Tapping opens the links. */
+.chat-sources {
+  margin-top: 10px;
+}
+
 .chat-sources-toggle {
   display: inline-flex;
   align-items: center;
