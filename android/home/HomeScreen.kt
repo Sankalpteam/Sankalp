@@ -1609,7 +1609,10 @@ fun HomeScreen(
         }
         isTranscribing = true
         scope.launch {
-            runCatching { ChatApi.transcribeAudio(clip, "audio/mp4") }
+            // On the IO dispatcher: the auth token is fetched with Tasks.await, which throws on
+            // the main thread and used to surface as "Could not refresh your Sankalp authentication
+            // session" right after signing in.
+            runCatching { withContext(Dispatchers.IO) { ChatApi.transcribeAudio(clip, "audio/mp4") } }
                 .onSuccess { spoken -> input = appendVoiceTranscript(voiceInputBase, spoken) }
                 .onFailure { voiceError = it.message ?: "Voice input failed. Please try again." }
             isTranscribing = false
@@ -1660,7 +1663,7 @@ fun HomeScreen(
             Toast.makeText(context, "Send a message first", Toast.LENGTH_SHORT).show()
         } else {
             scope.launch {
-                runCatching { ChatApi.shareThread(thread) }
+                runCatching { withContext(Dispatchers.IO) { ChatApi.shareThread(thread) } }
                     .onSuccess { url ->
                         // The share sheet, not the clipboard: a link is meant to be sent, and
                         // pasting it into an app by hand is the step this was supposed to save.
@@ -1736,7 +1739,7 @@ fun HomeScreen(
                                 if (thread.isNullOrBlank() || title.isBlank()) return@TextButton
 
                                 scope.launch {
-                                    runCatching { ChatApi.renameThread(thread, title) }
+                                    runCatching { withContext(Dispatchers.IO) { ChatApi.renameThread(thread, title) } }
                                         .onFailure {
                                             Toast.makeText(context, "Could not rename this chat", Toast.LENGTH_SHORT).show()
                                         }
@@ -2118,7 +2121,7 @@ fun HomeScreen(
                                             send(body)
                                         } else {
                                             scope.launch {
-                                                val url = runCatching { ChatApi.shareThread(thread) }.getOrNull()
+                                                val url = runCatching { withContext(Dispatchers.IO) { ChatApi.shareThread(thread) } }.getOrNull()
                                                 send(if (url.isNullOrBlank()) body else "$body\n\n$url")
                                             }
                                         }
