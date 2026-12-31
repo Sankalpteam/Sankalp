@@ -4,6 +4,7 @@ import android.util.Base64
 import com.google.android.gms.tasks.Tasks
 import com.google.firebase.auth.FirebaseAuth
 import com.indoone.BuildConfig
+import com.indoone.home.stream.StreamStatus
 import org.json.JSONArray
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -33,18 +34,6 @@ data class ChatResponse(
 
 // One page a research answer came from.
 data class ChatSource(val title: String, val url: String)
-
-// What the server says it is doing right now, sent on the stream itself: a search, a page it
-// is reading, a tool it is running. The web shows these as the activity label, with the site
-// being read beside it, and this is the same pair.
-data class ChatStatus(val label: String, val icon: String = "")
-
-internal fun chatStatusLabel(stage: String, site: String): String = when (stage) {
-    "searching" -> "Searching the web…"
-    "reading" -> "Reading ${site.ifBlank { "the page" }}…"
-    "working" -> "Working…"
-    else -> "Thinking…"
-}
 
 // The pages a research answer used. They are no longer glued onto the end of the reply as
 // text: the reply keeps its own words and the sources are drawn as their own folded row
@@ -440,7 +429,7 @@ private const val MAX_AUDIO_BYTES = 8 * 1024 * 1024
         message: String,
         conversationId: String?,
         onMeta: suspend (String) -> Unit = {},
-        onStatus: suspend (ChatStatus) -> Unit = {},
+        onStatus: suspend (StreamStatus) -> Unit = {},
         onDelta: suspend (String) -> Unit = {},
     ): ChatResponse {
         val token = requireAuthToken()
@@ -488,12 +477,14 @@ private const val MAX_AUDIO_BYTES = 8 * 1024 * 1024
                                 }
                             }
 
+                            // What the server is doing right now. The event is handed on as it
+                            // came; the wording and the per-tool labels live in home/stream,
+                            // the same place the web keeps them.
                             "status" -> {
-                                val status = ChatStatus(
-                                    label = chatStatusLabel(
-                                        stage = event.optString("stage"),
-                                        site = event.optString("site"),
-                                    ),
+                                val status = StreamStatus(
+                                    stage = event.optString("stage"),
+                                    site = event.optString("site"),
+                                    detail = event.optString("detail"),
                                     icon = event.optString("icon"),
                                 )
                                 withContext(Dispatchers.Main) { onStatus(status) }
