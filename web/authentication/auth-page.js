@@ -249,26 +249,68 @@
     `;
   }
 
-  function showLogin(step = 'identifier') {
-    const feature = window.SankalpVibeLoginFeature;
+  // The account is one account across the Indo Workspace apps, so this page has no fields:
+  // a tick for the terms and one button that opens Indo Account in the same tab.
+  const INDO_ACCOUNT = 'https://indoaccount.indoworkspace.in/frontend';
+  const RETURN_TO = 'https://sankalp.indoworkspace.in/';
+  const APP_ID = 'SANKALPA';
 
-    if (!renderScreen('login', feature?.html?.() || fallbackLoginHtml())) {
-      return;
-    }
+  function indoAccountHtml(kind) {
+    const signIn = kind === 'login';
 
-    feature?.bind?.(root());
-    feature?.showStep?.(step, root());
+    return `
+      <div class="auth-copy">
+        <h1>${signIn ? 'Sign in to Sankalp' : 'Create your Sankalp account'}</h1>
+        <p>${signIn
+          ? 'You sign in with your Indo Account, the same account for every Indo Workspace app.'
+          : 'Your account is made once, with Indo Account, and works in every Indo Workspace app.'}</p>
+      </div>
+      <label class="auth-terms">
+        <input type="checkbox" id="indoTermsTick" />
+        <span>I agree to the
+          <a href="/terms" target="_blank" rel="noopener">Terms of use</a> and the
+          <a href="/privacy" target="_blank" rel="noopener">Privacy policy</a>.</span>
+      </label>
+      <button type="button" class="auth-action-button" id="indoAccountButton" disabled>
+        ${signIn ? 'Sign in with Indo Account' : 'Create my Indo Account'}
+      </button>
+    `;
   }
 
-  function showSignup(step = 'details') {
-    const feature = window.SankalpVibeSignupFeature;
+  function bindIndoAccount(kind) {
+    const scope = root();
+    const tick = scope?.querySelector('#indoTermsTick');
+    const button = scope?.querySelector('#indoAccountButton');
 
-    if (!renderScreen('signup', feature?.html?.() || fallbackSignupHtml())) {
+    if (!tick || !button) {
       return;
     }
 
-    feature?.bind?.(root());
-    feature?.showStep?.(step, root());
+    tick.addEventListener('change', () => {
+      button.disabled = !tick.checked;
+    });
+
+    button.addEventListener('click', () => {
+      const page = kind === 'login' ? 'login' : 'signup';
+      const next = encodeURIComponent(RETURN_TO);
+      window.location.href = `${INDO_ACCOUNT}/${page}/?next=${next}&app=${APP_ID}`;
+    });
+  }
+
+  function showLogin() {
+    if (!renderScreen('login', indoAccountHtml('login'))) {
+      return;
+    }
+
+    bindIndoAccount('login');
+  }
+
+  function showSignup() {
+    if (!renderScreen('signup', indoAccountHtml('signup'))) {
+      return;
+    }
+
+    bindIndoAccount('signup');
   }
 
   function fallbackLoginHtml() {

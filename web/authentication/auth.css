@@ -642,3 +642,17 @@
   font-weight: 600;
   text-decoration: underline;
 }
+
+/* The terms tick above the Indo Account button. */
+.auth-terms {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 14px 0 12px;
+}
+
+.auth-terms input {
+  margin-top: 2px;
+}
