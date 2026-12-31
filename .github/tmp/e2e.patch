@@ -1,0 +1,76 @@
+diff --git a/android/home/HomeScreen.kt b/android/home/HomeScreen.kt
+index e8fdb50..bdcaf7f 100644
+--- a/android/home/HomeScreen.kt
++++ b/android/home/HomeScreen.kt
+@@ -1183,6 +1183,19 @@ fun HomeScreen(
+                     chatActivityState = ChatActivityState.IDLE
+                     isSending = false
+ 
++                    // The question is saved with its answer. It used to be written only on
++                    // the attachment and worker paths, so a reload after a normal streamed
++                    // turn showed the answer with no question above it.
++                    runCatching {
++                        withContext(Dispatchers.IO) {
++                            cloudChatRepository.appendMessage(
++                                conversationId = response.conversationId,
++                                role = "user",
++                                content = persistedUserContent,
++                            )
++                        }
++                    }
++
+                     runCatching {
+                         withContext(Dispatchers.IO) {
+                             cloudChatRepository.appendMessage(
+@@ -1197,6 +1210,11 @@ fun HomeScreen(
+                     return@launch
+                 }
+ 
++                // The stream failed before its final event, so the worker owns the turn
++                // now. A status from the dead stream must go, or its last label stays over
++                // the worker's progress and the finished reply.
++                liveStatus = null
++
+                 // A partial bubble is removed before the worker takes over, so the
+                 // fallback cannot leave half an answer above the real one.
+                 if (streamedIndex >= 0 && streamedIndex < messages.size) {
+diff --git a/web/users/index.html b/web/users/index.html
+index e8fc67c..2f642da 100644
+--- a/web/users/index.html
++++ b/web/users/index.html
+@@ -970,7 +970,7 @@
+   <script src="authentication/secure-session.js?v=20261227c"></script>
+   <script src="shared/persistence.js?v=20261227c"></script>
+ 
+-  <script src="menu/script.js?v=20261227c"></script>
++  <script src="menu/script.js?v=20261231a"></script>
+   <script src="lobby/accounts/search/script.js?v=20261227c"></script>
+   <script src="lobby/accounts/accounts/edit/script.js?v=20261227c"></script>
+   <script src="lobby/accounts/accounts/edit/edit.js?v=20261227c"></script>
+diff --git a/web/users/menu/chat-history/script.js b/web/users/menu/chat-history/script.js
+index 5cc1a46..42650e8 100644
+--- a/web/users/menu/chat-history/script.js
++++ b/web/users/menu/chat-history/script.js
+@@ -69,7 +69,8 @@ window.initMenuChatHistory = function () {
+         window.SankalpVibeChatStore?.replace?.(
+           conversation.messages.map(item => ({
+             text: item.content,
+-            mine: item.role === 'user'
++            mine: item.role === 'user',
++            sources: Array.isArray(item.sources) ? item.sources : []
+           }))
+         );
+       }
+diff --git a/web/users/menu/script.js b/web/users/menu/script.js
+index 0480f41..4960f85 100644
+--- a/web/users/menu/script.js
++++ b/web/users/menu/script.js
+@@ -14,7 +14,7 @@
+   // plugins page went on showing a provider that had been removed weeks earlier.
+   // Bumped whenever a menu feature's own script or stylesheet changes: the browser keeps the
+   // old copy otherwise, and a fix can be deployed and still not be the code the page runs.
+-  const ASSET_VERSION = '20261227c';
++  const ASSET_VERSION = '20261231a';
+   let suppressNextUnderlyingClick = false;
+ 
+   const featureInitializers = {
