@@ -389,7 +389,6 @@ fun PluginsMenuScreen(
                     fontWeight = FontWeight.Bold,
                 )
             }
-            }
 
             // Three providers, in this order, on both clients: Zoho Mail, GitHub, Gmail.
             // Gmail's routes exist on the backend now - auth-config, status, probe, disconnect

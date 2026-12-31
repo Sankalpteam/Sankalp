@@ -309,6 +309,7 @@ fun ChatHistoryMenuScreen(
         }
     }
 }
+}
 
 // A tile of the two-column grid, as the web draws it: the title and its meta line, then an
 // Open and a Delete button under them.
