@@ -12,7 +12,8 @@
     'home/message/chat-store.js?v=20261231c',
     // The in-flight record. It has to load with the store, before anything can send.
     'home/message/inflight.js?v=20261026a',
-    'home/message/message.js?v=20261231g',
+    'home/stream/stream.js?v=20261231h',
+    'home/message/message.js?v=20261231h',
     'home/send/send.js?v=20261231c',
     // Share chat and rename chat: the two actions the app has and the web did not.
     'home/message/chat-actions.js?v=20261128a',

@@ -790,44 +790,10 @@
     return row;
   }
 
+  // The live status bubble lives in its own folder (home/stream). One line here keeps the
+  // message renderer from owning the status line as well.
   function activityBubble(state) {
-    const row = document.createElement('div');
-    row.className = 'chat-row theirs';
-
-    const column = document.createElement('div');
-    column.className = 'chat-column';
-
-    const body = document.createElement('div');
-    body.className = 'chat-bubble chat-activity';
-
-    const spinner = document.createElement('span');
-    spinner.className = 'chat-spinner';
-
-    // A live status from the server: { label, icon }. The icon is the site being read, so the
-    // person sees which page the answer is coming from.
-    const live = state && typeof state === 'object' ? state : null;
-
-    if (live && live.icon) {
-      const icon = document.createElement('img');
-      icon.className = 'chat-activity-icon';
-      icon.src = live.icon;
-      icon.alt = '';
-      icon.width = 16;
-      icon.height = 16;
-      icon.addEventListener('error', () => icon.remove());
-      body.appendChild(icon);
-    }
-
-    const label = document.createElement('span');
-    label.textContent = live
-      ? (live.label || ACTIVITY_LABELS.thinking)
-      : (ACTIVITY_LABELS[state] || ACTIVITY_LABELS.thinking);
-
-    body.appendChild(spinner);
-    body.appendChild(label);
-    column.appendChild(body);
-    row.appendChild(column);
-    return row;
+    return window.SankalpVibeStream.bubble(state);
   }
 
   function render(list, messages, activity) {
