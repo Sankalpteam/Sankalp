@@ -104,6 +104,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -133,6 +134,8 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.workDataOf
 import com.indoone.home.message.ActionChip
+import com.indoone.home.message.ChatSource
+import com.indoone.home.message.parseSourcesJson
 import com.indoone.home.message.parseActionChips
 import org.json.JSONArray
 import com.indoone.home.message.ChatApi
@@ -578,6 +581,10 @@ private data class ChatMessage(
     // Follow-ups the backend offered with this reply: Confirm/Cancel for a held write, or
     // the obvious next step after a list. Empty for most answers.
     val chips: List<ActionChip> = emptyList(),
+    // The pages a research answer came from. They are drawn as the folded row inside the
+    // answer card, the way the web draws them - never glued onto the end of the reply as
+    // plain text, which is what this used to do.
+    val sources: List<ChatSource> = emptyList(),
     // What the list is keyed by.
     //
     // Without a key, Compose identifies an item by its position, so removing the partial reply
@@ -724,7 +731,11 @@ fun HomeScreen(
     // Rather than keep guessing which path wins, the thread itself refuses to hold the same
     // answer twice in a row. Two identical answers, one under the other, are never something a
     // person should see: if the last message is that same answer, this replaces it.
-    fun addReply(text: String, chips: List<ActionChip> = emptyList()) {
+    fun addReply(
+        text: String,
+        chips: List<ActionChip> = emptyList(),
+        sources: List<ChatSource> = emptyList(),
+    ) {
         if (text.isBlank()) {
             return
         }
@@ -734,11 +745,12 @@ fun HomeScreen(
         if (last != null && !last.fromUser && last.text == text) {
             messages = messages.dropLast(1) + last.copy(
                 chips = if (chips.isEmpty()) last.chips else chips,
+                sources = if (sources.isEmpty()) last.sources else sources,
             )
             return
         }
 
-        messages = messages + ChatMessage(text, false, chips = chips)
+        messages = messages + ChatMessage(text, false, chips = chips, sources = sources)
     }
 
 
@@ -901,7 +913,7 @@ fun HomeScreen(
                             runCatching { JSONArray(raw) }.getOrNull()
                         }
                     )
-                    addReply(reply, restoredChips)
+                    addReply(reply, restoredChips, parseSourcesJson(turn.sources))
 
                     // The answer is on screen, so the activity row has done its job and goes
                     // now - not after the save below. That save is a network call, and the
@@ -915,6 +927,7 @@ fun HomeScreen(
                                 conversationId = turn.conversationId,
                                 role = "assistant",
                                 content = reply,
+                                sources = parseSourcesJson(turn.sources),
                             )
                         }
                     }
@@ -1019,7 +1032,7 @@ fun HomeScreen(
         }.onSuccess { chat ->
             conversationId = chat?.id
             messages = chat?.messages?.map {
-                ChatMessage(it.content, it.role == "user")
+                ChatMessage(it.content, it.role == "user", sources = it.sources)
             }.orEmpty()
         }.onFailure {
             conversationId = null
@@ -1040,7 +1053,7 @@ fun HomeScreen(
                 .onSuccess { chat ->
                     conversationId = chat?.id
                     messages = chat?.messages?.map {
-                        ChatMessage(it.content, it.role == "user")
+                        ChatMessage(it.content, it.role == "user", sources = it.sources)
                     }.orEmpty()
                 }
                 .onFailure {
@@ -1134,12 +1147,13 @@ fun HomeScreen(
                     conversationId = response.conversationId
 
                     if (streamedIndex < 0) {
-                        addReply(response.reply, response.actionChips)
+                        addReply(response.reply, response.actionChips, response.sources)
                     } else {
                         val updated = messages.toMutableList()
                         updated[streamedIndex] = updated[streamedIndex].copy(
                             text = response.reply,
                             chips = response.actionChips,
+                            sources = response.sources,
                         )
                         messages = updated
                     }
@@ -1155,6 +1169,7 @@ fun HomeScreen(
                                 conversationId = response.conversationId,
                                 role = "assistant",
                                 content = response.reply,
+                                sources = response.sources,
                             )
                         }
                     }
@@ -1280,6 +1295,7 @@ fun HomeScreen(
                     response.reply.ifBlank { "Sankalp returned an empty answer." },
                     false,
                     chips = response.actionChips,
+                    sources = response.sources,
                 )
                 chatActivityState = ChatActivityState.IDLE
 
@@ -1310,6 +1326,7 @@ fun HomeScreen(
                                 conversationId = response.conversationId,
                                 role = "assistant",
                                 content = response.reply,
+                                sources = response.sources,
                             )
                         }
                     }
@@ -1903,6 +1920,12 @@ fun HomeScreen(
                                                     )
                                                 }
                                             }
+                                        }
+                                        if (message.sources.isNotEmpty()) {
+                                            SourcesBlock(
+                                                sources = message.sources,
+                                                onOpenInApp = onOpenInAppBrowser,
+                                            )
                                         }
                                     }
                                 }
@@ -2659,6 +2682,133 @@ private fun MarkdownLink(
             color = Color(0xFF2A2A2A),
             fontSize = 16.sp,
         )
+    }
+}
+
+// The pages a research answer came from, folded into one row the way the web folds them: a
+// few site icons and the count, and the titles and links open on a tap. The row sits inside
+// the answer card, above the action buttons, because the sources belong to that answer.
+@Composable
+private fun SourcesBlock(
+    sources: List<ChatSource>,
+    onOpenInApp: ((String) -> Unit)? = null,
+) {
+    val usable = remember(sources) { sources.filter { it.url.isNotBlank() } }
+    var open by remember(sources) { mutableStateOf(false) }
+
+    if (usable.isEmpty()) {
+        return
+    }
+
+    Column(Modifier.padding(top = 10.dp)) {
+        Surface(
+            modifier = Modifier.clickable(
+                onClickLabel = if (open) "Hide sources" else "Show sources",
+            ) { open = !open },
+            shape = RoundedCornerShape(999.dp),
+            color = Color.White,
+            border = BorderStroke(1.dp, Color(0xFFE6E2EE)),
+        ) {
+            Row(
+                modifier = Modifier.padding(start = 6.dp, end = 10.dp, top = 4.dp, bottom = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    usable.take(4).forEach { source -> SourceFavicon(hostOf(source.url)) }
+                }
+                Text(
+                    if (usable.size == 1) "1 source" else "${usable.size} sources",
+                    color = Color(0xFF2A2A2A),
+                    fontSize = 12.sp,
+                )
+            }
+        }
+
+        if (open) {
+            usable.forEachIndexed { index, source ->
+                Text(
+                    source.title.ifBlank { source.url },
+                    modifier = Modifier.padding(top = if (index == 0) 8.dp else 10.dp, bottom = 4.dp),
+                    color = Color(0xFF4A4459),
+                    fontSize = 13.sp,
+                    lineHeight = 18.sp,
+                )
+                ReplyLinkRow(url = source.url, onOpenInApp = onOpenInApp)
+            }
+        }
+    }
+}
+
+private fun hostOf(url: String): String =
+    runCatching { java.net.URI(url).host }.getOrNull()
+        ?.removePrefix("www.")
+        ?: url
+
+// The site's own icon, as the web's sources row shows it: the Google favicon service, the
+// same one the web asks. A fetch that fails falls back to the site's first letter, so the
+// row is never empty while the icon loads.
+private val faviconCache = mutableMapOf<String, ImageBitmap?>()
+
+@Composable
+private fun SourceFavicon(host: String) {
+    var bitmap by remember(host) { mutableStateOf(faviconCache[host]) }
+
+    LaunchedEffect(host) {
+        if (faviconCache.containsKey(host)) {
+            bitmap = faviconCache[host]
+            return@LaunchedEffect
+        }
+
+        val loaded = runCatching { withContext(Dispatchers.IO) { fetchFavicon(host) } }.getOrNull()
+        faviconCache[host] = loaded
+        bitmap = loaded
+    }
+
+    val image = bitmap
+
+    if (image != null) {
+        Image(
+            bitmap = image,
+            contentDescription = null,
+            modifier = Modifier.size(16.dp).clip(RoundedCornerShape(4.dp)),
+            contentScale = ContentScale.Fit,
+        )
+    } else {
+        Box(
+            modifier = Modifier
+                .size(16.dp)
+                .clip(RoundedCornerShape(4.dp))
+                .background(Color(0xFFE9E5F2)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                host.take(1).uppercase(),
+                color = Color(0xFF5C5566),
+                fontSize = 9.sp,
+                fontWeight = FontWeight.Bold,
+            )
+        }
+    }
+}
+
+private fun fetchFavicon(host: String): ImageBitmap? {
+    val address = "https://www.google.com/s2/favicons?domain=" +
+        java.net.URLEncoder.encode(host, "UTF-8") + "&sz=64"
+    val connection = (java.net.URL(address).openConnection() as java.net.HttpURLConnection).apply {
+        connectTimeout = 5000
+        readTimeout = 5000
+    }
+
+    return try {
+        connection.inputStream.use { stream -> BitmapFactory.decodeStream(stream)?.asImageBitmap() }
+    } catch (error: Exception) {
+        null
+    } finally {
+        connection.disconnect()
     }
 }
 

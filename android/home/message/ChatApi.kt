@@ -34,25 +34,31 @@ data class ChatResponse(
 // One page a research answer came from.
 data class ChatSource(val title: String, val url: String)
 
-// The backend returns the pages a research answer used, and this client ignored them: the
-// answer arrived as a claim with no evidence while the same answer in the browser carried its
-// sources. They are appended to the reply text rather than given a new component, because the
-// app already draws a URL in a reply as a link row with a copy button - the same control the
-// sources need, in the place the reader is already looking.
-internal fun withSources(reply: String, sources: List<ChatSource>): String {
-    val usable = sources.filter { it.url.isNotBlank() && !reply.contains(it.url) }
+// The pages a research answer used. They are no longer glued onto the end of the reply as
+// text: the reply keeps its own words and the sources are drawn as their own folded row
+// inside the answer card, the way the web draws them.
 
-    if (usable.isEmpty()) {
-        return reply
+// For the pending-turn store, which keeps the sources as the JSON the backend sent.
+internal fun sourcesToJson(sources: List<ChatSource>): String? {
+    if (sources.isEmpty()) {
+        return null
     }
 
-    val label = if (usable.size == 1) "Source:" else "Sources:"
-    val lines = usable.joinToString("\n") { source ->
-        val title = source.title.ifBlank { source.url }
-        "$title\n${source.url}"
+    val array = JSONArray()
+
+    sources.forEach { source ->
+        array.put(JSONObject().put("title", source.title).put("url", source.url))
     }
 
-    return reply.trimEnd() + "\n\n" + label + "\n" + lines
+    return array.toString()
+}
+
+internal fun parseSourcesJson(raw: String?): List<ChatSource> {
+    if (raw.isNullOrBlank()) {
+        return emptyList()
+    }
+
+    return parseSources(runCatching { JSONArray(raw) }.getOrNull())
 }
 
 // A malformed entry is skipped rather than failing the whole reply.
@@ -260,7 +266,7 @@ private const val MAX_AUDIO_BYTES = 8 * 1024 * 1024
                     val sources = parseSources(json.optJSONArray("sources"))
                     ChatResponse(
                         returnedConversationId,
-                        withSources(reply, sources),
+                        reply,
                         parseActionChips(json.optJSONArray("action_chips")),
                         sources,
                     )
@@ -484,7 +490,7 @@ private const val MAX_AUDIO_BYTES = 8 * 1024 * 1024
                                 val sources = parseSources(event.optJSONArray("sources"))
                                 final = ChatResponse(
                                     conversationId = conversation,
-                                    reply = withSources(streamed, sources),
+                                    reply = streamed,
                                     actionChips = parseActionChips(event.optJSONArray("action_chips")),
                                     sources = sources,
                                 )

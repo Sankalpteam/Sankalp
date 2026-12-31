@@ -35,6 +35,10 @@ class PendingTurnStore private constructor(context: Context) :
         // string rather than parsed here: this class knows nothing about ActionChip, and a
         // stored string survives a schema change better than a column per field.
         val actionChips: String? = null,
+        // The pages the answer came from, the same way: the backend's JSON, kept so a turn
+        // that settles in the background still has its folded sources row when the screen
+        // picks it up.
+        val sources: String? = null,
     )
 
     override fun onCreate(db: SQLiteDatabase) {
@@ -48,6 +52,7 @@ class PendingTurnStore private constructor(context: Context) :
                 reply TEXT,
                 error TEXT,
                 action_chips TEXT,
+                sources TEXT,
                 created_at INTEGER NOT NULL
             )
             """.trimIndent()
@@ -60,6 +65,12 @@ class PendingTurnStore private constructor(context: Context) :
         // the reader treats null as "no chips" - which is exactly what those turns were.
         if (oldVersion < 2) {
             db.execSQL("ALTER TABLE $TABLE ADD COLUMN action_chips TEXT")
+        }
+
+        // Version 3 adds the sources the answer came from. A row written before this column
+        // existed reads null, which is "no sources" - which is what those turns had.
+        if (oldVersion < 3) {
+            db.execSQL("ALTER TABLE $TABLE ADD COLUMN sources TEXT")
         }
     }
 
@@ -88,7 +99,12 @@ class PendingTurnStore private constructor(context: Context) :
         return turn
     }
 
-    fun markDelivered(id: String, reply: String, actionChipsJson: String? = null) {
+    fun markDelivered(
+        id: String,
+        reply: String,
+        actionChipsJson: String? = null,
+        sourcesJson: String? = null,
+    ) {
         val values = ContentValues().apply {
             put("status", STATUS_DELIVERED)
             put("reply", reply)
@@ -98,6 +114,12 @@ class PendingTurnStore private constructor(context: Context) :
                 putNull("action_chips")
             } else {
                 put("action_chips", actionChipsJson)
+            }
+
+            if (sourcesJson.isNullOrBlank()) {
+                putNull("sources")
+            } else {
+                put("sources", sourcesJson)
             }
         }
         writableDatabase.update(TABLE, values, "id = ?", arrayOf(id))
@@ -141,7 +163,7 @@ class PendingTurnStore private constructor(context: Context) :
         try {
             db.query(
                 TABLE,
-                arrayOf("id", "conversation_id", "text", "status", "reply", "error", "created_at", "action_chips"),
+                arrayOf("id", "conversation_id", "text", "status", "reply", "error", "created_at", "action_chips", "sources"),
                 selection,
                 args,
                 null,
@@ -159,6 +181,7 @@ class PendingTurnStore private constructor(context: Context) :
                         error = if (cursor.isNull(5)) null else cursor.getString(5),
                         createdAt = cursor.getLong(6),
                         actionChips = if (cursor.isNull(7)) null else cursor.getString(7),
+                        sources = if (cursor.isNull(8)) null else cursor.getString(8),
                     )
                 }
             }
@@ -186,7 +209,7 @@ class PendingTurnStore private constructor(context: Context) :
         val turns = mutableListOf<Turn>()
         readableDatabase.query(
             TABLE,
-            arrayOf("id", "conversation_id", "text", "status", "reply", "error", "created_at", "action_chips"),
+            arrayOf("id", "conversation_id", "text", "status", "reply", "error", "created_at", "action_chips", "sources"),
             selection,
             args,
             null,
@@ -204,6 +227,7 @@ class PendingTurnStore private constructor(context: Context) :
                     error = if (cursor.isNull(5)) null else cursor.getString(5),
                     createdAt = cursor.getLong(6),
                     actionChips = if (cursor.isNull(7)) null else cursor.getString(7),
+                    sources = if (cursor.isNull(8)) null else cursor.getString(8),
                 )
             }
         }
@@ -216,7 +240,7 @@ class PendingTurnStore private constructor(context: Context) :
         const val STATUS_DELIVERED = "delivered"
 
         private const val DB_NAME = "indoone_pending_turns.db"
-        private const val DB_VERSION = 2
+        private const val DB_VERSION = 3
         private const val TABLE = "pending_turns"
 
         @Volatile
