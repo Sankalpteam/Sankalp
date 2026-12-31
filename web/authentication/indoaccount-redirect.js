@@ -9,9 +9,14 @@
   const APP = 'SANKALPA';
 
   const path = String(window.location.pathname || '').toLowerCase();
+  const asked = String(new URLSearchParams(window.location.search).get('screen') || '').toLowerCase();
 
   function target() {
     const next = encodeURIComponent(RETURN_TO);
+
+    if (asked === 'forgot-password' || path.includes('forgot')) {
+      return `${INDO_ACCOUNT}/forgot/?next=${next}&app=${APP}`;
+    }
 
     if (path.includes('signup')) {
       return `${INDO_ACCOUNT}/signup/?next=${next}&app=${APP}`;
