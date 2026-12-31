@@ -37,7 +37,7 @@
   }
 
   // The app writes the parent with a merge so it never resets messageCount.
-  async function appendMessage(conversationId, role, content) {
+  async function appendMessage(conversationId, role, content, sources = []) {
     const text = String(content || '').trim();
 
     if (!conversationId || !text) {
@@ -67,8 +67,14 @@
 
     const messageRef = conversation.collection('messages').doc();
     const batch = db.batch();
+    const sourceList = (Array.isArray(sources) ? sources : [])
+      .map(source => ({
+        title: String(source?.title || '').trim(),
+        url: String(source?.url || '').trim()
+      }))
+      .filter(source => source.url);
 
-    batch.set(messageRef, { role, content: text, createdAt: now });
+    batch.set(messageRef, { role, content: text, createdAt: now, sources: sourceList });
     // The count is incremented by the database, not by us.
     //
     // Reading it, adding one and writing it back is a race: the user's turn and the answer to
@@ -112,7 +118,8 @@
       messages: messages.docs
         .map(doc => ({
           role: doc.data()?.role || 'assistant',
-          content: doc.data()?.content || ''
+          content: doc.data()?.content || '',
+          sources: Array.isArray(doc.data()?.sources) ? doc.data().sources : []
         }))
         .filter(item => item.content)
     };

@@ -8,12 +8,12 @@
     // was undefined and both the composer and Vibe threw the moment they tried
     // to send. It goes first, because the others call it.
     'home/message/chat-api.js?v=20261115a',
-    'home/message/cloud-chat.js?v=20261020b',
-    'home/message/chat-store.js?v=20261018b',
+    'home/message/cloud-chat.js?v=20261231a',
+    'home/message/chat-store.js?v=20261231a',
     // The in-flight record. It has to load with the store, before anything can send.
     'home/message/inflight.js?v=20261026a',
     'home/message/message.js?v=20261231a',
-    'home/send/send.js?v=20261128e',
+    'home/send/send.js?v=20261231a',
     // Share chat and rename chat: the two actions the app has and the web did not.
     'home/message/chat-actions.js?v=20261128a',
     'home/voice/voice.js?v=20261019f',
@@ -240,7 +240,8 @@
         window.SankalpVibeChatStore?.replace?.(
           conversation.messages.map(item => ({
             text: item.content,
-            mine: item.role === 'user'
+            mine: item.role === 'user',
+            sources: Array.isArray(item.sources) ? item.sources : []
           }))
         );
       }

@@ -62,7 +62,8 @@
           conversationId = conversation.id;
           messages = conversation.messages.map(item => ({
             text: item.content,
-            mine: item.role === 'user'
+            mine: item.role === 'user',
+            sources: Array.isArray(item.sources) ? item.sources : []
           }));
           cache();
           return;
