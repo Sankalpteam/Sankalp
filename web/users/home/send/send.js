@@ -332,6 +332,21 @@
             conversationId,
             signal: controller.signal,
             onMeta: id => store.setConversationId(id),
+            // What the server is doing right now, from the stream itself: no extra request.
+            onStatus: status => {
+              if (activeTurnId !== turnId) {
+                return;
+              }
+              const stage = String(status?.stage || '');
+              const label = stage === 'searching'
+                ? 'Searching the web\u2026'
+                : stage === 'reading'
+                  ? `Reading ${status?.site || 'the page'}\u2026`
+                  : stage === 'working'
+                    ? 'Working\u2026'
+                    : 'Thinking\u2026';
+              setActivity({ label, icon: String(status?.icon || '') });
+            },
             onDelta: (chunk, full) => {
               if (activeTurnId !== turnId) {
                 return;
