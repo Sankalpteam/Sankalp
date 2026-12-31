@@ -1,5 +1,7 @@
 package com.indoone.menu.memory
 
+import com.indoone.menu.AppBackButton
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -84,12 +86,10 @@ fun MemoryMenuScreen(onBack: () -> Unit) {
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back")
-                }
+                AppBackButton(onClick = onBack)
                 Text(
                     "Memory",
-                    color = Color(0xFF211B29),
+                    color = Color(0xFF17151D),
                     // 21, like every other menu title and like the web's own heading. These
                     // two screens were a point smaller than their siblings, which is the kind
                     // of difference nobody can name and everybody notices.
@@ -102,7 +102,7 @@ fun MemoryMenuScreen(onBack: () -> Unit) {
                     Surface(
                         modifier = Modifier.padding(start = 10.dp),
                         shape = RoundedCornerShape(999.dp),
-                        color = Color(0xFFF0E7FF),
+                        color = Color(0xFFF1EFF6),
                     ) {
                         Text(
                             "${memories.size} saved",
@@ -118,7 +118,7 @@ fun MemoryMenuScreen(onBack: () -> Unit) {
             Surface(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 6.dp),
                 shape = RoundedCornerShape(18.dp),
-                color = Color(0xFFF8F3FF),
+                color = Color(0xFFF1EFF6),
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -127,7 +127,7 @@ fun MemoryMenuScreen(onBack: () -> Unit) {
                     Surface(
                         modifier = Modifier.size(46.dp),
                         shape = RoundedCornerShape(14.dp),
-                        color = Color(0xFFE9E0FF),
+                        color = Color(0xFFF1EFF6),
                     ) {
                         androidx.compose.foundation.layout.Box(
                             modifier = Modifier.fillMaxSize(),
@@ -163,7 +163,7 @@ fun MemoryMenuScreen(onBack: () -> Unit) {
             Surface(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 8.dp),
                 shape = RoundedCornerShape(15.dp),
-                color = Color(0xFFF6F0FF),
+                color = Color(0xFFF1EFF6),
             ) {
                 TextButton(
                     onClick = { showAdd = true },

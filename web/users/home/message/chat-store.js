@@ -62,7 +62,8 @@
           conversationId = conversation.id;
           messages = conversation.messages.map(item => ({
             text: item.content,
-            mine: item.role === 'user'
+            mine: item.role === 'user',
+            sources: Array.isArray(item.sources) ? item.sources : []
           }));
           cache();
           return;
@@ -142,6 +143,9 @@
     add,
     remove,
     clear,
+    // A message changed after it was added (the sources arrive with the final event), so the
+    // cached copy has to be written again or a reload loses the change.
+    save: cache,
     ensureConversationId,
     getMessages: () => messages,
     getConversationId: () => conversationId,

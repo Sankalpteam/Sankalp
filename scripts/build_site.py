@@ -322,6 +322,30 @@ def main() -> None:
         )
         (folder / "index.html").write_text(page, encoding="utf-8")
 
+    # The app's own screens are addresses too (/app/home, /app/lobby, /app/settings,
+    # /app/add-account). Without a file at each one a reload on those addresses got the 404 page
+    # and landed back on the landing page. Each is the same shell with a base href, and the
+    # screen it names opens.
+    # The add-account step addresses too (/app/add-account/qr, /app/add-account/setup-key).
+    screens = ("home", "lobby", "settings", "add-account",
+               "add-account/qr", "add-account/setup-key",
+               # The menu pages are addresses of their own too.
+               "profile", "memory", "plugins", "plugins-custom", "chat-history", "usage",
+               "favorites", "trash", "about", "settings-about", "danger-zone",
+               "danger-zone/delete-account", "logout", "logout/this-device", "account",
+               "update", "change-mobile-number", "change-email", "plugins/zoho_mail")
+    for screen in screens:
+        folder = SITE / "app" / screen
+        folder.mkdir(parents=True, exist_ok=True)
+        page = app_html.replace(
+            "<head>",
+            '<head>\n  <base href="/app/">\n'
+            f'  <script>window.__SANKALP_START_SCREEN = "{screen}";'
+            " window.__SANKALP_KEEP_PATH = true;</script>",
+            1,
+        )
+        (folder / "index.html").write_text(page, encoding="utf-8")
+
     (SITE / "404.html").write_text(NOT_FOUND)
     (SITE / "CNAME").write_text(DOMAIN + "\n")
 

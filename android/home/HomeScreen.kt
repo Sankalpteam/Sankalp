@@ -45,7 +45,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -105,6 +104,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -129,12 +129,17 @@ import com.indoone.menu.AppBottomNav
 import com.indoone.menu.AppTab
 import com.indoone.menu.AppTopBar
 import com.indoone.menu.IndooneTopBarLogo
-import com.indoone.menu.data.UserDataRepository
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.workDataOf
 import com.indoone.home.message.ActionChip
+import com.indoone.home.message.ChatSource
+import com.indoone.home.stream.StreamBubble
+import com.indoone.home.stream.StreamStatus
+import com.indoone.home.stream.fetchImage
+import com.indoone.home.stream.streamStatusLabel
+import com.indoone.home.message.parseSourcesJson
 import com.indoone.home.message.parseActionChips
 import org.json.JSONArray
 import com.indoone.home.message.ChatApi
@@ -580,6 +585,10 @@ private data class ChatMessage(
     // Follow-ups the backend offered with this reply: Confirm/Cancel for a held write, or
     // the obvious next step after a list. Empty for most answers.
     val chips: List<ActionChip> = emptyList(),
+    // The pages a research answer came from. They are drawn as the folded row inside the
+    // answer card, the way the web draws them - never glued onto the end of the reply as
+    // plain text, which is what this used to do.
+    val sources: List<ChatSource> = emptyList(),
     // What the list is keyed by.
     //
     // Without a key, Compose identifies an item by its position, so removing the partial reply
@@ -607,33 +616,28 @@ private fun ChatActivityState.label(): String = when (this) {
     ChatActivityState.PREPARING -> "Preparing your answer…"
 }
 
-// The welcome greets by the hour, the way the web's welcome does.
-private fun greetingLine(): String {
-    val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
-
-    return when {
-        hour < 12 -> "Good morning"
-        hour < 17 -> "Good afternoon"
-        else -> "Good evening"
-    }
-}
-
 // The web shows a time for today's conversation and a date for an older one.
+//
+// Asia/Kolkata, always - the zone the web formats in, so the same conversation reads the same
+// on both. The phone's own zone put a conversation in the wrong day for anyone whose device is
+// set elsewhere.
+private val IST_ZONE: java.util.TimeZone = java.util.TimeZone.getTimeZone("Asia/Kolkata")
+
 private fun chatWhenLabel(updatedAtMillis: Long): String {
     if (updatedAtMillis <= 0L) {
         return ""
     }
 
     val then = java.util.Date(updatedAtMillis)
-    val now = java.util.Calendar.getInstance()
-    val other = java.util.Calendar.getInstance().apply { time = then }
+    val now = java.util.Calendar.getInstance(IST_ZONE)
+    val other = java.util.Calendar.getInstance(IST_ZONE).apply { time = then }
     val sameDay = now.get(java.util.Calendar.YEAR) == other.get(java.util.Calendar.YEAR) &&
         now.get(java.util.Calendar.DAY_OF_YEAR) == other.get(java.util.Calendar.DAY_OF_YEAR)
 
     return java.text.SimpleDateFormat(
-        if (sameDay) "HH:mm" else "dd MMM",
+        if (sameDay) "HH:mm" else "d MMM yyyy",
         java.util.Locale.getDefault(),
-    ).format(then)
+    ).apply { timeZone = IST_ZONE }.format(then)
 }
 
 // One "pick up where you left off" row: the 3dp accent, the conversation's own
@@ -692,35 +696,6 @@ private fun RecentChatRow(
 }
 
 @Composable
-private fun RowScope.QuickPromptChip(
-    label: String,
-    onClick: () -> Unit,
-) {
-    Surface(
-        modifier = Modifier
-            .weight(1f)
-            .clickable(onClick = onClick),
-        // Filled, not outlined: an outline reads as a secondary button, and on
-        // an empty screen these are the first thing to press.
-        shape = RoundedCornerShape(16.dp),
-        color = Color(0xFFF0E7FF),
-        border = BorderStroke(1.dp, Color(0xFFE0D1FA)),
-    ) {
-        Box(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                label,
-                color = Color(0xFF2A2A2A),
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-            )
-        }
-    }
-}
-
-@Composable
 fun HomeScreen(
     onMenuClick: () -> Unit,
     onLobbyClick: () -> Unit,
@@ -735,7 +710,6 @@ fun HomeScreen(
     val context = LocalContext.current
     val userKey = remember { FirebaseAuth.getInstance().currentUser?.uid?.takeIf { it.isNotBlank() } ?: "" }
     val cloudChatRepository = remember { CloudChatRepository() }
-    val userDataRepository = remember { UserDataRepository() }
 
     var input by remember { mutableStateOf("") }
     var messages by remember(userKey, startNewChat) { mutableStateOf(emptyList<ChatMessage>()) }
@@ -746,6 +720,10 @@ fun HomeScreen(
     // Set where the bottom is the right place regardless of where the reader is.
     var forceScrollToBottom by remember { mutableStateOf(true) }
     var chatActivityState by remember { mutableStateOf(ChatActivityState.IDLE) }
+    // What the server says it is doing right now, from the stream itself: a search, a page it
+    // is reading, a tool it is running. It replaces the plain "Thinking…" while it is set, the
+    // way the web shows it, and goes when the first word of the answer arrives.
+    var liveStatus by remember { mutableStateOf<StreamStatus?>(null) }
     // How many answers the foreground stream has put on screen and the poll has not yet been
     // told about.
     //
@@ -767,7 +745,11 @@ fun HomeScreen(
     // Rather than keep guessing which path wins, the thread itself refuses to hold the same
     // answer twice in a row. Two identical answers, one under the other, are never something a
     // person should see: if the last message is that same answer, this replaces it.
-    fun addReply(text: String, chips: List<ActionChip> = emptyList()) {
+    fun addReply(
+        text: String,
+        chips: List<ActionChip> = emptyList(),
+        sources: List<ChatSource> = emptyList(),
+    ) {
         if (text.isBlank()) {
             return
         }
@@ -777,11 +759,12 @@ fun HomeScreen(
         if (last != null && !last.fromUser && last.text == text) {
             messages = messages.dropLast(1) + last.copy(
                 chips = if (chips.isEmpty()) last.chips else chips,
+                sources = if (sources.isEmpty()) last.sources else sources,
             )
             return
         }
 
-        messages = messages + ChatMessage(text, false, chips = chips)
+        messages = messages + ChatMessage(text, false, chips = chips, sources = sources)
     }
 
 
@@ -805,8 +788,6 @@ fun HomeScreen(
     var voiceInputBase by remember { mutableStateOf("") }
     var voiceError by remember { mutableStateOf<String?>(null) }
     var isLoadingHistory by remember { mutableStateOf(!startNewChat) }
-    var welcomeMessageIndex by remember { mutableStateOf(0) }
-    var welcomeName by remember { mutableStateOf("") }
     var recentChats by remember { mutableStateOf(emptyList<CloudChatConversation>()) }
     val scope = rememberCoroutineScope()
     val chatListState = rememberLazyListState()
@@ -892,16 +873,6 @@ fun HomeScreen(
         engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "indoone-reply")
     }
 
-    LaunchedEffect(messages.isEmpty()) {
-        if (messages.isEmpty()) {
-            welcomeMessageIndex = 0
-            while (true) {
-                kotlinx.coroutines.delay(2000)
-                welcomeMessageIndex = 1 - welcomeMessageIndex
-            }
-        }
-    }
-
     // A text-only turn is sent by SendTurnWorker, so nothing here waits on the network.
     // This reconciles what the worker settled: a delivered turn becomes the reply bubble,
     // a failed one becomes the failure and puts the text back in the composer.
@@ -956,7 +927,7 @@ fun HomeScreen(
                             runCatching { JSONArray(raw) }.getOrNull()
                         }
                     )
-                    addReply(reply, restoredChips)
+                    addReply(reply, restoredChips, parseSourcesJson(turn.sources))
 
                     // The answer is on screen, so the activity row has done its job and goes
                     // now - not after the save below. That save is a network call, and the
@@ -970,6 +941,7 @@ fun HomeScreen(
                                 conversationId = turn.conversationId,
                                 role = "assistant",
                                 content = reply,
+                                sources = parseSourcesJson(turn.sources),
                             )
                         }
                     }
@@ -987,24 +959,19 @@ fun HomeScreen(
 
             // The turn is settled, so the indicator belongs to nothing any more.
             activeTurnId = null
+            liveStatus = null
             chatActivityState = ChatActivityState.IDLE
             isSending = false
         }
     }
 
-    // The greeting's name and the "pick up where you left off" rows. Both come
-    // from the account - the profile in users/<uid>/profile, and the same
-    // conversations Chat History lists - which is where the web reads them too.
+    // The "pick up where you left off" rows: the same conversations Chat History
+    // lists, which is where the web reads them too.
     LaunchedEffect(userKey) {
         if (userKey.isBlank()) {
-            welcomeName = ""
             recentChats = emptyList()
             return@LaunchedEffect
         }
-
-        welcomeName = runCatching {
-            (userDataRepository.readProfile()["name"] as? String)?.trim().orEmpty()
-        }.getOrDefault("")
 
         recentChats = runCatching {
             cloudChatRepository.loadConversations(limit = 3)
@@ -1080,7 +1047,7 @@ fun HomeScreen(
         }.onSuccess { chat ->
             conversationId = chat?.id
             messages = chat?.messages?.map {
-                ChatMessage(it.content, it.role == "user")
+                ChatMessage(it.content, it.role == "user", sources = it.sources)
             }.orEmpty()
         }.onFailure {
             conversationId = null
@@ -1101,7 +1068,7 @@ fun HomeScreen(
                 .onSuccess { chat ->
                     conversationId = chat?.id
                     messages = chat?.messages?.map {
-                        ChatMessage(it.content, it.role == "user")
+                        ChatMessage(it.content, it.role == "user", sources = it.sources)
                     }.orEmpty()
                 }
                 .onFailure {
@@ -1136,6 +1103,7 @@ fun HomeScreen(
         conversationId = requestConversationId
         isSending = true
         chatActivityState = ChatActivityState.RECEIVED
+        liveStatus = null
 
         val attachmentSummary = attachmentsToSend
             .takeIf { it.isNotEmpty() }
@@ -1172,11 +1140,15 @@ fun HomeScreen(
                         onMeta = { id ->
                             withContext(Dispatchers.Main) { conversationId = id }
                         },
+                        onStatus = { status ->
+                            withContext(Dispatchers.Main) { liveStatus = status }
+                        },
                         onDelta = { full ->
                             withContext(Dispatchers.Main) {
                                 // First token: the wait is over. The poll below does not need to
                                 // be told - it asks the thread whether the answer is there.
                                 chatActivityState = ChatActivityState.IDLE
+                                liveStatus = null
 
                                 if (streamedIndex < 0) {
                                     messages = messages + ChatMessage(full, false)
@@ -1195,18 +1167,20 @@ fun HomeScreen(
                     conversationId = response.conversationId
 
                     if (streamedIndex < 0) {
-                        addReply(response.reply, response.actionChips)
+                        addReply(response.reply, response.actionChips, response.sources)
                     } else {
                         val updated = messages.toMutableList()
                         updated[streamedIndex] = updated[streamedIndex].copy(
                             text = response.reply,
                             chips = response.actionChips,
+                            sources = response.sources,
                         )
                         messages = updated
                     }
 
                     // One answer is on screen; the poll should not draw it again.
                     streamedReplies += 1
+                    liveStatus = null
                     chatActivityState = ChatActivityState.IDLE
                     isSending = false
 
@@ -1216,6 +1190,7 @@ fun HomeScreen(
                                 conversationId = response.conversationId,
                                 role = "assistant",
                                 content = response.reply,
+                                sources = response.sources,
                             )
                         }
                     }
@@ -1252,6 +1227,9 @@ fun HomeScreen(
                 isSending = true
                 activeTurnId = turn.id
                 activeTurnStartedAt = System.currentTimeMillis()
+                // The stream may have sent a status before it died ("Searching the web…").
+                // The worker owns the indicator from here, so that label goes with it.
+                liveStatus = null
                 chatActivityState = ChatActivityState.RECEIVED
 
                 scope.launch {
@@ -1341,6 +1319,7 @@ fun HomeScreen(
                     response.reply.ifBlank { "Sankalp returned an empty answer." },
                     false,
                     chips = response.actionChips,
+                    sources = response.sources,
                 )
                 chatActivityState = ChatActivityState.IDLE
 
@@ -1371,6 +1350,7 @@ fun HomeScreen(
                                 conversationId = response.conversationId,
                                 role = "assistant",
                                 content = response.reply,
+                                sources = response.sources,
                             )
                         }
                     }
@@ -1609,7 +1589,10 @@ fun HomeScreen(
         }
         isTranscribing = true
         scope.launch {
-            runCatching { ChatApi.transcribeAudio(clip, "audio/mp4") }
+            // On the IO dispatcher: the auth token is fetched with Tasks.await, which throws on
+            // the main thread and used to surface as "Could not refresh your Sankalp authentication
+            // session" right after signing in.
+            runCatching { withContext(Dispatchers.IO) { ChatApi.transcribeAudio(clip, "audio/mp4") } }
                 .onSuccess { spoken -> input = appendVoiceTranscript(voiceInputBase, spoken) }
                 .onFailure { voiceError = it.message ?: "Voice input failed. Please try again." }
             isTranscribing = false
@@ -1660,7 +1643,7 @@ fun HomeScreen(
             Toast.makeText(context, "Send a message first", Toast.LENGTH_SHORT).show()
         } else {
             scope.launch {
-                runCatching { ChatApi.shareThread(thread) }
+                runCatching { withContext(Dispatchers.IO) { ChatApi.shareThread(thread) } }
                     .onSuccess { url ->
                         // The share sheet, not the clipboard: a link is meant to be sent, and
                         // pasting it into an app by hand is the step this was supposed to save.
@@ -1736,7 +1719,7 @@ fun HomeScreen(
                                 if (thread.isNullOrBlank() || title.isBlank()) return@TextButton
 
                                 scope.launch {
-                                    runCatching { ChatApi.renameThread(thread, title) }
+                                    runCatching { withContext(Dispatchers.IO) { ChatApi.renameThread(thread, title) } }
                                         .onFailure {
                                             Toast.makeText(context, "Could not rename this chat", Toast.LENGTH_SHORT).show()
                                         }
@@ -1824,103 +1807,6 @@ fun HomeScreen(
                                 .padding(top = 26.dp, bottom = 8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
-                            // The greeting. It used to say a flat "Sankalp";
-                            // it now greets you by name and by the hour, the
-                            // same way the web's welcome does.
-                            Row(
-                                modifier = Modifier.padding(top = 12.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(
-                                    if (welcomeName.isBlank()) greetingLine() else "${greetingLine()},",
-                                    color = Color(0xFF352742),
-                                    fontSize = 19.sp,
-                                    fontWeight = FontWeight.ExtraBold,
-                                )
-                                if (welcomeName.isNotBlank()) {
-                                    Text(
-                                        " $welcomeName",
-                                        color = Color(0xFF2A2A2A),
-                                        fontSize = 19.sp,
-                                        fontWeight = FontWeight.ExtraBold,
-                                    )
-                                }
-                                Text(
-                                    " 👋",
-                                    color = Color(0xFF352742),
-                                    fontSize = 19.sp,
-                                    fontWeight = FontWeight.ExtraBold,
-                                )
-                            }
-                            Text(
-                                "Your Personal AI Assistant",
-                                modifier = Modifier.padding(top = 4.dp),
-                                color = Color(0xFF81758D),
-                                fontSize = 12.sp,
-                            )
-                            // The panel carries the purple, with a 3dp accent
-                            // down its left edge - the same panel the web draws.
-                            Surface(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(top = 16.dp),
-                                shape = RoundedCornerShape(20.dp),
-                                color = Color(0xFFF1EFF6),
-                                border = BorderStroke(1.dp, Color(0xFFE2D5F8)),
-                            ) {
-                                Row(Modifier.height(IntrinsicSize.Min)) {
-                                    Box(
-                                        Modifier
-                                            .width(3.dp)
-                                            .fillMaxHeight()
-                                            .background(
-                                                androidx.compose.ui.graphics.Brush.linearGradient(
-                                                    listOf(
-                                                        Color(0xFF2A2A2A),
-                                                        Color(0xFFB78BFF),
-                                                    ),
-                                                ),
-                                            ),
-                                    )
-                                    Column(Modifier.padding(horizontal = 18.dp, vertical = 15.dp)) {
-                                        Text(
-                                            "What shall we do?",
-                                            color = Color(0xFF352742),
-                                            fontSize = 16.sp,
-                                            fontWeight = FontWeight.SemiBold,
-                                        )
-                                        Text(
-                                            if (welcomeMessageIndex == 0) {
-                                                "I can read a screenshot, plan a trip, draft a message or explain something dense."
-                                            } else {
-                                                "Ask me anything."
-                                            },
-                                            modifier = Modifier.padding(top = 3.dp),
-                                            color = Color(0xFF6F6578),
-                                            fontSize = 13.sp,
-                                        )
-                                    }
-                                }
-                            }
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(top = 14.dp),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                QuickPromptChip("Explain this") { input = "Explain this" }
-                                QuickPromptChip("Create image") { input = "Create image" }
-                            }
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(top = 8.dp),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                QuickPromptChip("Help me plan") { input = "Help me plan" }
-                                QuickPromptChip("More…") { input = "Tell me more" }
-                            }
-
                             // Pick up where you left off.
                             if (recentChats.isNotEmpty()) {
                                 Text(
@@ -2059,6 +1945,12 @@ fun HomeScreen(
                                                 }
                                             }
                                         }
+                                        if (message.sources.isNotEmpty()) {
+                                            SourcesBlock(
+                                                sources = message.sources,
+                                                onOpenInApp = onOpenInAppBrowser,
+                                            )
+                                        }
                                     }
                                 }
                                 MessageActions(
@@ -2118,7 +2010,7 @@ fun HomeScreen(
                                             send(body)
                                         } else {
                                             scope.launch {
-                                                val url = runCatching { ChatApi.shareThread(thread) }.getOrNull()
+                                                val url = runCatching { withContext(Dispatchers.IO) { ChatApi.shareThread(thread) } }.getOrNull()
                                                 send(if (url.isNullOrBlank()) body else "$body\n\n$url")
                                             }
                                         }
@@ -2204,40 +2096,13 @@ fun HomeScreen(
                         }
                     }
                 }
-                if (chatActivityState != ChatActivityState.IDLE) {
+                if (chatActivityState != ChatActivityState.IDLE || liveStatus != null) {
                     item(key = "indoone-chat-status") {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.Start,
-                            verticalAlignment = Alignment.Bottom,
-                        ) {
-                            Surface(
-                                shape = RoundedCornerShape(
-                                    topStart = 18.dp,
-                                    topEnd = 18.dp,
-                                    bottomStart = 5.dp,
-                                    bottomEnd = 18.dp,
-                                ),
-                                color = Color(0xFFF5F2FB),
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 15.dp, vertical = 12.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                ) {
-                                    CircularProgressIndicator(
-                                        modifier = Modifier.size(14.dp),
-                                        color = Color(0xFF2A2A2A),
-                                        strokeWidth = 1.8.dp,
-                                    )
-                                    Text(
-                                        chatActivityState.label(),
-                                        color = Color(0xFF6F6578),
-                                        fontSize = 13.sp,
-                                    )
-                                }
-                            }
-                        }
+                        val live = liveStatus
+                        StreamBubble(
+                            label = if (live != null) streamStatusLabel(live) else chatActivityState.label(),
+                            iconUrl = live?.icon.orEmpty(),
+                        )
                     }
                 }
 
@@ -2368,6 +2233,7 @@ fun HomeScreen(
                     color = Color(0xFFFAF9FC),
                     border = BorderStroke(1.dp, Color(0xFFE5E0ED)),
                 ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
                     BasicTextField(
                         value = input,
                         onValueChange = { input = it },
@@ -2379,7 +2245,7 @@ fun HomeScreen(
                         // could not read what you had typed. No singleLine means the text
                         // wraps, which is what makes it grow.
                         modifier = Modifier
-                            .fillMaxWidth()
+                            .weight(1f).fillMaxWidth()
                             .padding(horizontal = 15.dp, vertical = 13.dp)
                             .heightIn(min = 45.dp, max = 225.dp),
                         // Keep the composer available while an AI reply is in progress.
@@ -2398,99 +2264,100 @@ fun HomeScreen(
                             }
                         },
                     )
-                }
-                }
+                    val hasPendingAttachment = pendingAttachments.isNotEmpty()
+                    val showSendButton = input.isNotBlank() || hasPendingAttachment
+                    val canSend = showSendButton && !isSending && !isAddingAttachments && !isListening
 
-                val hasPendingAttachment = pendingAttachments.isNotEmpty()
-                val showSendButton = input.isNotBlank() || hasPendingAttachment
-                val canSend = showSendButton && !isSending && !isAddingAttachments && !isListening
-
-                // Keep the microphone available even after text is typed. Voice input
-                // can append to the draft, while Send appears alongside the microphone.
-                Box(
-                    modifier = Modifier
-                        .padding(start = 8.dp)
-                        .size(48.dp)
-                        .clip(CircleShape)
-                        .background(Color(0xFF2A2A2A))
-                        .clickable(enabled = !isSending) {
-                            isPlusMenuOpen = false
-                            onVoiceButtonClick()
-                        },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    when {
-                        // While the clip is sent the button shows a spinning ring, as on the web.
-                        isTranscribing -> CircularProgressIndicator(
-                            modifier = Modifier.size(20.dp),
-                            color = Color.White,
-                            strokeWidth = 2.dp,
-                        )
-                        // While listening the microphone becomes the tick that finishes the clip.
-                        isListening -> Icon(
-                            imageVector = Icons.Outlined.Check,
-                            contentDescription = "Finish voice input",
-                            tint = Color.White,
-                            modifier = Modifier.size(21.dp),
-                        )
-                        else -> Icon(
-                            imageVector = Icons.Outlined.Mic,
-                            contentDescription = "Voice input",
-                            tint = Color.White,
-                            modifier = Modifier.size(21.dp),
-                        )
-                    }
-                }
-
-                // The cancel button beside the microphone while listening: same disc, a cross mark.
-                if (isListening) {
+                    // Keep the microphone available even after text is typed. Voice input
+                    // can append to the draft, while Send appears alongside the microphone.
                     Box(
                         modifier = Modifier
                             .padding(start = 8.dp)
                             .size(48.dp)
                             .clip(CircleShape)
                             .background(Color(0xFF2A2A2A))
-                            .clickable {
+                            .clickable(enabled = !isSending) {
                                 isPlusMenuOpen = false
-                                cancelVoiceInput()
+                                onVoiceButtonClick()
                             },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Close,
-                            contentDescription = "Cancel voice input",
-                            tint = Color.White,
-                            modifier = Modifier.size(21.dp),
-                        )
-                    }
-                }
-
-                if (showSendButton) {
-                    Box(
-                        modifier = Modifier
-                            .padding(start = 8.dp)
-                            .size(48.dp)
-                            .clip(CircleShape)
-                            .background(if (canSend) Color(0xFF2A2A2A) else Color(0xFF9A9A9A))
-                            .clickable(enabled = canSend, onClick = ::sendMessage),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        if (isSending) {
-                            CircularProgressIndicator(
-                                Modifier.size(20.dp),
+                        when {
+                            // While the clip is sent the button shows a spinning ring, as on the web.
+                            isTranscribing -> CircularProgressIndicator(
+                                modifier = Modifier.size(20.dp),
                                 color = Color.White,
-                                strokeWidth = 2.2.dp,
+                                strokeWidth = 2.dp,
                             )
-                        } else {
-                            Text(
-                                "➤",
-                                color = if (canSend) Color.White else Color(0xFF9B95A3),
-                                fontSize = 22.sp,
-                                fontWeight = FontWeight.Bold,
+                            // While listening the microphone becomes the tick that finishes the clip.
+                            isListening -> Icon(
+                                imageVector = Icons.Outlined.Check,
+                                contentDescription = "Finish voice input",
+                                tint = Color.White,
+                                modifier = Modifier.size(21.dp),
+                            )
+                            else -> Icon(
+                                imageVector = Icons.Outlined.Mic,
+                                contentDescription = "Voice input",
+                                tint = Color.White,
+                                modifier = Modifier.size(21.dp),
                             )
                         }
                     }
+
+                    // The cancel button beside the microphone while listening: same disc, a cross mark.
+                    if (isListening) {
+                        Box(
+                            modifier = Modifier
+                                .padding(start = 8.dp)
+                                .size(48.dp)
+                                .clip(CircleShape)
+                                .background(Color(0xFF2A2A2A))
+                                .clickable {
+                                    isPlusMenuOpen = false
+                                    cancelVoiceInput()
+                                },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Close,
+                                contentDescription = "Cancel voice input",
+                                tint = Color.White,
+                                modifier = Modifier.size(21.dp),
+                            )
+                        }
+                    }
+
+                    if (showSendButton) {
+                        Box(
+                            modifier = Modifier
+                                .padding(start = 8.dp)
+                                .size(48.dp)
+                                .clip(CircleShape)
+                                .background(if (canSend) Color(0xFF2A2A2A) else Color(0xFF9A9A9A))
+                                .clickable(enabled = canSend, onClick = ::sendMessage),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (isSending) {
+                                CircularProgressIndicator(
+                                    Modifier.size(20.dp),
+                                    color = Color.White,
+                                    strokeWidth = 2.2.dp,
+                                )
+                            } else {
+                                Text(
+                                    "➤",
+                                    color = if (canSend) Color.White else Color(0xFF9B95A3),
+                                    fontSize = 22.sp,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
+                        }
+                    }
+                    }
                 }
+                }
+
             }
 
             voiceError?.let { error ->
@@ -2532,8 +2399,22 @@ private val MARKDOWN_LINK_PATTERN = Regex("""\[([^\]\n]+)\]\((https?://[^\s)]+)\
  * page. The redirect is unwrapped here, at the one place every link in a reply passes through, so
  * the row shows the address the reader would have opened anyway.
  */
+// Trailing punctuation is the sentence's, not the address's - except a closing bracket whose
+// opener is inside the address (https://en.wikipedia.org/wiki/Foo_(bar)), which is part of the
+// link and was being cut off.
+private fun trimTrailingLink(raw: String): String {
+    var s = raw.trim()
+    while (s.isNotEmpty() && s.last() in ".,]>\"'") s = s.dropLast(1)
+    while (s.endsWith(")")) {
+        val open = s.count { it == '(' }
+        val close = s.count { it == ')' }
+        if (close > open) s = s.dropLast(1) else break
+    }
+    return s
+}
+
 private fun cleanLinkUrl(raw: String): String {
-    val trimmed = raw.trim().trimEnd('.', ',', ')', ']', '>', '"', '\'')
+    val trimmed = trimTrailingLink(raw)
     val uri = runCatching { java.net.URI(trimmed) }.getOrNull() ?: return trimmed
 
     val host = uri.host?.lowercase().orEmpty()
@@ -2800,6 +2681,122 @@ private fun MarkdownLink(
         )
     }
 }
+
+// The pages a research answer came from, folded into one row the way the web folds them: a
+// few site icons and the count, and the titles and links open on a tap. The row sits inside
+// the answer card, above the action buttons, because the sources belong to that answer.
+@Composable
+private fun SourcesBlock(
+    sources: List<ChatSource>,
+    onOpenInApp: ((String) -> Unit)? = null,
+) {
+    val usable = remember(sources) { sources.filter { it.url.isNotBlank() } }
+    var open by remember(sources) { mutableStateOf(false) }
+
+    if (usable.isEmpty()) {
+        return
+    }
+
+    Column(Modifier.padding(top = 10.dp)) {
+        Surface(
+            modifier = Modifier.clickable(
+                onClickLabel = if (open) "Hide sources" else "Show sources",
+            ) { open = !open },
+            shape = RoundedCornerShape(999.dp),
+            color = Color.White,
+            border = BorderStroke(1.dp, Color(0xFFE6E2EE)),
+        ) {
+            Row(
+                modifier = Modifier.padding(start = 6.dp, end = 10.dp, top = 4.dp, bottom = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    usable.take(4).forEach { source -> SourceFavicon(hostOf(source.url)) }
+                }
+                Text(
+                    if (usable.size == 1) "1 source" else "${usable.size} sources",
+                    color = Color(0xFF2A2A2A),
+                    fontSize = 12.sp,
+                )
+            }
+        }
+
+        if (open) {
+            usable.forEachIndexed { index, source ->
+                Text(
+                    source.title.ifBlank { source.url },
+                    modifier = Modifier.padding(top = if (index == 0) 8.dp else 10.dp, bottom = 4.dp),
+                    color = Color(0xFF4A4459),
+                    fontSize = 13.sp,
+                    lineHeight = 18.sp,
+                )
+                ReplyLinkRow(url = source.url, onOpenInApp = onOpenInApp)
+            }
+        }
+    }
+}
+
+private fun hostOf(url: String): String =
+    runCatching { java.net.URI(url).host }.getOrNull()
+        ?.removePrefix("www.")
+        ?: url
+
+// The site's own icon, as the web's sources row shows it: the Google favicon service, the
+// same one the web asks. A fetch that fails falls back to the site's first letter, so the
+// row is never empty while the icon loads.
+private val faviconCache = mutableMapOf<String, ImageBitmap?>()
+
+@Composable
+private fun SourceFavicon(host: String) {
+    var bitmap by remember(host) { mutableStateOf(faviconCache[host]) }
+
+    LaunchedEffect(host) {
+        if (faviconCache.containsKey(host)) {
+            bitmap = faviconCache[host]
+            return@LaunchedEffect
+        }
+
+        val loaded = runCatching { withContext(Dispatchers.IO) { fetchFavicon(host) } }.getOrNull()
+        faviconCache[host] = loaded
+        bitmap = loaded
+    }
+
+    val image = bitmap
+
+    if (image != null) {
+        Image(
+            bitmap = image,
+            contentDescription = null,
+            modifier = Modifier.size(16.dp).clip(RoundedCornerShape(4.dp)),
+            contentScale = ContentScale.Fit,
+        )
+    } else {
+        Box(
+            modifier = Modifier
+                .size(16.dp)
+                .clip(RoundedCornerShape(4.dp))
+                .background(Color(0xFFE9E5F2)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                host.take(1).uppercase(),
+                color = Color(0xFF5C5566),
+                fontSize = 9.sp,
+                fontWeight = FontWeight.Bold,
+            )
+        }
+    }
+}
+
+private fun fetchFavicon(host: String): ImageBitmap? =
+    fetchImage(
+        "https://www.google.com/s2/favicons?domain=" +
+            java.net.URLEncoder.encode(host, "UTF-8") + "&sz=64",
+    )
 
 @Composable
 private fun ReplyLinkRow(

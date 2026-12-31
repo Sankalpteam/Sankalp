@@ -1,5 +1,6 @@
 package com.indoone.menu.favorites
 
+import com.indoone.menu.AppBackButton
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -76,18 +77,13 @@ fun FavoritesScreen(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconButton(onClick = onBack) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                        contentDescription = "Back",
-                    )
-                }
+                AppBackButton(onClick = onBack)
                 Text(
                     "Favorites",
                     modifier = Modifier.padding(start = 4.dp),
                     fontSize = 21.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF2C2733),
+                    color = Color(0xFF17151D),
                 )
             }
 

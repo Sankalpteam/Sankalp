@@ -1,5 +1,6 @@
 package com.indoone.menu.legal
 
+import com.indoone.menu.AppBackButton
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -79,12 +80,7 @@ fun LegalWebScreen(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconButton(onClick = onBack) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                        contentDescription = "Back",
-                    )
-                }
+                AppBackButton(onClick = onBack)
                 Text(
                     text = title,
                     modifier = Modifier.padding(start = 4.dp),

@@ -222,7 +222,7 @@
   // that carries the finished reply and the chips it offered. Reading them here means the
   // caller can show the first words immediately and clear its "thinking" indicator on the
   // first delta instead of waiting for the whole answer.
-  async function streamMessage({ message, conversationId, signal, onMeta, onDelta }) {
+  async function streamMessage({ message, conversationId, signal, onMeta, onDelta, onStatus }) {
     const token = await authToken();
 
     const response = await fetch(`${backendBase()}/api/chat/stream`, {
@@ -279,6 +279,11 @@
         if (event.type === 'meta') {
           conversation = event.conversation_id || conversation;
           onMeta?.(conversation);
+          continue;
+        }
+
+        if (event.type === 'status') {
+          onStatus?.(event);
           continue;
         }
 

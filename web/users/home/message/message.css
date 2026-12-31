@@ -248,25 +248,7 @@
    HomeScreen.kt draws them in a Row with Arrangement.spacedBy(8.dp). On the web they were two
    inline boxes side by side, so the label touched the ring. inline-flex gives the same 8px gap
    and keeps the bubble shrink-wrapped around them. */
-.chat-bubble.chat-activity {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
 
-.chat-spinner {
-  display: inline-block;
-  flex: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 1.8px solid #dcd8e6;
-  border-top-color: #2a2a2a;
-  animation: chatSpin 800ms linear infinite;
-}
-
-@keyframes chatSpin {
-  to { transform: rotate(360deg); }
 }
 
 /* Sent photos stack, one above the other; sent files show their extension. */
@@ -380,4 +362,43 @@
 /* The sent message was a narrow column. Half as wide again: 260px to 390px. */
 .chat-row.mine .chat-column {
   max-width: 390px;
+}
+
+/* The folded sources row: a few site icons and the count. Tapping opens the links. */
+.chat-sources {
+  margin-top: 10px;
+}
+
+.chat-sources-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 6px;
+  border: 1px solid #e6e2ee;
+  border-radius: 999px;
+  background: #fff;
+  color: #2a2a2a;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.chat-sources-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.chat-source-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  object-fit: contain;
+  /* The icon is a network fetch, so the row keeps its shape until it arrives: a soft grey
+     disc in the same 16px box instead of a hole that jumps when the image lands. */
+  background: #eceaf2;
+}
+
+.chat-sources-list[hidden] {
+  display: none;
 }

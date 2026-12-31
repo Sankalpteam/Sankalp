@@ -19,8 +19,23 @@
   // row then shows a hundred characters of encoding, and the copy button copies the redirect
   // instead of the page. It is unwrapped here, at the one place every link in a reply passes
   // through - the app does the same, in cleanLinkUrl.
+  // Trailing punctuation is the sentence's, not the address's - except a closing bracket that
+  // has its opener inside the address (https://en.wikipedia.org/wiki/Foo_(bar)), which is part
+  // of the link and was being cut off.
+  function trimTrailing(raw) {
+    let s = String(raw || '').trim();
+    while (/[.,\]>"']$/.test(s)) s = s.slice(0, -1);
+    while (s.endsWith(')')) {
+      const open = (s.match(/\(/g) || []).length;
+      const close = (s.match(/\)/g) || []).length;
+      if (close > open) s = s.slice(0, -1);
+      else break;
+    }
+    return s;
+  }
+
   function cleanLinkUrl(raw) {
-    const trimmed = String(raw || '').trim().replace(/[.,)\]>'"']+$/, '');
+    const trimmed = trimTrailing(raw);
 
     try {
       const url = new URL(trimmed);
@@ -454,6 +469,12 @@
 
     if (Array.isArray(messages) && index >= 0 && index < messages.length) {
       window.SankalpVibeChatStore?.replace(messages.slice(0, index));
+
+      // The saved copy has to be cut at the same point, or a reload brings the old question
+      // and its answer back under the new one.
+      const conversationId = window.SankalpVibeChatStore?.getConversationId?.();
+      void window.SankalpVibeCloudChat?.truncateFrom?.(conversationId, index)
+        .catch(error => console.warn('Sankalp chat edit could not be saved:', error));
     }
 
     input.value = text;
@@ -555,34 +576,111 @@
   // typing cannot diverge.
   // The pages the answer came from. One row per source, the title first because that is what a
   // person reads, the URL under it in the same copyable row the app uses.
+  function sourceIcon(url) {
+    try {
+      const host = new URL(url).hostname;
+      return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64`;
+    } catch {
+      return '';
+    }
+  }
+
+  // The site's own favicon first: the Google favicon service is one more host that can be
+  // blocked or slow, and when it failed the icon was simply dropped.
+  function sourceIconFallback(url) {
+    try {
+      return `${new URL(url).origin}/favicon.ico`;
+    } catch {
+      return '';
+    }
+  }
+
+  // The sources are folded: a small row of site icons and the count. Tapping it shows the
+  // links. They used to be a block of full URLs under every answer.
   function sourcesBlock(sources) {
-    if (!Array.isArray(sources) || !sources.length) {
+    const rows = (Array.isArray(sources) ? sources : []).filter(source =>
+      String(source?.url || '').trim()
+    );
+
+    if (!rows.length) {
       return null;
     }
 
     const wrap = document.createElement('div');
     wrap.className = 'chat-sources';
 
-    const label = document.createElement('div');
-    label.className = 'chat-sources-label';
-    label.textContent = sources.length === 1 ? 'Source' : 'Sources';
-    wrap.appendChild(label);
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'chat-sources-toggle';
+    toggle.setAttribute('aria-expanded', 'false');
 
-    sources.forEach((source, index) => {
-      const url = String(source?.url || '').trim();
+    const icons = document.createElement('span');
+    icons.className = 'chat-sources-icons';
 
-      if (!url) {
+    rows.slice(0, 4).forEach(source => {
+      const url = String(source.url).trim();
+      const icon = sourceIcon(url);
+
+      if (!icon) {
         return;
       }
 
+      const image = document.createElement('img');
+      image.className = 'chat-source-icon';
+      image.src = icon;
+      image.alt = '';
+      image.width = 16;
+      image.height = 16;
+
+      let triedOwn = false;
+      image.addEventListener('error', () => {
+        if (!triedOwn) {
+          triedOwn = true;
+          const own = sourceIconFallback(url);
+          if (own) {
+            image.src = own;
+            return;
+          }
+        }
+        // No icon: keep the disc, hide the broken image. Nothing moves and the row never
+        // waits for a picture that is not coming.
+        image.style.visibility = 'hidden';
+      });
+
+      icons.appendChild(image);
+    });
+
+    const count = document.createElement('span');
+    count.className = 'chat-sources-count';
+    count.textContent = rows.length === 1 ? '1 source' : `${rows.length} sources`;
+
+    // The count goes first and always: it is what tells the person how many sources there
+    // are, and it must not wait for an icon that may never arrive.
+    toggle.appendChild(count);
+    toggle.appendChild(icons);
+    wrap.appendChild(toggle);
+
+    const list = document.createElement('div');
+    list.className = 'chat-sources-list';
+    list.hidden = true;
+
+    rows.forEach((source, index) => {
+      const url = String(source.url).trim();
       const title = document.createElement('div');
       title.className = index === 0 ? 'chat-source-title' : 'chat-source-title chat-gap';
       title.textContent = String(source?.title || url);
-      wrap.appendChild(title);
-      wrap.appendChild(linkRow(url, index === 0));
+      list.appendChild(title);
+      list.appendChild(linkRow(url, index === 0));
     });
 
-    return wrap.childElementCount > 1 ? wrap : null;
+    toggle.addEventListener('click', () => {
+      const open = list.hidden;
+      list.hidden = !open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    wrap.appendChild(list);
+    return wrap;
   }
 
   function chipsRow(chips) {
@@ -665,6 +763,14 @@
         body.appendChild(text);
       });
 
+      // The sources belong to this answer, so they sit inside its bubble at the end: outside,
+      // under the action buttons, they read as if they belonged to the whole conversation.
+      const sources = sourcesBlock(message.sources);
+
+      if (sources) {
+        body.appendChild(sources);
+      }
+
       column.appendChild(body);
     }
 
@@ -672,12 +778,6 @@
 
     if (actions) {
       column.appendChild(actions);
-    }
-
-    const sources = sourcesBlock(message.sources);
-
-    if (sources) {
-      column.appendChild(sources);
     }
 
     const chips = chipsRow(message.chips);
@@ -690,27 +790,10 @@
     return row;
   }
 
+  // The live status bubble lives in its own folder (home/stream). One line here keeps the
+  // message renderer from owning the status line as well.
   function activityBubble(state) {
-    const row = document.createElement('div');
-    row.className = 'chat-row theirs';
-
-    const column = document.createElement('div');
-    column.className = 'chat-column';
-
-    const body = document.createElement('div');
-    body.className = 'chat-bubble chat-activity';
-
-    const spinner = document.createElement('span');
-    spinner.className = 'chat-spinner';
-
-    const label = document.createElement('span');
-    label.textContent = ACTIVITY_LABELS[state] || ACTIVITY_LABELS.thinking;
-
-    body.appendChild(spinner);
-    body.appendChild(label);
-    column.appendChild(body);
-    row.appendChild(column);
-    return row;
+    return window.SankalpVibeStream.bubble(state);
   }
 
   function render(list, messages, activity) {

@@ -8,12 +8,21 @@
     // was undefined and both the composer and Vibe threw the moment they tried
     // to send. It goes first, because the others call it.
     'home/message/chat-api.js?v=20261115a',
-    'home/message/cloud-chat.js?v=20261020b',
-    'home/message/chat-store.js?v=20261018b',
+    'home/message/cloud-chat.js?v=20261231g',
+    'home/message/chat-store.js?v=20261231c',
     // The in-flight record. It has to load with the store, before anything can send.
     'home/message/inflight.js?v=20261026a',
-    'home/message/message.js?v=20261130a',
-    'home/send/send.js?v=20261128e',
+    'home/stream/stream.js?v=20261231i',
+    'home/stream/tools/calculator.js?v=20261231i',
+    'home/stream/tools/festival_lookup.js?v=20261231i',
+    'home/stream/tools/current_time.js?v=20261231i',
+    'home/stream/tools/unit_convert.js?v=20261231i',
+    'home/stream/tools/date_calc.js?v=20261231i',
+    'home/stream/tools/finance_calc.js?v=20261231i',
+    'home/stream/tools/search_web.js?v=20261231i',
+    'home/stream/tools/web_fetch_page.js?v=20261231i',
+    'home/message/message.js?v=20261231i',
+    'home/send/send.js?v=20261231i',
     // Share chat and rename chat: the two actions the app has and the web did not.
     'home/message/chat-actions.js?v=20261128a',
     'home/voice/voice.js?v=20261019f',
@@ -240,7 +249,8 @@
         window.SankalpVibeChatStore?.replace?.(
           conversation.messages.map(item => ({
             text: item.content,
-            mine: item.role === 'user'
+            mine: item.role === 'user',
+            sources: Array.isArray(item.sources) ? item.sources : []
           }))
         );
       }
