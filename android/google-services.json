@@ -1,22 +1,21 @@
 {
   "project_info": {
-    "project_number": "715011875230",
-    "firebase_url": "https://indoone-default-rtdb.asia-southeast1.firebasedatabase.app",
-    "project_id": "indoone",
-    "storage_bucket": "indoone.firebasestorage.app"
+    "project_number": "189317892946",
+    "project_id": "sankalp-2140d",
+    "storage_bucket": "sankalp-2140d.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:715011875230:android:322cc1e42f6e4ecfe0b68f",
+        "mobilesdk_app_id": "1:189317892946:android:48e21156b20d128ed6488b",
         "android_client_info": {
-          "package_name": "com.indoone.authenticator"
+          "package_name": "com.sankalp.app"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAicaOPzrol4XP-004pGAhEzU2NUdm0ctU"
+          "current_key": "AIzaSyBrQU4n2EGdDiALmomciMS-DvwuSfCJpv4"
         }
       ],
       "services": {
