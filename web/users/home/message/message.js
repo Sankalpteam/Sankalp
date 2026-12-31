@@ -636,7 +636,9 @@
             return;
           }
         }
-        image.remove();
+        // No icon: keep the disc, hide the broken image. Nothing moves and the row never
+        // waits for a picture that is not coming.
+        image.style.visibility = 'hidden';
       });
 
       icons.appendChild(image);
