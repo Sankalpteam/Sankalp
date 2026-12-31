@@ -646,8 +646,10 @@
     count.className = 'chat-sources-count';
     count.textContent = rows.length === 1 ? '1 source' : `${rows.length} sources`;
 
-    toggle.appendChild(icons);
+    // The count goes first and always: it is what tells the person how many sources there
+    // are, and it must not wait for an icon that may never arrive.
     toggle.appendChild(count);
+    toggle.appendChild(icons);
     wrap.appendChild(toggle);
 
     const list = document.createElement('div');
