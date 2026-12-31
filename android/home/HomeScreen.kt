@@ -617,21 +617,27 @@ private fun ChatActivityState.label(): String = when (this) {
 }
 
 // The web shows a time for today's conversation and a date for an older one.
+//
+// Asia/Kolkata, always - the zone the web formats in, so the same conversation reads the same
+// on both. The phone's own zone put a conversation in the wrong day for anyone whose device is
+// set elsewhere.
+private val IST_ZONE: java.util.TimeZone = java.util.TimeZone.getTimeZone("Asia/Kolkata")
+
 private fun chatWhenLabel(updatedAtMillis: Long): String {
     if (updatedAtMillis <= 0L) {
         return ""
     }
 
     val then = java.util.Date(updatedAtMillis)
-    val now = java.util.Calendar.getInstance()
-    val other = java.util.Calendar.getInstance().apply { time = then }
+    val now = java.util.Calendar.getInstance(IST_ZONE)
+    val other = java.util.Calendar.getInstance(IST_ZONE).apply { time = then }
     val sameDay = now.get(java.util.Calendar.YEAR) == other.get(java.util.Calendar.YEAR) &&
         now.get(java.util.Calendar.DAY_OF_YEAR) == other.get(java.util.Calendar.DAY_OF_YEAR)
 
     return java.text.SimpleDateFormat(
-        if (sameDay) "HH:mm" else "dd MMM",
+        if (sameDay) "HH:mm" else "d MMM yyyy",
         java.util.Locale.getDefault(),
-    ).format(then)
+    ).apply { timeZone = IST_ZONE }.format(then)
 }
 
 // One "pick up where you left off" row: the 3dp accent, the conversation's own

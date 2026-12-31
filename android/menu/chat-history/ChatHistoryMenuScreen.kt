@@ -55,6 +55,7 @@ import com.indoone.home.message.CloudChatConversation
 import com.indoone.home.message.CloudChatRepository
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
+import java.util.TimeZone
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
@@ -69,21 +70,27 @@ private val ChatHistoryDanger = Color(0xFFB4232B)
 
 // Today reads as a time, anything older as a date. HomeScreen.kt carries the
 // same helper for the welcome's "pick up where you left off" rows.
+//
+// Asia/Kolkata, always - the zone the web formats in, so the same conversation reads the same
+// on both. The phone's own zone put a chat in the wrong day for anyone whose device is set
+// elsewhere.
+private val IST_ZONE: TimeZone = TimeZone.getTimeZone("Asia/Kolkata")
+
 private fun historyWhenLabel(updatedAtMillis: Long): String {
     if (updatedAtMillis <= 0L) {
         return ""
     }
 
     val then = Date(updatedAtMillis)
-    val now = Calendar.getInstance()
-    val other = Calendar.getInstance().apply { time = then }
+    val now = Calendar.getInstance(IST_ZONE)
+    val other = Calendar.getInstance(IST_ZONE).apply { time = then }
     val sameDay = now.get(Calendar.YEAR) == other.get(Calendar.YEAR) &&
         now.get(Calendar.DAY_OF_YEAR) == other.get(Calendar.DAY_OF_YEAR)
 
     return SimpleDateFormat(
         if (sameDay) "h:mm a" else "d MMM",
         Locale.getDefault(),
-    ).format(then)
+    ).apply { timeZone = IST_ZONE }.format(then)
 }
 
 private fun historyMetaLine(chat: CloudChatConversation): String {
