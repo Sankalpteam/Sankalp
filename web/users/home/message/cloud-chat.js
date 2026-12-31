@@ -125,6 +125,33 @@
     };
   }
 
+  // Editing a message cuts the thread back to it. The local store was cut but Firestore kept
+  // the old question and its answer, so a reload showed both the old and the new pair.
+  async function truncateFrom(conversationId, keepCount) {
+    if (!conversationId) {
+      return;
+    }
+
+    const db = firestore();
+    const conversation = db.collection(COLLECTION).doc(conversationId);
+    const snapshot = await conversation.collection('messages').orderBy('createdAt', 'asc').get();
+    const docs = snapshot.docs.slice(Math.max(0, Number(keepCount) || 0));
+
+    if (!docs.length) {
+      return;
+    }
+
+    const batch = db.batch();
+
+    docs.forEach(doc => batch.delete(doc.ref));
+    batch.set(conversation, {
+      updatedAt: firebase().fieldValue.serverTimestamp(),
+      messageCount: firebase().fieldValue.increment(-docs.length)
+    }, { merge: true });
+
+    await batch.commit();
+  }
+
   async function loadLatest() {
     const db = firestore();
     let snapshot;
@@ -255,6 +282,7 @@
 
   window.SankalpVibeCloudChat = {
     appendMessage,
+    truncateFrom,
     loadConversation,
     loadLatest,
     listConversations,

@@ -469,6 +469,12 @@
 
     if (Array.isArray(messages) && index >= 0 && index < messages.length) {
       window.SankalpVibeChatStore?.replace(messages.slice(0, index));
+
+      // The saved copy has to be cut at the same point, or a reload brings the old question
+      // and its answer back under the new one.
+      const conversationId = window.SankalpVibeChatStore?.getConversationId?.();
+      void window.SankalpVibeCloudChat?.truncateFrom?.(conversationId, index)
+        .catch(error => console.warn('Sankalp chat edit could not be saved:', error));
     }
 
     input.value = text;

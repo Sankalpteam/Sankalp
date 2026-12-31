@@ -8,11 +8,11 @@
     // was undefined and both the composer and Vibe threw the moment they tried
     // to send. It goes first, because the others call it.
     'home/message/chat-api.js?v=20261115a',
-    'home/message/cloud-chat.js?v=20261231a',
+    'home/message/cloud-chat.js?v=20261231g',
     'home/message/chat-store.js?v=20261231c',
     // The in-flight record. It has to load with the store, before anything can send.
     'home/message/inflight.js?v=20261026a',
-    'home/message/message.js?v=20261231f',
+    'home/message/message.js?v=20261231g',
     'home/send/send.js?v=20261231c',
     // Share chat and rename chat: the two actions the app has and the web did not.
     'home/message/chat-actions.js?v=20261128a',
