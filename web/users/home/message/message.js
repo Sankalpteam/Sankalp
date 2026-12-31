@@ -579,6 +579,16 @@
     }
   }
 
+  // The site's own favicon first: the Google favicon service is one more host that can be
+  // blocked or slow, and when it failed the icon was simply dropped.
+  function sourceIconFallback(url) {
+    try {
+      return `${new URL(url).origin}/favicon.ico`;
+    } catch {
+      return '';
+    }
+  }
+
   // The sources are folded: a small row of site icons and the count. Tapping it shows the
   // links. They used to be a block of full URLs under every answer.
   function sourcesBlock(sources) {
@@ -615,7 +625,20 @@
       image.alt = '';
       image.width = 16;
       image.height = 16;
-      image.addEventListener('error', () => image.remove());
+
+      let triedOwn = false;
+      image.addEventListener('error', () => {
+        if (!triedOwn) {
+          triedOwn = true;
+          const own = sourceIconFallback(url);
+          if (own) {
+            image.src = own;
+            return;
+          }
+        }
+        image.remove();
+      });
+
       icons.appendChild(image);
     });
 
