@@ -1184,6 +1184,19 @@ fun HomeScreen(
                     chatActivityState = ChatActivityState.IDLE
                     isSending = false
 
+                    // The question is saved with its answer. It used to be written only on
+                    // the attachment and worker paths, so a reload after a normal streamed
+                    // turn showed the answer with no question above it.
+                    runCatching {
+                        withContext(Dispatchers.IO) {
+                            cloudChatRepository.appendMessage(
+                                conversationId = response.conversationId,
+                                role = "user",
+                                content = persistedUserContent,
+                            )
+                        }
+                    }
+
                     runCatching {
                         withContext(Dispatchers.IO) {
                             cloudChatRepository.appendMessage(
@@ -1197,6 +1210,11 @@ fun HomeScreen(
 
                     return@launch
                 }
+
+                // The stream failed before its final event, so the worker owns the turn
+                // now. A status from the dead stream must go, or its last label stays over
+                // the worker's progress and the finished reply.
+                liveStatus = null
 
                 // A partial bubble is removed before the worker takes over, so the
                 // fallback cannot leave half an answer above the real one.
