@@ -1,13 +1,12 @@
 (() => {
   const firebaseConfig = {
-    apiKey: "AIzaSyCwp4d_vMD44UBK38WtVq7vF8CHT3QzA8c",
-    authDomain: "indoone.firebaseapp.com",
-    databaseURL: "https://indoone-default-rtdb.asia-southeast1.firebasedatabase.app/",
-    projectId: "indoone",
-    storageBucket: "indoone.firebasestorage.app",
-    messagingSenderId: "715011875230",
-    appId: "1:715011875230:web:4de5306bb94a0388e0b68f",
-    measurementId: "G-RE8HGJ64GR"
+    apiKey: "AIzaSyCiu4J1bH0jR2_ngd1xXZhw_gAtf-BUw",
+    authDomain: "sankalp-2140d.firebaseapp.com",
+    projectId: "sankalp-2140d",
+    storageBucket: "sankalp-2140d.firebasestorage.app",
+    messagingSenderId: "189317892946",
+    appId: "1:189317892946:web:afbe3478caec4ef0d6488b",
+    measurementId: "G-W23E2LG3Q1"
   };
 
   if (!window.firebase) {
@@ -17,7 +16,14 @@
 
   const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
   const auth = firebase.auth();
-  const database = firebase.database ? firebase.database() : null;
+  // The new project has no Realtime Database, so asking for it throws when no databaseURL
+  // is configured. Chat history lives in Firestore; this stays optional.
+  let database = null;
+  try {
+    database = firebase.database ? firebase.database() : null;
+  } catch (error) {
+    console.warn('Sankalp Realtime Database is not configured:', error);
+  }
   // The app's CloudChatRepository writes the conversation to Firestore, so
   // the web has to reach the same place. Without this the chat had nowhere
   // to save and every write failed quietly.

@@ -12,7 +12,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.indoone.authenticator"
+        applicationId = "com.sankalp.app"
         minSdk = 23
         targetSdk = 37
         versionCode = System.getenv("INDOONE_BUILD_VERSION_CODE")?.toIntOrNull() ?: 8
