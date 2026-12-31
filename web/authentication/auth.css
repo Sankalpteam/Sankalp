@@ -764,3 +764,38 @@
     padding: 22px 20px 26px;
   }
 }
+
+/* The account screen is a full-width two-panel page like the other Indo Workspace apps,
+   not a narrow phone sheet: the sheet capped it at 460px and the brand panel was squeezed. */
+.overlay.indoone-auth-screen .modal {
+  max-width: none;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.overlay.indoone-auth-screen .auth-page {
+  width: min(1120px, 96vw);
+  min-height: min(640px, 88vh);
+}
+
+.overlay.indoone-auth-screen .auth-side h1 {
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+.overlay.indoone-auth-screen .auth-side p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #555;
+}
+
+.overlay.indoone-auth-screen .auth-action-button,
+.overlay.indoone-auth-screen #indoAccountButton {
+  width: 100%;
+  padding: 15px 18px;
+  font-size: 16px;
+  border-radius: 10px;
+  margin-top: 6px;
+}
