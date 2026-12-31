@@ -10,7 +10,7 @@
 //   <script src="/config.js"></script>
 // and the rest of the page reads window.SANKALP_BACKEND.
 (function () {
-  const DEFAULT_BACKEND = 'https://indooneai.duckdns.org';
+  const DEFAULT_BACKEND = 'https://api.sankalp.indoworkspace.in';
 
   const configured = String(window.SANKALP_BACKEND || '').trim();
 

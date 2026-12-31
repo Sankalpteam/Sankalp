@@ -22,7 +22,7 @@
     if (value) return value;
 
     console.warn('Sankalp: config.js did not set SANKALP_BACKEND; using the known backend.');
-    return 'https://indooneai.duckdns.org';
+    return 'https://api.sankalp.indoworkspace.in';
   }
 
   const PROVIDERS = [
