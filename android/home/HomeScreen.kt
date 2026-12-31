@@ -135,6 +135,7 @@ import androidx.work.WorkManager
 import androidx.work.workDataOf
 import com.indoone.home.message.ActionChip
 import com.indoone.home.message.ChatSource
+import com.indoone.home.message.ChatStatus
 import com.indoone.home.message.parseSourcesJson
 import com.indoone.home.message.parseActionChips
 import org.json.JSONArray
@@ -710,6 +711,10 @@ fun HomeScreen(
     // Set where the bottom is the right place regardless of where the reader is.
     var forceScrollToBottom by remember { mutableStateOf(true) }
     var chatActivityState by remember { mutableStateOf(ChatActivityState.IDLE) }
+    // What the server says it is doing right now, from the stream itself: a search, a page it
+    // is reading, a tool it is running. It replaces the plain "Thinking…" while it is set, the
+    // way the web shows it, and goes when the first word of the answer arrives.
+    var liveStatus by remember { mutableStateOf<ChatStatus?>(null) }
     // How many answers the foreground stream has put on screen and the poll has not yet been
     // told about.
     //
@@ -1088,6 +1093,7 @@ fun HomeScreen(
         conversationId = requestConversationId
         isSending = true
         chatActivityState = ChatActivityState.RECEIVED
+        liveStatus = null
 
         val attachmentSummary = attachmentsToSend
             .takeIf { it.isNotEmpty() }
@@ -1124,11 +1130,15 @@ fun HomeScreen(
                         onMeta = { id ->
                             withContext(Dispatchers.Main) { conversationId = id }
                         },
+                        onStatus = { status ->
+                            withContext(Dispatchers.Main) { liveStatus = status }
+                        },
                         onDelta = { full ->
                             withContext(Dispatchers.Main) {
                                 // First token: the wait is over. The poll below does not need to
                                 // be told - it asks the thread whether the answer is there.
                                 chatActivityState = ChatActivityState.IDLE
+                                liveStatus = null
 
                                 if (streamedIndex < 0) {
                                     messages = messages + ChatMessage(full, false)
@@ -1160,6 +1170,7 @@ fun HomeScreen(
 
                     // One answer is on screen; the poll should not draw it again.
                     streamedReplies += 1
+                    liveStatus = null
                     chatActivityState = ChatActivityState.IDLE
                     isSending = false
 
@@ -2072,7 +2083,7 @@ fun HomeScreen(
                         }
                     }
                 }
-                if (chatActivityState != ChatActivityState.IDLE) {
+                if (chatActivityState != ChatActivityState.IDLE || liveStatus != null) {
                     item(key = "indoone-chat-status") {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -2093,13 +2104,18 @@ fun HomeScreen(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 ) {
+                                    // The site being read, small, beside the label - the web
+                                    // shows it the same way.
+                                    liveStatus?.icon?.takeIf { it.isNotBlank() }?.let { icon ->
+                                        ActivityIcon(icon)
+                                    }
                                     CircularProgressIndicator(
                                         modifier = Modifier.size(14.dp),
                                         color = Color(0xFF2A2A2A),
                                         strokeWidth = 1.8.dp,
                                     )
                                     Text(
-                                        chatActivityState.label(),
+                                        liveStatus?.label ?: chatActivityState.label(),
                                         color = Color(0xFF6F6578),
                                         fontSize = 13.sp,
                                     )
@@ -2795,9 +2811,13 @@ private fun SourceFavicon(host: String) {
     }
 }
 
-private fun fetchFavicon(host: String): ImageBitmap? {
-    val address = "https://www.google.com/s2/favicons?domain=" +
-        java.net.URLEncoder.encode(host, "UTF-8") + "&sz=64"
+private fun fetchFavicon(host: String): ImageBitmap? =
+    fetchImage(
+        "https://www.google.com/s2/favicons?domain=" +
+            java.net.URLEncoder.encode(host, "UTF-8") + "&sz=64",
+    )
+
+private fun fetchImage(address: String): ImageBitmap? {
     val connection = (java.net.URL(address).openConnection() as java.net.HttpURLConnection).apply {
         connectTimeout = 5000
         readTimeout = 5000
@@ -2810,6 +2830,26 @@ private fun fetchFavicon(host: String): ImageBitmap? {
     } finally {
         connection.disconnect()
     }
+}
+
+// The site a live status is reading, at the size the web draws it. A picture that does not
+// load leaves nothing behind, which is what the web's img does on its error handler.
+@Composable
+private fun ActivityIcon(url: String) {
+    var bitmap by remember(url) { mutableStateOf<ImageBitmap?>(null) }
+
+    LaunchedEffect(url) {
+        bitmap = runCatching { withContext(Dispatchers.IO) { fetchImage(url) } }.getOrNull()
+    }
+
+    val image = bitmap ?: return
+
+    Image(
+        bitmap = image,
+        contentDescription = null,
+        modifier = Modifier.size(16.dp).clip(RoundedCornerShape(4.dp)),
+        contentScale = ContentScale.Fit,
+    )
 }
 
 @Composable

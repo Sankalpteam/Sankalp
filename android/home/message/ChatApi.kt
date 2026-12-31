@@ -34,6 +34,18 @@ data class ChatResponse(
 // One page a research answer came from.
 data class ChatSource(val title: String, val url: String)
 
+// What the server says it is doing right now, sent on the stream itself: a search, a page it
+// is reading, a tool it is running. The web shows these as the activity label, with the site
+// being read beside it, and this is the same pair.
+data class ChatStatus(val label: String, val icon: String = "")
+
+internal fun chatStatusLabel(stage: String, site: String): String = when (stage) {
+    "searching" -> "Searching the web…"
+    "reading" -> "Reading ${site.ifBlank { "the page" }}…"
+    "working" -> "Working…"
+    else -> "Thinking…"
+}
+
 // The pages a research answer used. They are no longer glued onto the end of the reply as
 // text: the reply keeps its own words and the sources are drawn as their own folded row
 // inside the answer card, the way the web draws them.
@@ -428,6 +440,7 @@ private const val MAX_AUDIO_BYTES = 8 * 1024 * 1024
         message: String,
         conversationId: String?,
         onMeta: suspend (String) -> Unit = {},
+        onStatus: suspend (ChatStatus) -> Unit = {},
         onDelta: suspend (String) -> Unit = {},
     ): ChatResponse {
         val token = requireAuthToken()
@@ -473,6 +486,17 @@ private const val MAX_AUDIO_BYTES = 8 * 1024 * 1024
                                 if (conversation.isNotBlank()) {
                                     withContext(Dispatchers.Main) { onMeta(conversation) }
                                 }
+                            }
+
+                            "status" -> {
+                                val status = ChatStatus(
+                                    label = chatStatusLabel(
+                                        stage = event.optString("stage"),
+                                        site = event.optString("site"),
+                                    ),
+                                    icon = event.optString("icon"),
+                                )
+                                withContext(Dispatchers.Main) { onStatus(status) }
                             }
 
                             "delta" -> {
