@@ -570,34 +570,84 @@
   // typing cannot diverge.
   // The pages the answer came from. One row per source, the title first because that is what a
   // person reads, the URL under it in the same copyable row the app uses.
+  function sourceIcon(url) {
+    try {
+      const host = new URL(url).hostname;
+      return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64`;
+    } catch {
+      return '';
+    }
+  }
+
+  // The sources are folded: a small row of site icons and the count. Tapping it shows the
+  // links. They used to be a block of full URLs under every answer.
   function sourcesBlock(sources) {
-    if (!Array.isArray(sources) || !sources.length) {
+    const rows = (Array.isArray(sources) ? sources : []).filter(source =>
+      String(source?.url || '').trim()
+    );
+
+    if (!rows.length) {
       return null;
     }
 
     const wrap = document.createElement('div');
     wrap.className = 'chat-sources';
 
-    const label = document.createElement('div');
-    label.className = 'chat-sources-label';
-    label.textContent = sources.length === 1 ? 'Source' : 'Sources';
-    wrap.appendChild(label);
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'chat-sources-toggle';
+    toggle.setAttribute('aria-expanded', 'false');
 
-    sources.forEach((source, index) => {
-      const url = String(source?.url || '').trim();
+    const icons = document.createElement('span');
+    icons.className = 'chat-sources-icons';
 
-      if (!url) {
+    rows.slice(0, 4).forEach(source => {
+      const url = String(source.url).trim();
+      const icon = sourceIcon(url);
+
+      if (!icon) {
         return;
       }
 
+      const image = document.createElement('img');
+      image.className = 'chat-source-icon';
+      image.src = icon;
+      image.alt = '';
+      image.width = 16;
+      image.height = 16;
+      image.addEventListener('error', () => image.remove());
+      icons.appendChild(image);
+    });
+
+    const count = document.createElement('span');
+    count.className = 'chat-sources-count';
+    count.textContent = rows.length === 1 ? '1 source' : `${rows.length} sources`;
+
+    toggle.appendChild(icons);
+    toggle.appendChild(count);
+    wrap.appendChild(toggle);
+
+    const list = document.createElement('div');
+    list.className = 'chat-sources-list';
+    list.hidden = true;
+
+    rows.forEach((source, index) => {
+      const url = String(source.url).trim();
       const title = document.createElement('div');
       title.className = index === 0 ? 'chat-source-title' : 'chat-source-title chat-gap';
       title.textContent = String(source?.title || url);
-      wrap.appendChild(title);
-      wrap.appendChild(linkRow(url, index === 0));
+      list.appendChild(title);
+      list.appendChild(linkRow(url, index === 0));
     });
 
-    return wrap.childElementCount > 1 ? wrap : null;
+    toggle.addEventListener('click', () => {
+      const open = list.hidden;
+      list.hidden = !open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    wrap.appendChild(list);
+    return wrap;
   }
 
   function chipsRow(chips) {
