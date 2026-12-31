@@ -183,7 +183,7 @@ window.initMenuProfile = function () {
       try {
         const user = window.SankalpVibeFirebase?.auth?.currentUser;
         if (user) {
-          const base = String(window.SANKALP_BACKEND || '').replace(/\/+$/, '') || 'https://indooneai.duckdns.org';
+          const base = String(window.SANKALP_BACKEND || '').replace(/\/+$/, '') || 'https://api.sankalp.indoworkspace.in';
           await fetch(base + '/api/profile', {
             method: 'POST',
             headers: {
