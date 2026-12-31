@@ -17,6 +17,9 @@ import java.util.UUID
 data class CloudChatMessage(
     val role: String,
     val content: String,
+    // The pages the answer came from, so the folded sources row is still there when a saved
+    // conversation is opened again - the web keeps them across a reload the same way.
+    val sources: List<ChatSource> = emptyList(),
 )
 
 data class CloudChatConversation(
@@ -67,6 +70,7 @@ class CloudChatRepository(
         conversationId: String,
         role: String,
         content: String,
+        sources: List<ChatSource> = emptyList(),
     ) = withContext(Dispatchers.IO) {
         require(conversationId.isNotBlank()) { "conversationId cannot be empty" }
         require(role == "user" || role == "assistant") { "message role must be user or assistant" }
@@ -100,14 +104,17 @@ class CloudChatRepository(
 
         val messageRef = conversation.collection("messages").document(UUID.randomUUID().toString())
         val batch = firestore.batch()
-        batch.set(
-            messageRef,
-            mapOf(
-                "role" to role,
-                "content" to content.trim(),
-                "createdAt" to now,
-            ),
+        val messageValues = mutableMapOf<String, Any?>(
+            "role" to role,
+            "content" to content.trim(),
+            "createdAt" to now,
         )
+        // Only on an answer that has them: a message document without the field reads as
+        // "no sources", which is what every message written before this was.
+        if (sources.isNotEmpty()) {
+            messageValues["sources"] = sourcesToFirestore(sources)
+        }
+        batch.set(messageRef, messageValues)
 
         // Incremented by the database, not read-and-written here.
         //
@@ -229,7 +236,7 @@ class CloudChatRepository(
         ).documents.mapNotNull { message ->
             val role = message.getString("role") ?: return@mapNotNull null
             val content = message.getString("content") ?: return@mapNotNull null
-            CloudChatMessage(role, content)
+            CloudChatMessage(role, content, sourcesFromFirestore(message.get("sources")))
         }
 
         CloudChatConversation(
@@ -261,7 +268,7 @@ class CloudChatRepository(
         ).documents.mapNotNull { message ->
             val role = message.getString("role") ?: return@mapNotNull null
             val content = message.getString("content") ?: return@mapNotNull null
-            CloudChatMessage(role, content)
+            CloudChatMessage(role, content, sourcesFromFirestore(message.get("sources")))
         }
 
         CloudChatConversation(
@@ -297,6 +304,21 @@ class CloudChatRepository(
         runCatching { ChatApi.deleteConversation(conversationId) }
             .onFailure { Log.w("SankalpChat", "Backend conversation delete failed", it) }
     }
+
+    private fun sourcesToFirestore(sources: List<ChatSource>): List<Map<String, String>> =
+        sources.map { source -> mapOf("title" to source.title, "url" to source.url) }
+
+    private fun sourcesFromFirestore(raw: Any?): List<ChatSource> =
+        (raw as? List<*>)?.mapNotNull { entry ->
+            val map = entry as? Map<*, *> ?: return@mapNotNull null
+            val url = (map["url"] as? String)?.trim().orEmpty()
+
+            if (url.isBlank()) {
+                null
+            } else {
+                ChatSource(title = (map["title"] as? String)?.trim().orEmpty(), url = url)
+            }
+        }.orEmpty()
 
     suspend fun cleanupExpiredConversations(maxAgeDays: Long = 7L) = withContext(Dispatchers.IO) {
         require(maxAgeDays > 0) { "maxAgeDays must be greater than zero" }

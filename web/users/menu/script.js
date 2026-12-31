@@ -339,10 +339,15 @@
   // is what a reload should show, and the tab restore must not put Home over it.
   window.isMenuPath = path => Boolean(knownPath(String(path || '').replace(/^#/, '').trim()));
 
+  // A menu page is a path of its own (/app/memory, /app/chat-history), not a hash: a hash is
+  // not a page, so a reload on one fell back to the landing page and the address could not be
+  // shared. The screen part of the address stays /app/home (or whatever screen is open).
   function rememberPath(path) {
     try {
       const url = new URL(window.location.href);
-      url.hash = path ? `#${path}` : '';
+      const screen = (url.pathname.match(/^\/app\/([a-z-]+)/) || [])[1] || 'home';
+      url.pathname = path ? `/app/${path}` : `/app/${screen}`;
+      url.hash = '';
       window.history.replaceState(null, '', url);
     } catch (error) {
       // A blocked history call must not break navigation itself.
@@ -350,8 +355,13 @@
   }
 
   function rememberedPath() {
-    const raw = String(window.location.hash || '').replace(/^#/, '').trim();
-    return raw ? knownPath(decodeURIComponent(raw)) : null;
+    try {
+      const raw = window.location.pathname.replace(/^\/+/, '').replace(/^app\//, '').replace(/\/+$/, '').trim();
+      if (!raw || raw === 'home' || raw === 'lobby' || raw === 'settings') return null;
+      return knownPath(decodeURIComponent(raw));
+    } catch (error) {
+      return null;
+    }
   }
 
   async function openPath(path, initializerName) {

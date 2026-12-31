@@ -25,6 +25,13 @@ window.SankalpVibePageState = window.SankalpVibePageState || {
 
       if (asked === 'login' || asked === 'signup' || asked === 'forgot-password') return;
 
+      // A menu page (a path of its own, like /app/memory) is not replaced by the screen it sits
+      // over: that would put the address back to /app/home and lose the page.
+      const menu = (window.location.pathname.match(/^\/app\/([a-z-]+)/) || [])[1];
+      if (menu && !['home', 'lobby', 'settings', 'add-account'].includes(menu) && window.isMenuPath?.(menu)) {
+        return;
+      }
+
       const target = '/app/' + encodeURIComponent(name);
       const here = window.location.pathname.replace(/\/+$/, '') || '/app';
 

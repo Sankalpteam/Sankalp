@@ -1,5 +1,6 @@
 package com.indoone.menu.trash
 
+import com.indoone.menu.AppBackButton
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -86,14 +87,9 @@ fun TrashScreen(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconButton(onClick = onBack) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                        contentDescription = "Back",
-                    )
-                }
+                AppBackButton(onClick = onBack)
                 Column(modifier = Modifier.padding(start = 4.dp)) {
-                    Text("Trash", fontSize = 21.sp, fontWeight = FontWeight.Bold, color = Color(0xFF2C2733))
+                    Text("Trash", fontSize = 21.sp, fontWeight = FontWeight.Bold, color = Color(0xFF17151D))
                     Text("Deleted accounts", Modifier.padding(top = 2.dp), color = Color(0xFF8A8492), fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
                 }
             }

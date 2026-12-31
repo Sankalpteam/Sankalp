@@ -1,5 +1,6 @@
 package com.indoone.menu.plugins
 
+import com.indoone.menu.AppBackButton
 import com.indoone.menu.plugins.mcp.McpPluginApi
 import com.indoone.menu.plugins.mcp.McpServer
 
@@ -12,6 +13,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -388,12 +390,7 @@ fun PluginsMenuScreen(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconButton(onClick = onBack) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                        contentDescription = "Back",
-                    )
-                }
+                AppBackButton(onClick = onBack)
                 Text(
                     text = "Plugins",
                     color = Ink,

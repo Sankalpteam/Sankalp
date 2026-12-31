@@ -1,5 +1,6 @@
 package com.indoone.menu.plugins.zoho_mail
 
+import com.indoone.menu.AppBackButton
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.Image
@@ -145,13 +146,7 @@ fun ZohoMailPluginMenuScreen(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconButton(onClick = onBack) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                        contentDescription = "Back",
-                        tint = ZohoAppPurple,
-                    )
-                }
+                AppBackButton(onClick = onBack)
                 Text(
                     text = "Zoho Mail",
                     color = ZohoInk,

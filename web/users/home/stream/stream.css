@@ -1,0 +1,29 @@
+/* The live status bubble. Moved out of the message stylesheet with its code. */
+.chat-bubble.chat-activity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The site being read, small, beside the label. */
+.chat-activity-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.chat-spinner {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.8px solid #dcd8e6;
+  border-top-color: #2a2a2a;
+  animation: chatSpin 800ms linear infinite;
+}
+
+@keyframes chatSpin {
+  to { transform: rotate(360deg); }

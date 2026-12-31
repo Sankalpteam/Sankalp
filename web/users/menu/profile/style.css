@@ -234,13 +234,22 @@
 }
 
 /* Option 46: the avatar is centred with the name under it, and a small row of counts follows. */
-.pf-hero,
-.pf-head {
+/* The hero is centred; the header stays a row, so the back arrow sits at the side
+   like every other screen's. */
+.pf-hero {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   gap: 8px;
+}
+
+.pf-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
 }
 
 .pf-avatar {

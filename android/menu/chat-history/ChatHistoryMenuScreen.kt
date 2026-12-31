@@ -1,5 +1,8 @@
 package com.indoone.menu.chathistory
 
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.clickable
+import com.indoone.menu.AppBackButton
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -52,6 +55,7 @@ import com.indoone.home.message.CloudChatConversation
 import com.indoone.home.message.CloudChatRepository
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
+import java.util.TimeZone
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
@@ -66,21 +70,27 @@ private val ChatHistoryDanger = Color(0xFFB4232B)
 
 // Today reads as a time, anything older as a date. HomeScreen.kt carries the
 // same helper for the welcome's "pick up where you left off" rows.
+//
+// Asia/Kolkata, always - the zone the web formats in, so the same conversation reads the same
+// on both. The phone's own zone put a chat in the wrong day for anyone whose device is set
+// elsewhere.
+private val IST_ZONE: TimeZone = TimeZone.getTimeZone("Asia/Kolkata")
+
 private fun historyWhenLabel(updatedAtMillis: Long): String {
     if (updatedAtMillis <= 0L) {
         return ""
     }
 
     val then = Date(updatedAtMillis)
-    val now = Calendar.getInstance()
-    val other = Calendar.getInstance().apply { time = then }
+    val now = Calendar.getInstance(IST_ZONE)
+    val other = Calendar.getInstance(IST_ZONE).apply { time = then }
     val sameDay = now.get(Calendar.YEAR) == other.get(Calendar.YEAR) &&
         now.get(Calendar.DAY_OF_YEAR) == other.get(Calendar.DAY_OF_YEAR)
 
     return SimpleDateFormat(
         if (sameDay) "h:mm a" else "d MMM",
         Locale.getDefault(),
-    ).format(then)
+    ).apply { timeZone = IST_ZONE }.format(then)
 }
 
 private fun historyMetaLine(chat: CloudChatConversation): String {
@@ -155,13 +165,7 @@ fun ChatHistoryMenuScreen(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconButton(onClick = onBack) {
-                    Icon(
-                        Icons.AutoMirrored.Outlined.ArrowBack,
-                        contentDescription = "Back",
-                        tint = Color(0xFF2A2A2A),
-                    )
-                }
+                AppBackButton(onClick = onBack)
                 Text(
                     "Chat History",
                     color = Color(0xFF272238),
@@ -262,8 +266,14 @@ fun ChatHistoryMenuScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                         contentPadding = PaddingValues(top = 6.dp, bottom = 18.dp),
                     ) {
-                        items(conversations, key = { it.id }) { chat ->
-                            ChatHistoryRow(
+                        items(conversations.chunked(2), key = { pair -> pair.first().id }) { pair ->
+                          Row(
+                              modifier = Modifier.fillMaxWidth(),
+                              horizontalArrangement = Arrangement.spacedBy(10.dp),
+                          ) {
+                            pair.forEach { chat ->
+                            Box(modifier = Modifier.weight(1f)) {
+                            ChatHistoryTile(
                                 chat = chat,
                                 onOpen = { onOpenChat(chat.id) },
                                 onDelete = {
@@ -296,6 +306,9 @@ fun ChatHistoryMenuScreen(
                                     }
                                 },
                             )
+                            }
+                            if (pair.size == 1) Box(modifier = Modifier.weight(1f))
+                          }
                         }
                     }
                 }
@@ -303,90 +316,68 @@ fun ChatHistoryMenuScreen(
         }
     }
 }
+}
 
-// The row: the 3dp purple edge the welcome's "pick up where you left off" rows
-// use, the conversation's own title, how big it is and when it was last
-// touched, and the actions behind one button so Delete is no longer a peer of
-// the row itself.
+// A tile of the two-column grid, as the web draws it: the title and its meta line, then an
+// Open and a Delete button under them.
 @Composable
-private fun ChatHistoryRow(
+private fun ChatHistoryTile(
     chat: CloudChatConversation,
     onOpen: () -> Unit,
     onDelete: () -> Unit,
 ) {
-    var menuOpen by remember { mutableStateOf(false) }
-
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
-        color = Color(0xFFFBF9FF),
-        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFECE4FA)),
+        color = Color.White,
+        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE6E4EE)),
         onClick = onOpen,
     ) {
-        Row(
-            modifier = Modifier.height(IntrinsicSize.Min),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(
-                Modifier
-                    .width(3.dp)
-                    .fillMaxHeight()
-                    .background(
-                        Brush.linearGradient(
-                            listOf(ChatHistoryPurple, ChatHistoryPurpleSoft),
-                        ),
-                    ),
+        Column(modifier = Modifier.fillMaxWidth().padding(13.dp)) {
+            Text(
+                chat.title,
+                color = ChatHistoryInk,
+                fontSize = 13.5.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
-
-            Column(
-                modifier = Modifier.weight(1f).padding(start = 13.dp, top = 12.dp, bottom = 12.dp),
+            Text(
+                historyMetaLine(chat),
+                modifier = Modifier.padding(top = 2.dp),
+                color = ChatHistoryMuted,
+                fontSize = 11.sp,
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    chat.title,
+                    "Open",
+                    modifier = Modifier
+                        .weight(1f)
+                        .background(Color(0xFFF1EFF6), RoundedCornerShape(10.dp))
+                        .clickable(onClick = onOpen)
+                        .padding(vertical = 7.dp),
                     color = ChatHistoryInk,
-                    fontSize = 13.5.sp,
+                    fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center,
                 )
                 Text(
-                    historyMetaLine(chat),
-                    modifier = Modifier.padding(top = 2.dp),
-                    color = ChatHistoryMuted,
-                    fontSize = 11.sp,
+                    "Delete",
+                    modifier = Modifier
+                        .weight(1f)
+                        .background(Color(0xFFFFF1F1), RoundedCornerShape(10.dp))
+                        .clickable(onClick = onDelete)
+                        .padding(vertical = 7.dp),
+                    color = ChatHistoryDanger,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    textAlign = TextAlign.Center,
                 )
-            }
-
-            Box {
-                IconButton(onClick = { menuOpen = true }) {
-                    Icon(
-                        Icons.Outlined.MoreHoriz,
-                        contentDescription = "Actions",
-                        modifier = Modifier.size(20.dp),
-                        tint = Color(0xFF8A8492),
-                    )
-                }
-
-                DropdownMenu(
-                    expanded = menuOpen,
-                    onDismissRequest = { menuOpen = false },
-                ) {
-                    DropdownMenuItem(
-                        text = { Text("Open") },
-                        onClick = {
-                            menuOpen = false
-                            onOpen()
-                        },
-                    )
-                    DropdownMenuItem(
-                        text = { Text("Delete", color = ChatHistoryDanger) },
-                        onClick = {
-                            menuOpen = false
-                            onDelete()
-                        },
-                    )
-                }
             }
         }
     }
 }
+
