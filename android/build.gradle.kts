@@ -23,7 +23,7 @@ android {
             "terminal" -> "terminal"
             else -> "main"
         }
-        val defaultBackendUrl = "https://indooneai.duckdns.org"
+        val defaultBackendUrl = "https://api.sankalp.indoworkspace.in"
         // An empty environment value is not a URL: the build set it to '' on main and every message
         // answered "Sankalp backend URL is not configured".
         val backendUrl = System.getenv("INDOONE_BACKEND_URL")?.takeIf { it.isNotBlank() } ?: defaultBackendUrl

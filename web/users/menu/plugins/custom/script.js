@@ -28,7 +28,7 @@ window.initMenuPluginsCustom = function () {
 
     function base() {
       const value = String(window.SANKALP_BACKEND || '').replace(/\/+$/, '');
-      return value || 'https://indooneai.duckdns.org';
+      return value || 'https://api.sankalp.indoworkspace.in';
     }
 
     async function api(path, options) {
