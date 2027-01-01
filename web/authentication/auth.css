@@ -911,13 +911,17 @@
   z-index: 1;
 }
 
+/* The tile is the same as the Eyemail logo tile: a translucent rounded square with a thin
+   white border, the mark sitting inside it. It was a solid white square before, which stood
+   out against the blue panel. */
 .overlay.indoone-auth-screen .auth-brand-logo {
   width: 38px;
   height: 38px;
   border-radius: 12px;
   background: rgba(255,255,255,.14);
   border: 1px solid rgba(255,255,255,.22);
-  padding: 6px;
+  padding: 7px;
+  object-fit: contain;
 }
 
 .overlay.indoone-auth-screen .auth-brand-title {
