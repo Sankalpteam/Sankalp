@@ -2,11 +2,24 @@
 // use, so it is handed to our backend at once; the tokens stay on the server.
 (() => {
   const params = new URLSearchParams(window.location.search);
-  const code = params.get('code');
+
+  let code = params.get('code');
 
   if (!code) {
+    try {
+      code = sessionStorage.getItem('sankalp_indo_code');
+    } catch (_) {
+      code = '';
+    }
+  }
+
+  if (!code || String(code).trim().length < 8) {
     return;
   }
+
+  try {
+    sessionStorage.removeItem('sankalp_indo_code');
+  } catch (_) {}
 
   const backend = String(window.SANKALP_BACKEND || '').replace(/\/+$/, '');
 
