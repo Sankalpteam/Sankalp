@@ -1080,3 +1080,31 @@
   font-weight: 600;
   text-decoration: none;
 }
+
+/* Phone: one column, and the brand panel is hidden exactly as the Eyemail page does it.
+   The later desktop rules above had put the two columns back over the media query. */
+@media (max-width: 900px) {
+  .overlay.indoone-auth-screen {
+    padding: 0;
+  }
+
+  .overlay.indoone-auth-screen .auth-page {
+    grid-template-columns: 1fr;
+    gap: 0;
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  .overlay.indoone-auth-screen .auth-brand {
+    display: none;
+  }
+
+  .overlay.indoone-auth-screen .auth-side {
+    padding: 28px 20px;
+    justify-content: flex-start;
+  }
+
+  .overlay.indoone-auth-screen .auth-side > * {
+    max-width: none;
+  }
+}
