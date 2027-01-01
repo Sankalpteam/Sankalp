@@ -13,19 +13,21 @@
     }
   }
 
-  if (!code || String(code).trim().length < 8) {
+  code = String(code || '').trim();
+
+  if (!code) {
     return;
   }
-
-  try {
-    sessionStorage.removeItem('sankalp_indo_code');
-  } catch (_) {}
 
   const backend = String(window.SANKALP_BACKEND || '').replace(/\/+$/, '');
 
   if (!backend) {
     return;
   }
+
+  // Keep the boot gate from drawing the sign-in screen or rewriting the address while the
+  // one-time code is being exchanged. Without this, the app boot could remove ?code=.
+  window.__sankalpIndoSigningIn = true;
 
   params.delete('code');
 
@@ -42,14 +44,29 @@
     .then(result => {
       if (result && result.signed_in) {
         try {
-          localStorage.setItem('sankalp_indo_account', String(result.user_id || ''));
+          localStorage.setItem('sankalp_indo_account', String(result.user_id || 'signed-in'));
         } catch (_) {}
+        try {
+          sessionStorage.removeItem('sankalp_indo_code');
+        } catch (_) {}
+        window.history.replaceState(null, '', clean);
+        window.location.replace('/app/home');
+        return;
       }
 
+      // The server refused the code. It is single use, so the stash is dropped and the
+      // person gets the sign-in screen again instead of a signed-out Home.
+      window.__sankalpIndoSigningIn = false;
+      try {
+        sessionStorage.removeItem('sankalp_indo_code');
+      } catch (_) {}
       window.history.replaceState(null, '', clean);
-      window.location.replace('/app/home');
+      window.SankalpVibeAuthUI?.showLogin?.();
     })
     .catch(() => {
+      // A network failure may not have consumed the code; keep the stash for a reload.
+      window.__sankalpIndoSigningIn = false;
       window.history.replaceState(null, '', clean);
+      window.SankalpVibeAuthUI?.showLogin?.();
     });
 })();

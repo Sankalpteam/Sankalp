@@ -37,10 +37,12 @@ window.SankalpVibePageState = window.SankalpVibePageState || {
       }
 
       const target = '/app/' + encodeURIComponent(name);
+      const signInCode = new URLSearchParams(window.location.search).get('code');
+      const keepCode = signInCode ? `?code=${encodeURIComponent(signInCode)}` : '';
       const here = window.location.pathname.replace(/\/+$/, '') || '/app';
 
-      if (here !== target.replace(/\/+$/, '')) {
-        history.replaceState(null, '', target + window.location.hash);
+      if (here !== target.replace(/\/+$/, '') || keepCode) {
+        history.replaceState(null, '', target + keepCode + window.location.hash);
       }
     } catch (_) {}
   },
