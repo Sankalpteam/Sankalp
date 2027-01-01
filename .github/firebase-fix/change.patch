@@ -1,0 +1,239 @@
+diff --git a/web/authentication/indo-code.js b/web/authentication/indo-code.js
+index f054c13..c47d962 100644
+--- a/web/authentication/indo-code.js
++++ b/web/authentication/indo-code.js
+@@ -29,6 +29,87 @@
+   // one-time code is being exchanged. Without this, the app boot could remove ?code=.
+   window.__sankalpIndoSigningIn = true;
+ 
++  const AUTH_UID_KEYS = [
++    'sankalp_otp_verified_uid',
++    'indoone_otp_verified_uid',
++    'sankalp_authenticated_uid',
++    'indoone_authenticated_uid'
++  ];
++
++  function signInWithFirebase(customToken) {
++    const auth = window.SankalpVibeFirebase?.auth;
++
++    if (!auth || !customToken || typeof auth.signInWithCustomToken !== 'function') {
++      return Promise.resolve(null);
++    }
++
++    return auth.signInWithCustomToken(customToken)
++      .then(credential => credential?.user || auth.currentUser || null);
++  }
++
++  // The app's profile record keeps the email the same way the OTP sign-in does. The new
++  // Firebase project has no Realtime Database, so a failure here is ignored.
++  function syncProfile(user, result, email) {
++    try {
++      const database = window.SankalpVibeFirebase?.database;
++
++      if (!database || !user?.uid) {
++        return;
++      }
++
++      const payload = {
++        uid: user.uid,
++        email: user.email || email,
++        updatedAt: Date.now()
++      };
++
++      if (result.full_name) {
++        payload.name = result.full_name;
++      }
++
++      void database.ref(`users/${user.uid}/profile`).update(payload).catch(() => {});
++    } catch (_) {
++      // The session still works without the profile copy.
++    }
++  }
++
++  function remember(result, user) {
++    const uid = String(user?.uid || result.firebase_uid || '').trim();
++    const email = String(result.user_id || result.email || user?.email || '').trim().toLowerCase();
++
++    try {
++      localStorage.setItem('sankalp_indo_account', uid || email || 'signed-in');
++
++      if (email) {
++        localStorage.setItem('sankalp_indo_email', email);
++      }
++
++      if (result.full_name) {
++        localStorage.setItem('sankalp_indo_full_name', String(result.full_name));
++      }
++
++      if (uid) {
++        for (const key of AUTH_UID_KEYS) {
++          localStorage.setItem(key, uid);
++        }
++      }
++    } catch (_) {
++      // A browser that blocks storage cannot keep the session; the server still answered.
++    }
++
++    syncProfile(user, result, email);
++  }
++
++  function clearRemembered() {
++    try {
++      sessionStorage.removeItem('sankalp_indo_code');
++    } catch (_) {}
++
++    try {
++      localStorage.removeItem('sankalp_indo_account');
++    } catch (_) {}
++  }
++
+   params.delete('code');
+ 
+   const clean = window.location.pathname +
+@@ -42,30 +123,32 @@
+   })
+     .then(response => (response.ok ? response.json() : null))
+     .then(result => {
+-      if (result && result.signed_in) {
+-        try {
+-          localStorage.setItem('sankalp_indo_account', String(result.user_id || 'signed-in'));
+-        } catch (_) {}
+-        try {
+-          sessionStorage.removeItem('sankalp_indo_code');
+-        } catch (_) {}
+-        window.history.replaceState(null, '', clean);
+-        window.location.replace('/app/home');
+-        return;
++      if (!result || !result.signed_in) {
++        throw new Error('The sign-in code was refused.');
+       }
+ 
+-      // The server refused the code. It is single use, so the stash is dropped and the
+-      // person gets the sign-in screen again instead of a signed-out Home.
+-      window.__sankalpIndoSigningIn = false;
++      return signInWithFirebase(result.firebase_token)
++        .catch(error => {
++          console.warn('Sankalp Firebase sign-in failed; keeping the Indo Account session:', error);
++          return null;
++        })
++        .then(user => ({ result, user }));
++    })
++    .then(({ result, user }) => {
++      remember(result, user);
++
+       try {
+         sessionStorage.removeItem('sankalp_indo_code');
+       } catch (_) {}
++
+       window.history.replaceState(null, '', clean);
+-      window.SankalpVibeAuthUI?.showLogin?.();
++      window.location.replace('/app/home');
+     })
+     .catch(() => {
+-      // A network failure may not have consumed the code; keep the stash for a reload.
++      // The server refused the code. It is single use, so the stash is dropped and the
++      // person gets the sign-in screen again instead of a signed-out Home.
+       window.__sankalpIndoSigningIn = false;
++      clearRemembered();
+       window.history.replaceState(null, '', clean);
+       window.SankalpVibeAuthUI?.showLogin?.();
+     });
+diff --git a/web/users/home/chat-home.js b/web/users/home/chat-home.js
+index d3a1d0a..44f5ff6 100644
+--- a/web/users/home/chat-home.js
++++ b/web/users/home/chat-home.js
+@@ -7,7 +7,7 @@
+     // chat-api.js was written but never listed here, so window.SankalpVibeChatApi
+     // was undefined and both the composer and Vibe threw the moment they tried
+     // to send. It goes first, because the others call it.
+-    'home/message/chat-api.js?v=20261115a',
++    'home/message/chat-api.js?v=20270101a',
+     'home/message/cloud-chat.js?v=20261231g',
+     'home/message/chat-store.js?v=20261231c',
+     // The in-flight record. It has to load with the store, before anything can send.
+diff --git a/web/users/home/message/chat-api.js b/web/users/home/message/chat-api.js
+index 000cffb..a828430 100644
+--- a/web/users/home/message/chat-api.js
++++ b/web/users/home/message/chat-api.js
+@@ -22,7 +22,9 @@
+   const MAX_TOTAL_BYTES = 20000000;
+ 
+   function firebaseUser() {
+-    return window.firebase?.auth?.().currentUser || null;
++    return window.SankalpVibeFirebase?.auth?.currentUser ||
++      window.firebase?.auth?.()?.currentUser ||
++      null;
+   }
+ 
+   async function authToken() {
+diff --git a/web/users/index.html b/web/users/index.html
+index d6a8f29..de13aa0 100644
+--- a/web/users/index.html
++++ b/web/users/index.html
+@@ -946,13 +946,13 @@
+   <script src="authentication/firebase-auth-otp.js?v=20261227c"></script>
+   <script src="authentication/auth-session-persistence.js?v=20261227c"></script>
+   <script src="authentication/forgot-password/script.js?v=20261227c"></script>
+-  <script src="authentication/indo-code.js?v=20270101c"></script>
++  <script src="authentication/indo-code.js?v=20270101d"></script>
+   <script src="authentication/auth-page.js?v=20270101d"></script>
+   <script src="authentication/login/login.js?v=20261227c"></script>
+   <script src="authentication/sign-up/signup.js?v=20261227c"></script>
+ 
+   <script src="home/home.js?v=20261229h"></script>
+-  <script src="home/chat-home.js?v=20261231i"></script>
++  <script src="home/chat-home.js?v=20270101a"></script>
+   <script src="shared/branding.js?v=20261227c"></script>
+   <script src="shared/app-icons.js?v=20261227c"></script>
+   <!-- One place that turns a failure into a sentence. Screens used to invent their own, and
+@@ -980,7 +980,7 @@
+   <script src="lobby/accounts/accounts-view.js?v=20261227c"></script>
+   <script src="shared/favorite.js?v=20261227c"></script>
+ 
+-  <script src="settings/profile/script.js?v=20261227c"></script>
++  <script src="settings/profile/script.js?v=20270101a"></script>
+   <script src="settings/update/script.js?v=20261227c"></script>
+   <script src="settings/profile/change-mobile-number/script.js?v=20261227c"></script>
+   <script src="settings/profile/change-email/script.js?v=20261227c"></script>
+@@ -989,7 +989,7 @@
+   <script src="shared/navigation.js?v=20261227c"></script>
+   <script src="shared/navigation-icons.js?v=20261227c"></script>
+ 
+-  <script src="shared/events.js?v=20270101d"></script>
++  <script src="shared/events.js?v=20270101e"></script>
+   <script src="shared/safe-layout/safe-layout.js?v=20261227c"></script>
+ 
+   <!-- Leaving the splash.
+diff --git a/web/users/settings/profile/script.js b/web/users/settings/profile/script.js
+index 33d3de8..714b17c 100644
+--- a/web/users/settings/profile/script.js
++++ b/web/users/settings/profile/script.js
+@@ -38,6 +38,16 @@
+     return window.SankalpVibeFirebase?.auth?.currentUser || null;
+   }
+ 
++  // The address Indo Account signed in with, kept for a session where the Firebase user is
++  // not restored yet.
++  function indoAccountEmail() {
++    try {
++      return String(localStorage.getItem('sankalp_indo_email') || '').trim();
++    } catch (_) {
++      return '';
++    }
++  }
++
+   // The app's sentence, word for word, from the status answer.
+   function connectionSummary(status) {
+     if (status?.connected && String(status.emailAddress || '').trim()) {
+@@ -92,7 +102,10 @@
+     const phone = document.getElementById('profilePhone');
+ 
+     if (email) {
+-      email.textContent = user?.email || 'Email not available';
++      email.textContent =
++        String(user?.email || '').trim() ||
++        indoAccountEmail() ||
++        'Email not available';
+     }
+ 
+     if (phone) {
