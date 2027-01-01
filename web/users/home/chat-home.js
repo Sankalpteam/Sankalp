@@ -25,12 +25,12 @@
     'home/send/send.js?v=20261231i',
     // Share chat and rename chat: the two actions the app has and the web did not.
     'home/message/chat-actions.js?v=20270101b',
-    'home/voice/voice.js?v=20261019f',
+    'home/voice/voice.js?v=20270101a',
     'home/plus/plus.js?v=20261018b',
     'home/plus/camera/camera.js?v=20261018b',
     'home/plus/photos/photos.js?v=20261018b',
     'home/plus/files/files.js?v=20261018b',
-    'vibe/vibe-live.js?v=20261023a',
+    'vibe/vibe-live.js?v=20270101a',
     // Before vibe.js, because vibe.js calls it the first time the state becomes Connecting.
     'vibe/vibe-ring.js?v=20261216a',
     'vibe/vibe.js?v=20261216a'
@@ -194,6 +194,16 @@
     } catch (error) {
       // Not signed in, or the profile is unreachable. The greeting still works.
       name = '';
+    }
+
+    // The name Indo Account returned at sign-in, kept on this device for when the backend
+    // profile cannot be reached yet.
+    if (!name) {
+      try {
+        name = String(localStorage.getItem('sankalp_indo_full_name') || '').trim();
+      } catch (_) {
+        name = '';
+      }
     }
 
     // Built with textContent, never innerHTML: the name comes from the account.
