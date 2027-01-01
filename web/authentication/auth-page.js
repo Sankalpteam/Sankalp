@@ -323,11 +323,24 @@
     });
   }
 
+  // The address bar names the screen: /signin or /signup, never /app/home while the sign-in
+  // screen is what is on display.
+  function setAddress(path) {
+    try {
+      if (window.location.pathname !== path) {
+        window.history.replaceState(null, '', path);
+      }
+    } catch (error) {
+      console.warn('Sankalp address could not be set:', error);
+    }
+  }
+
   function showLogin() {
     if (!renderScreen('login', indoAccountHtml('login'))) {
       return;
     }
 
+    setAddress('/signin');
     bindIndoAccount('login');
   }
 
@@ -336,6 +349,7 @@
       return;
     }
 
+    setAddress('/signup');
     bindIndoAccount('signup');
   }
 
