@@ -214,8 +214,6 @@
   <link rel="stylesheet" href="settings/settings.css?v=20261229b" />
   <link rel="stylesheet" href="settings/profile/style.css?v=20261229v" />
   <link rel="stylesheet" href="settings/update/style.css?v=20261229v" />
-  <link rel="stylesheet" href="settings/profile/change-email/style.css?v=20261229v" />
-  <link rel="stylesheet" href="settings/profile/change-mobile-number/style.css?v=20261229v" />
   <link rel="stylesheet" href="authentication/auth.css?v=20270101b" />
   <link rel="stylesheet" href="authentication/forgot-password/style.css?v=20261229v" />
 </head>
@@ -642,15 +640,6 @@
       <button
         type="button"
         class="drawer-item"
-        data-action="profile"
-      >
-        <span data-app-icon="personOutline"></span>
-        <span>Profile</span>
-      </button>
-
-      <button
-        type="button"
-        class="drawer-item"
         data-action="memory"
       >
         <span data-app-icon="memory"></span>
@@ -930,26 +919,16 @@
   </noscript>
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
   <!-- The backend address. Without this file window.SANKALP_BACKEND is undefined, every call the
        page makes goes to the site's own origin instead of the API, and each one 404s - which the
        Plugins screen reports as "could not reach its server". config.js was loaded by four pages and
        this was not one of them. -->
   <script src="config.js?v=20261227c"></script>
-  <script src="authentication/firebase-config.js?v=20261227c"></script>
-  <script src="authentication/firebase-auth.js?v=20261227c"></script>
-  <script src="authentication/indoverification.js?v=20261227c"></script>
+  <script src="authentication/firebase-config.js?v=20270102a"></script>
   <script src="authentication/consent.js?v=20261227c"></script>
-  <script src="authentication/firebase-auth-otp.js?v=20261227c"></script>
-  <script src="authentication/auth-session-persistence.js?v=20261227c"></script>
-  <script src="authentication/forgot-password/script.js?v=20261227c"></script>
-  <script src="authentication/indo-code.js?v=20270101e"></script>
-  <script src="authentication/auth-page.js?v=20270101d"></script>
-  <script src="authentication/login/login.js?v=20261227c"></script>
-  <script src="authentication/sign-up/signup.js?v=20261227c"></script>
+  <script src="authentication/indo-code.js?v=20270102a"></script>
+  <script src="authentication/auth-page.js?v=20270102a"></script>
 
   <script src="home/home.js?v=20261229h"></script>
   <script src="home/chat-home.js?v=20270101c"></script>
@@ -966,13 +945,13 @@
        It was written and then never loaded by anything, so all three reported
        "Cannot read properties of undefined (reading 'readProfile')" instead of
        showing their data. -->
-  <script src="menu/data/user-data.js?v=20270101d"></script>
+  <script src="menu/data/user-data.js?v=20270102a"></script>
   <script src="shared/cloud-accounts.js?v=20261227c"></script>
   <script src="lobby/accounts/totp.js?v=20261227c"></script>
   <script src="authentication/secure-session.js?v=20261227c"></script>
   <script src="shared/persistence.js?v=20261227c"></script>
 
-  <script src="menu/script.js?v=20270101c"></script>
+  <script src="menu/script.js?v=20270102a"></script>
   <script src="lobby/accounts/search/script.js?v=20261227c"></script>
   <script src="lobby/accounts/accounts/edit/script.js?v=20261227c"></script>
   <script src="lobby/accounts/accounts/edit/edit.js?v=20261227c"></script>
@@ -980,16 +959,14 @@
   <script src="lobby/accounts/accounts-view.js?v=20261227c"></script>
   <script src="shared/favorite.js?v=20261227c"></script>
 
-  <script src="settings/profile/script.js?v=20270101a"></script>
+  <script src="settings/profile/script.js?v=20270102a"></script>
   <script src="settings/update/script.js?v=20261227c"></script>
-  <script src="settings/profile/change-mobile-number/script.js?v=20261227c"></script>
-  <script src="settings/profile/change-email/script.js?v=20261227c"></script>
   <script src="settings/settings.js?v=20261229h"></script>
 
   <script src="shared/navigation.js?v=20261227c"></script>
   <script src="shared/navigation-icons.js?v=20261227c"></script>
 
-  <script src="shared/events.js?v=20270101f"></script>
+  <script src="shared/events.js?v=20270102a"></script>
   <script src="shared/safe-layout/safe-layout.js?v=20261227c"></script>
 
   <!-- Leaving the splash.

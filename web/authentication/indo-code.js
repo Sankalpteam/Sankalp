@@ -29,75 +29,15 @@
   // one-time code is being exchanged. Without this, the app boot could remove ?code=.
   window.__sankalpIndoSigningIn = true;
 
-  const AUTH_UID_KEYS = [
-    'sankalp_otp_verified_uid',
-    'indoone_otp_verified_uid',
-    'sankalp_authenticated_uid',
-    'indoone_authenticated_uid'
-  ];
-  // Signed by the backend at the same time as the Firebase custom token. Chat uses this when
-  // the browser could not become a Firebase user, so sending a message still works.
+  // The browser keeps only the backend session id. It never receives or stores an Indo
+  // Account token or a Firebase token.
   const SESSION_TOKEN_KEY = 'sankalp_session_token';
 
-  function signInWithFirebase(customToken) {
-    const auth = window.SankalpVibeFirebase?.auth;
-
-    if (!auth || !customToken || typeof auth.signInWithCustomToken !== 'function') {
-      return Promise.resolve(null);
-    }
-
-    return auth.signInWithCustomToken(customToken)
-      .then(credential => credential?.user || auth.currentUser || null);
-  }
-
-  // The app's profile record keeps the email the same way the OTP sign-in does. The new
-  // Firebase project has no Realtime Database, so a failure here is ignored.
-  function syncProfile(user, result, email) {
-    try {
-      const database = window.SankalpVibeFirebase?.database;
-
-      if (!database || !user?.uid) {
-        return;
-      }
-
-      const payload = {
-        uid: user.uid,
-        email: user.email || email,
-        updatedAt: Date.now()
-      };
-
-      if (result.full_name) {
-        payload.name = result.full_name;
-      }
-
-      void database.ref(`users/${user.uid}/profile`).update(payload).catch(() => {});
-    } catch (_) {
-      // The session still works without the profile copy.
-    }
-  }
-
-  function remember(result, user) {
-    const uid = String(user?.uid || result.firebase_uid || '').trim();
-    const email = String(result.user_id || result.email || user?.email || '').trim().toLowerCase();
+  function remember(result) {
+    const sessionToken = String(result.session_token || '').trim();
 
     try {
-      localStorage.setItem('sankalp_indo_account', uid || email || 'signed-in');
-
-      if (email) {
-        localStorage.setItem('sankalp_indo_email', email);
-      }
-
-      if (result.full_name) {
-        localStorage.setItem('sankalp_indo_full_name', String(result.full_name));
-      }
-
-      if (uid) {
-        for (const key of AUTH_UID_KEYS) {
-          localStorage.setItem(key, uid);
-        }
-      }
-
-      const sessionToken = String(result.session_token || '').trim();
+      localStorage.setItem('sankalp_indo_account', 'signed-in');
 
       if (sessionToken) {
         localStorage.setItem(SESSION_TOKEN_KEY, sessionToken);
@@ -106,13 +46,9 @@
       // A browser that blocks storage cannot keep the session; the server still answered.
     }
 
-    if (!user) {
-      console.warn(
-        'Sankalp signed in without a Firebase session; chat will use the backend session token.'
-      );
+    if (!sessionToken) {
+      console.warn('Sankalp signed in without a backend session token.');
     }
-
-    syncProfile(user, result, email);
   }
 
   function clearRemembered() {
@@ -122,13 +58,7 @@
 
     for (const storage of [localStorage, sessionStorage]) {
       try {
-        for (const key of [
-          'sankalp_indo_account',
-          'sankalp_indo_email',
-          'sankalp_indo_full_name',
-          SESSION_TOKEN_KEY,
-          ...AUTH_UID_KEYS
-        ]) {
+        for (const key of ['sankalp_indo_account', SESSION_TOKEN_KEY]) {
           storage.removeItem(key);
         }
       } catch (_) {}
@@ -152,19 +82,23 @@
         throw new Error('The sign-in code was refused.');
       }
 
-      return signInWithFirebase(result.firebase_token)
-        .catch(error => {
-          console.warn('Sankalp Firebase sign-in failed; keeping the Indo Account session:', error);
-          return null;
-        })
-        .then(user => ({ result, user }));
+      return result;
     })
-    .then(({ result, user }) => {
-      remember(result, user);
+    .then(result => {
+      remember(result);
 
       try {
         sessionStorage.removeItem('sankalp_indo_code');
       } catch (_) {}
+
+      // Refresh the profile from the backend at sign-in. Nothing is copied locally.
+      const token = String(result.session_token || '').trim();
+      if (token) {
+        void fetch(`${backend}/api/v1/me`, {
+          headers: { Authorization: `Bearer ${token}` },
+          cache: 'no-store'
+        }).catch(() => {});
+      }
 
       window.history.replaceState(null, '', clean);
       window.location.replace('/app/home');

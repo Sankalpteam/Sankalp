@@ -298,10 +298,6 @@
     const thinkingShownAt = Date.now();
     const THINKING_MIN_MS = 900;
 
-    void window.SankalpVibeCloudChat
-      ?.appendMessage?.(conversationId, 'user', text || message)
-      .catch(error => console.warn('Sankalp chat save failed:', error));
-
     window.SankalpVibeInflight?.begin({
       conversationId,
       text: message,
@@ -467,9 +463,6 @@
         paint(null);
       }
 
-      void window.SankalpVibeCloudChat
-        ?.appendMessage?.(result.conversationId, 'assistant', result.reply, result.sources || [])
-        .catch(error => console.warn('Sankalp chat save failed:', error));
     } catch (error) {
       if (error?.name === 'AbortError') {
         // Stopping a reply is a finished turn, not an abandoned one. The record stayed behind

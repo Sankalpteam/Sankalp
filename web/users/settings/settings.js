@@ -37,7 +37,7 @@
       id: 'profile',
       title: 'Profile',
       section: 'PROFILE',
-      subtitle: 'Your name, email and mobile number',
+      subtitle: 'Your Indo Account name, email and plan',
       icon: 'profile',
       // Opened through the menu loader, exactly like Danger Zone and Log out,
       // so Profile is a full page rather than a dimmed card over the app.

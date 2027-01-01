@@ -14,7 +14,7 @@
   // plugins page went on showing a provider that had been removed weeks earlier.
   // Bumped whenever a menu feature's own script or stylesheet changes: the browser keeps the
   // old copy otherwise, and a fix can be deployed and still not be the code the page runs.
-  const ASSET_VERSION = '20270101c';
+  const ASSET_VERSION = '20270102a';
   let suppressNextUnderlyingClick = false;
 
   const featureInitializers = {
@@ -28,15 +28,13 @@
     'settings-about': 'initSettingsAbout',
     'danger-zone': 'initMenuDangerZone',
     logout: 'initMenuLogout',
-    profile: 'initMenuProfile',
     account: 'initMenuAccount',
     memory: 'initMenuMemory',
     'chat-history': 'initMenuChatHistory',
     usage: 'initMenuUsage',
     plugins: 'initMenuPlugins',
     update: 'initMenuUpdate',
-    'change-mobile-number': 'initMenuChangeMobile',
-    'change-email': 'initMenuChangeEmail'
+    'change-mobile-number': 'initMenuChangeMobile'
   };
 
   // Two sections moved out of the menu and into settings, and one was renamed
@@ -75,7 +73,6 @@
     'settings-about': 'settings/about',
     update: 'settings/update',
     'change-mobile-number': 'settings/profile/change-mobile-number',
-    'change-email': 'settings/profile/change-email',
     // Same trap as the delete screen: this one lives inside settings/logout, and a nested
     // path does not inherit its parent's prefix.
     'logout/this-device': 'settings/logout/this-device'

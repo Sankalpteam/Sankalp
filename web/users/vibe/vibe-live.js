@@ -321,7 +321,7 @@
 
       if (!name) {
         try {
-          name = String(localStorage.getItem('sankalp_indo_full_name') || '').trim();
+          name = String('' || '').trim();
         } catch (error) {}
       }
 

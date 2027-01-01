@@ -196,16 +196,6 @@
       name = '';
     }
 
-    // The name Indo Account returned at sign-in, kept on this device for when the backend
-    // profile cannot be reached yet.
-    if (!name) {
-      try {
-        name = String(localStorage.getItem('sankalp_indo_full_name') || '').trim();
-      } catch (_) {
-        name = '';
-      }
-    }
-
     // Built with textContent, never innerHTML: the name comes from the account.
     title.textContent = '';
 
