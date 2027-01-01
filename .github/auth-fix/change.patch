@@ -1,0 +1,219 @@
+diff --git a/web/authentication/auth-page.js b/web/authentication/auth-page.js
+index 25ff4bc..d0f889b 100644
+--- a/web/authentication/auth-page.js
++++ b/web/authentication/auth-page.js
+@@ -332,8 +332,10 @@
+   // screen is what is on display.
+   function setAddress(path) {
+     try {
+-      if (window.location.pathname !== path) {
+-        window.history.replaceState(null, '', path);
++      const search = window.location.search || '';
++      const next = path + search;
++      if (window.location.pathname + window.location.search !== next) {
++        window.history.replaceState(null, '', next);
+       }
+     } catch (error) {
+       console.warn('Sankalp address could not be set:', error);
+@@ -648,6 +650,10 @@
+   window.SankalpVibeAuthUI = api;
+ 
+   function init() {
++    // An Indo Account code is being exchanged right now. Do not draw the sign-in screen or
++    // rewrite the address over it; the exchange redirects to Home when it finishes.
++    if (window.__sankalpIndoSigningIn) return;
++
+     // An explicit ?screen= is a request from a person, not a default. The landing page links
+     // /app/login/ and /app/signup/ here, and so does any support message that says "sign in".
+     // Those have to work even when this browser still holds a session - which is exactly the
+@@ -13,20 +13,22 @@
+     }
+   }
+ 
+-  if (!code || String(code).trim().length < 8) {
++  code = String(code || '').trim();
++
++  if (!code) {
+     return;
+   }
+ 
+-  try {
+-    sessionStorage.removeItem('sankalp_indo_code');
+-  } catch (_) {}
+-
+   const backend = String(window.SANKALP_BACKEND || '').replace(/\/+$/, '');
+ 
+   if (!backend) {
+     return;
+   }
+ 
++  // Keep the boot gate from drawing the sign-in screen or rewriting the address while the
++  // one-time code is being exchanged. Without this, the app boot could remove ?code=.
++  window.__sankalpIndoSigningIn = true;
++
+   params.delete('code');
+ 
+   const clean = window.location.pathname +
+@@ -42,14 +44,29 @@
+     .then(result => {
+       if (result && result.signed_in) {
+         try {
+-          localStorage.setItem('sankalp_indo_account', String(result.user_id || ''));
++          localStorage.setItem('sankalp_indo_account', String(result.user_id || 'signed-in'));
++        } catch (_) {}
++        try {
++          sessionStorage.removeItem('sankalp_indo_code');
+         } catch (_) {}
++        window.history.replaceState(null, '', clean);
++        window.location.replace('/app/home');
++        return;
+       }
+ 
++      // The server refused the code. It is single use, so the stash is dropped and the
++      // person gets the sign-in screen again instead of a signed-out Home.
++      window.__sankalpIndoSigningIn = false;
++      try {
++        sessionStorage.removeItem('sankalp_indo_code');
++      } catch (_) {}
+       window.history.replaceState(null, '', clean);
+-      window.location.replace('/app/home');
++      window.SankalpVibeAuthUI?.showLogin?.();
+     })
+     .catch(() => {
++      // A network failure may not have consumed the code; keep the stash for a reload.
++      window.__sankalpIndoSigningIn = false;
+       window.history.replaceState(null, '', clean);
++      window.SankalpVibeAuthUI?.showLogin?.();
+     });
+ })();
+diff --git a/web/users/index.html b/web/users/index.html
+index 12feb44..d6a8f29 100644
+--- a/web/users/index.html
++++ b/web/users/index.html
+@@ -946,8 +946,8 @@
+   <script src="authentication/firebase-auth-otp.js?v=20261227c"></script>
+   <script src="authentication/auth-session-persistence.js?v=20261227c"></script>
+   <script src="authentication/forgot-password/script.js?v=20261227c"></script>
+-  <script src="authentication/indo-code.js?v=20270101b"></script>
+-  <script src="authentication/auth-page.js?v=20270101c"></script>
++  <script src="authentication/indo-code.js?v=20270101c"></script>
++  <script src="authentication/auth-page.js?v=20270101d"></script>
+   <script src="authentication/login/login.js?v=20261227c"></script>
+   <script src="authentication/sign-up/signup.js?v=20261227c"></script>
+ 
+@@ -958,7 +958,7 @@
+   <!-- One place that turns a failure into a sentence. Screens used to invent their own, and
+        some of them showed the machinery: "Sankalp backend returned 401". -->
+   <script src="shared/errors.js?v=20261227c"></script>
+-  <script src="shared/core.js?v=20270101a"></script>
++  <script src="shared/core.js?v=20270101b"></script>
+   <script src="shared/state.js?v=20261227c"></script>
+ 
+   <!-- The web counterpart of android/menu/data/UserDataRepository.kt. Profile
+@@ -989,7 +989,7 @@
+   <script src="shared/navigation.js?v=20261227c"></script>
+   <script src="shared/navigation-icons.js?v=20261227c"></script>
+ 
+-  <script src="shared/events.js?v=20270101c"></script>
++  <script src="shared/events.js?v=20270101d"></script>
+   <script src="shared/safe-layout/safe-layout.js?v=20261227c"></script>
+ 
+   <!-- Leaving the splash.
+diff --git a/web/users/shared/core.js b/web/users/shared/core.js
+index 47b2ee4..d5005bf 100644
+--- a/web/users/shared/core.js
++++ b/web/users/shared/core.js
+@@ -37,10 +37,12 @@ window.SankalpVibePageState = window.SankalpVibePageState || {
+       }
+ 
+       const target = '/app/' + encodeURIComponent(name);
++      const signInCode = new URLSearchParams(window.location.search).get('code');
++      const keepCode = signInCode ? `?code=${encodeURIComponent(signInCode)}` : '';
+       const here = window.location.pathname.replace(/\/+$/, '') || '/app';
+ 
+-      if (here !== target.replace(/\/+$/, '')) {
+-        history.replaceState(null, '', target + window.location.hash);
++      if (here !== target.replace(/\/+$/, '') || keepCode) {
++        history.replaceState(null, '', target + keepCode + window.location.hash);
+       }
+     } catch (_) {}
+   },
+diff --git a/web/users/shared/events.js b/web/users/shared/events.js
+index 3ecfa3c..b03edff 100644
+--- a/web/users/shared/events.js
++++ b/web/users/shared/events.js
+@@ -60,6 +60,18 @@
+   }
+ 
+   function renderLoginNow() {
++    // An Indo Account sign-in is in flight or completed. It has no Firebase currentUser,
++    // so without these checks the boot gate drew the sign-in screen over it and, after
++    // five seconds, erased the session flag.
++    if (window.__sankalpIndoSigningIn) {
++      return false;
++    }
++
++    if (localStorage.getItem('sankalp_indo_account')) {
++      markAuthReady();
++      return false;
++    }
++
+     // A signed-in session must never be covered by the sign-in screen. This
+     // used to call showLogin() whenever the overlay was not already showing an
+     // .auth-page, which put the beige backdrop back over the app after a
+@@ -450,6 +462,18 @@
+     return '';
+   }
+ 
++  async function enterIndoAccountSession(indoAccount) {
++    authStateResolved = true;
++    window.SankalpVibeAuthUI?.close?.();
++
++    for (const key of [...AUTH_KEYS, ...AUTH_UID_KEYS]) {
++      sessionStorage.setItem(key, indoAccount);
++    }
++
++    await restoreSavedPage();
++    revealPage();
++  }
++
+   async function showAuthOrHome(user) {
+     if (authGateRunning) return;
+ 
+@@ -459,6 +483,14 @@
+       if (window.__indooneAuthPending) return;
+ 
+       const persistedUid = authUid();
++      const indoAccount = localStorage.getItem('sankalp_indo_account');
++
++      if (!user && window.__sankalpIndoSigningIn) return;
++
++      if (!user && indoAccount) {
++        await enterIndoAccountSession(indoAccount);
++        return;
++      }
+ 
+       if (!user) {
+         if (persistedUid && !authStateResolved) return;
+@@ -531,6 +563,13 @@
+     window.__indooneAuthPending = false;
+ 
+     if (!auth) {
++      const indoAccount = localStorage.getItem('sankalp_indo_account');
++
++      if (indoAccount) {
++        await enterIndoAccountSession(indoAccount);
++        return;
++      }
++
+       return renderLoginNow();
+     }
+ 
+@@ -577,6 +616,7 @@
+       // nothing working and no way in.
+       setTimeout(() => {
+         if (authStateResolved || auth.currentUser) return;
++        if (window.__sankalpIndoSigningIn || localStorage.getItem('sankalp_indo_account')) return;
+ 
+         clearAuthKeys();
+         renderLoginNow();
