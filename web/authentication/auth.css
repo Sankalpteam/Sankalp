@@ -1008,3 +1008,63 @@
   opacity: .65;
   background: linear-gradient(150deg, #1857b8, #0f3d86);
 }
+
+/* Left-aligned brand panel with the logo at the top-left, as the Eyemail page has it. */
+.overlay.indoone-auth-screen .auth-brand {
+  text-align: left;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.overlay.indoone-auth-screen .auth-brand-mark {
+  align-self: flex-start;
+}
+
+.overlay.indoone-auth-screen .auth-brand-points li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.overlay.indoone-auth-screen .auth-brand-tick {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: rgba(255,255,255,.16);
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-style: normal;
+  margin-top: 1px;
+}
+
+.overlay.indoone-auth-screen .auth-brand-points li::before {
+  content: none;
+}
+
+.overlay.indoone-auth-screen .auth-switch {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: #5d6f83;
+}
+
+.overlay.indoone-auth-screen .auth-switch a {
+  color: #1857b8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.overlay.indoone-auth-screen .auth-powered {
+  margin: 14px 0 0;
+  text-align: center;
+  font: 500 10px/1.6 "Azeret Mono", monospace;
+  letter-spacing: .08em;
+  color: #8494a3;
+}
+
+.overlay.indoone-auth-screen .auth-powered b {
+  font-weight: 700;
+  color: #101a2b;
+}

@@ -270,9 +270,9 @@
         <p class="auth-brand-text">Your Sankalp account is your Indo Account: the same address
           and password you use across Indo Workspace.</p>
         <ul class="auth-brand-points">
-          <li>One sign-in for every Indo Workspace app</li>
-          <li>Your chats stay with your account</li>
-          <li>Change your password in one place</li>
+          <li><i class="auth-brand-tick">✓</i><span>One sign-in for every Indo Workspace app</span></li>
+          <li><i class="auth-brand-tick">✓</i><span>Your chats stay with your account</span></li>
+          <li><i class="auth-brand-tick">✓</i><span>Change your password in one place</span></li>
         </ul>
         <p class="auth-brand-foot">SANKALP · POWERED BY INDO WORKSPACE</p>
       </aside>
@@ -292,6 +292,10 @@
       <button type="button" class="auth-action-button" id="indoAccountButton" disabled>
         ${signIn ? 'Sign in with Indo Account' : 'Create my Indo Account'}
       </button>
+      <p class="auth-switch">${signIn
+        ? 'New here? <a href="/signup">Create your Indo Account</a>'
+        : 'Already have one? <a href="/signin">Sign in</a>'}</p>
+      <p class="auth-powered">POWERED BY <b>INDO WORKSPACE</b></p>
       </div>
     `;
   }
