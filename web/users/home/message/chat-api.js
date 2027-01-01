@@ -23,12 +23,6 @@
 
   const SESSION_TOKEN_KEY = 'sankalp_session_token';
 
-  function firebaseUser() {
-    return window.SankalpVibeFirebase?.auth?.currentUser ||
-      window.firebase?.auth?.()?.currentUser ||
-      null;
-  }
-
   function storedSessionToken() {
     try {
       return String(
@@ -42,32 +36,8 @@
   }
 
   async function authToken() {
-    const user = firebaseUser();
-
-    if (user) {
-      try {
-        const token = await user.getIdToken(false);
-
-        if (token) {
-          return token;
-        }
-      } catch (error) {
-        // No backend session to fall back to: report the Firebase failure as before.
-        if (!storedSessionToken()) {
-          throw error;
-        }
-      }
-    }
-
-    // Indo Account sign-in also stores a signed backend session token. It keeps chat
-    // working when the browser has no Firebase user (for example when the server could
-    // not create the Firebase sign-in, or the custom token was refused).
     const sessionToken = storedSessionToken();
-
-    if (sessionToken) {
-      return sessionToken;
-    }
-
+    if (sessionToken) return sessionToken;
     throw new Error('Please sign in again.');
   }
 
