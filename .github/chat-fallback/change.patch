@@ -1,0 +1,328 @@
+diff --git a/web/authentication/indo-code.js b/web/authentication/indo-code.js
+index c47d962..4629b2c 100644
+--- a/web/authentication/indo-code.js
++++ b/web/authentication/indo-code.js
+@@ -35,6 +35,9 @@
+     'sankalp_authenticated_uid',
+     'indoone_authenticated_uid'
+   ];
++  // Signed by the backend at the same time as the Firebase custom token. Chat uses this when
++  // the browser could not become a Firebase user, so sending a message still works.
++  const SESSION_TOKEN_KEY = 'sankalp_session_token';
+ 
+   function signInWithFirebase(customToken) {
+     const auth = window.SankalpVibeFirebase?.auth;
+@@ -93,10 +96,22 @@
+           localStorage.setItem(key, uid);
+         }
+       }
++
++      const sessionToken = String(result.session_token || '').trim();
++
++      if (sessionToken) {
++        localStorage.setItem(SESSION_TOKEN_KEY, sessionToken);
++      }
+     } catch (_) {
+       // A browser that blocks storage cannot keep the session; the server still answered.
+     }
+ 
++    if (!user) {
++      console.warn(
++        'Sankalp signed in without a Firebase session; chat will use the backend session token.'
++      );
++    }
++
+     syncProfile(user, result, email);
+   }
+ 
+@@ -105,9 +120,19 @@
+       sessionStorage.removeItem('sankalp_indo_code');
+     } catch (_) {}
+ 
+-    try {
+-      localStorage.removeItem('sankalp_indo_account');
+-    } catch (_) {}
++    for (const storage of [localStorage, sessionStorage]) {
++      try {
++        for (const key of [
++          'sankalp_indo_account',
++          'sankalp_indo_email',
++          'sankalp_indo_full_name',
++          SESSION_TOKEN_KEY,
++          ...AUTH_UID_KEYS
++        ]) {
++          storage.removeItem(key);
++        }
++      } catch (_) {}
++    }
+   }
+ 
+   params.delete('code');
+diff --git a/web/users/home/chat-home.js b/web/users/home/chat-home.js
+index 44f5ff6..8b2512b 100644
+--- a/web/users/home/chat-home.js
++++ b/web/users/home/chat-home.js
+@@ -7,8 +7,8 @@
+     // chat-api.js was written but never listed here, so window.SankalpVibeChatApi
+     // was undefined and both the composer and Vibe threw the moment they tried
+     // to send. It goes first, because the others call it.
+-    'home/message/chat-api.js?v=20270101a',
+-    'home/message/cloud-chat.js?v=20261231g',
++    'home/message/chat-api.js?v=20270101b',
++    'home/message/cloud-chat.js?v=20261231h',
+     'home/message/chat-store.js?v=20261231c',
+     // The in-flight record. It has to load with the store, before anything can send.
+     'home/message/inflight.js?v=20261026a',
+@@ -24,7 +24,7 @@
+     'home/message/message.js?v=20261231i',
+     'home/send/send.js?v=20261231i',
+     // Share chat and rename chat: the two actions the app has and the web did not.
+-    'home/message/chat-actions.js?v=20261128a',
++    'home/message/chat-actions.js?v=20270101b',
+     'home/voice/voice.js?v=20261019f',
+     'home/plus/plus.js?v=20261018b',
+     'home/plus/camera/camera.js?v=20261018b',
+diff --git a/web/users/home/message/chat-actions.js b/web/users/home/message/chat-actions.js
+index d35da22..7df4555 100644
+--- a/web/users/home/message/chat-actions.js
++++ b/web/users/home/message/chat-actions.js
+@@ -16,13 +16,45 @@
+   }
+ 
+   async function authToken() {
+-    const user = window.firebase?.auth?.().currentUser;
++    const user = window.SankalpVibeFirebase?.auth?.currentUser ||
++      window.firebase?.auth?.()?.currentUser ||
++      null;
+ 
+-    if (!user) {
+-      throw new Error('Please sign in again.');
++    if (user) {
++      try {
++        const token = await user.getIdToken(false);
++
++        if (token) {
++          return token;
++        }
++      } catch (error) {
++        const fallback = storedSessionToken();
++
++        if (!fallback) {
++          throw error;
++        }
++      }
++    }
++
++    const sessionToken = storedSessionToken();
++
++    if (sessionToken) {
++      return sessionToken;
+     }
+ 
+-    return user.getIdToken(false);
++    throw new Error('Please sign in again.');
++  }
++
++  function storedSessionToken() {
++    try {
++      return String(
++        localStorage.getItem('sankalp_session_token') ||
++        sessionStorage.getItem('sankalp_session_token') ||
++        ''
++      ).trim();
++    } catch (_) {
++      return '';
++    }
+   }
+ 
+   function toast(message) {
+diff --git a/web/users/home/message/chat-api.js b/web/users/home/message/chat-api.js
+index a828430..9745b9e 100644
+--- a/web/users/home/message/chat-api.js
++++ b/web/users/home/message/chat-api.js
+@@ -21,20 +21,54 @@
+   const MAX_DOCUMENT_BYTES = 8000000;
+   const MAX_TOTAL_BYTES = 20000000;
+ 
++  const SESSION_TOKEN_KEY = 'sankalp_session_token';
++
+   function firebaseUser() {
+     return window.SankalpVibeFirebase?.auth?.currentUser ||
+       window.firebase?.auth?.()?.currentUser ||
+       null;
+   }
+ 
++  function storedSessionToken() {
++    try {
++      return String(
++        localStorage.getItem(SESSION_TOKEN_KEY) ||
++        sessionStorage.getItem(SESSION_TOKEN_KEY) ||
++        ''
++      ).trim();
++    } catch (_) {
++      return '';
++    }
++  }
++
+   async function authToken() {
+     const user = firebaseUser();
+ 
+-    if (!user) {
+-      throw new Error('Please sign in again.');
++    if (user) {
++      try {
++        const token = await user.getIdToken(false);
++
++        if (token) {
++          return token;
++        }
++      } catch (error) {
++        // No backend session to fall back to: report the Firebase failure as before.
++        if (!storedSessionToken()) {
++          throw error;
++        }
++      }
++    }
++
++    // Indo Account sign-in also stores a signed backend session token. It keeps chat
++    // working when the browser has no Firebase user (for example when the server could
++    // not create the Firebase sign-in, or the custom token was refused).
++    const sessionToken = storedSessionToken();
++
++    if (sessionToken) {
++      return sessionToken;
+     }
+ 
+-    return user.getIdToken(false);
++    throw new Error('Please sign in again.');
+   }
+ 
+   function bytesToBase64(bytes) {
+diff --git a/web/users/home/message/cloud-chat.js b/web/users/home/message/cloud-chat.js
+index b027cca..8c2560f 100644
+--- a/web/users/home/message/cloud-chat.js
++++ b/web/users/home/message/cloud-chat.js
+@@ -198,10 +198,30 @@
+     // keyed by this id, and it is that copy that answers the next message. Deleting only here
+     // left the backend believing the thread was still open.
+     try {
+-      const user = window.firebase?.auth?.().currentUser;
++      const user = window.SankalpVibeFirebase?.auth?.currentUser ||
++        window.firebase?.auth?.()?.currentUser;
++      let token = '';
+ 
+       if (user) {
+-        const token = await user.getIdToken(false);
++        try {
++          token = (await user.getIdToken(false)) || '';
++        } catch (_) {
++          token = '';
++        }
++      }
++
++      if (!token) {
++        try {
++          token = String(
++            localStorage.getItem('sankalp_session_token') ||
++            sessionStorage.getItem('sankalp_session_token') || ''
++          ).trim();
++        } catch (_) {
++          token = '';
++        }
++      }
++
++      if (token) {
+         const response = await fetch(
+           `${String(window.SANKALP_BACKEND || '').replace(/\/+$/, '')}/api/chat/conversations/${encodeURIComponent(conversationId)}`,
+           { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } },
+diff --git a/web/users/index.html b/web/users/index.html
+index d9ab011..e763e9b 100644
+--- a/web/users/index.html
++++ b/web/users/index.html
+@@ -946,13 +946,13 @@
+   <script src="authentication/firebase-auth-otp.js?v=20261227c"></script>
+   <script src="authentication/auth-session-persistence.js?v=20261227c"></script>
+   <script src="authentication/forgot-password/script.js?v=20261227c"></script>
+-  <script src="authentication/indo-code.js?v=20270101d"></script>
++  <script src="authentication/indo-code.js?v=20270101e"></script>
+   <script src="authentication/auth-page.js?v=20270101d"></script>
+   <script src="authentication/login/login.js?v=20261227c"></script>
+   <script src="authentication/sign-up/signup.js?v=20261227c"></script>
+ 
+   <script src="home/home.js?v=20261229h"></script>
+-  <script src="home/chat-home.js?v=20270101a"></script>
++  <script src="home/chat-home.js?v=20270101b"></script>
+   <script src="shared/branding.js?v=20261227c"></script>
+   <script src="shared/app-icons.js?v=20261227c"></script>
+   <!-- One place that turns a failure into a sentence. Screens used to invent their own, and
+@@ -972,7 +972,7 @@
+   <script src="authentication/secure-session.js?v=20261227c"></script>
+   <script src="shared/persistence.js?v=20261227c"></script>
+ 
+-  <script src="menu/script.js?v=20270101a"></script>
++  <script src="menu/script.js?v=20270101b"></script>
+   <script src="lobby/accounts/search/script.js?v=20261227c"></script>
+   <script src="lobby/accounts/accounts/edit/script.js?v=20261227c"></script>
+   <script src="lobby/accounts/accounts/edit/edit.js?v=20261227c"></script>
+@@ -989,7 +989,7 @@
+   <script src="shared/navigation.js?v=20261227c"></script>
+   <script src="shared/navigation-icons.js?v=20261227c"></script>
+ 
+-  <script src="shared/events.js?v=20270101e"></script>
++  <script src="shared/events.js?v=20270101f"></script>
+   <script src="shared/safe-layout/safe-layout.js?v=20261227c"></script>
+ 
+   <!-- Leaving the splash.
+diff --git a/web/users/menu/script.js b/web/users/menu/script.js
+index f52f418..bef94e7 100644
+--- a/web/users/menu/script.js
++++ b/web/users/menu/script.js
+@@ -14,7 +14,7 @@
+   // plugins page went on showing a provider that had been removed weeks earlier.
+   // Bumped whenever a menu feature's own script or stylesheet changes: the browser keeps the
+   // old copy otherwise, and a fix can be deployed and still not be the code the page runs.
+-  const ASSET_VERSION = '20270101a';
++  const ASSET_VERSION = '20270101b';
+   let suppressNextUnderlyingClick = false;
+ 
+   const featureInitializers = {
+diff --git a/web/users/settings/danger-zone/delete-account/script.js b/web/users/settings/danger-zone/delete-account/script.js
+index f33751c..5c9b0af 100644
+--- a/web/users/settings/danger-zone/delete-account/script.js
++++ b/web/users/settings/danger-zone/delete-account/script.js
+@@ -65,7 +65,7 @@ window.initMenuDeleteAccount = function () {
+   const clearLocalData = () => {
+     // Same list as Log out. Clearing only "indoone*" left the Sankalp session keys behind, so a
+     // deleted account came back signed in on the next load.
+-    const prefixes = ['indoone', 'sankalp_indo_', 'sankalp_otp_', 'sankalp_authenticated_'];
++    const prefixes = ['indoone', 'sankalp_indo_', 'sankalp_otp_', 'sankalp_authenticated_', 'sankalp_session_'];
+     const keys = ['sankalp_current_page', 'indoone_current_page'];
+ 
+     for (const storage of [localStorage, sessionStorage]) {
+diff --git a/web/users/settings/logout/this-device/script.js b/web/users/settings/logout/this-device/script.js
+index f032013..b288b0a 100644
+--- a/web/users/settings/logout/this-device/script.js
++++ b/web/users/settings/logout/this-device/script.js
+@@ -14,7 +14,8 @@ window.initMenuLogoutThisDevice = function () {
+     'indoone',
+     'sankalp_indo_',
+     'sankalp_otp_',
+-    'sankalp_authenticated_'
++    'sankalp_authenticated_',
++    'sankalp_session_'
+   ];
+   const SESSION_KEYS = [
+     'sankalp_current_page',
+diff --git a/web/users/shared/events.js b/web/users/shared/events.js
+index b03edff..300e2fa 100644
+--- a/web/users/shared/events.js
++++ b/web/users/shared/events.js
+@@ -37,7 +37,7 @@
+   }
+ 
+   function clearAuthKeys() {
+-    for (const key of [...AUTH_KEYS, ...AUTH_UID_KEYS]) {
++    for (const key of [...AUTH_KEYS, ...AUTH_UID_KEYS, 'sankalp_session_token']) {
+       localStorage.removeItem(key);
+       sessionStorage.removeItem(key);
+     }
