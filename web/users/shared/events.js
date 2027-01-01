@@ -67,6 +67,13 @@
       return false;
     }
 
+    // /signup is its own page: opening the sign-in screen over it would show the same
+    // screen for both addresses.
+    if (/^\/signup\/?$/.test(window.location.pathname)) {
+      markAuthReady();
+      return false;
+    }
+
     try {
       if (window.SankalpVibeAuthUI?.showLogin) {
         const overlayNode = $('overlay');
