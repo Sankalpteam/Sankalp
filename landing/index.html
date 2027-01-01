@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Indo Account sends the person back here with ?code=. The app handles it, so it is
+       forwarded with the code intact. -->
+  <script>
+    if (new URLSearchParams(location.search).get('code')) {
+      location.replace('/app/' + location.search);
+    }
+  </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sankalp</title>
