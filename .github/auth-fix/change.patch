@@ -26,6 +26,10 @@ index 25ff4bc..d0f889b 100644
      // An explicit ?screen= is a request from a person, not a default. The landing page links
      // /app/login/ and /app/signup/ here, and so does any support message that says "sign in".
      // Those have to work even when this browser still holds a session - which is exactly the
+diff --git a/web/authentication/indo-code.js b/web/authentication/indo-code.js
+index 3cd10c4..f054c13 100644
+--- a/web/authentication/indo-code.js
++++ b/web/authentication/indo-code.js
 @@ -13,20 +13,22 @@
      }
    }
