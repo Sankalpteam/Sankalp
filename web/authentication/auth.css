@@ -835,3 +835,32 @@
 .auth-brand {
   height: 100%;
 }
+
+/* Full window, like the other Indo Workspace account pages: the two panels fill the screen
+   instead of sitting as a card on a grey backdrop. */
+.overlay.indoone-auth-screen {
+  padding: 0;
+  background: #ffffff;
+}
+
+.overlay.indoone-auth-screen .modal {
+  max-width: none;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay.indoone-auth-screen .auth-page {
+  width: 100%;
+  min-height: 100vh;
+  border-radius: 0;
+  box-shadow: none;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 48rem) {
+  .overlay.indoone-auth-screen .auth-page {
+    width: 100%;
+    min-height: 100vh;
+    grid-template-columns: 1fr;
+  }
+}
