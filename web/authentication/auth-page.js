@@ -332,8 +332,10 @@
   // screen is what is on display.
   function setAddress(path) {
     try {
-      if (window.location.pathname !== path) {
-        window.history.replaceState(null, '', path);
+      const search = window.location.search || '';
+      const next = path + search;
+      if (window.location.pathname + window.location.search !== next) {
+        window.history.replaceState(null, '', next);
       }
     } catch (error) {
       console.warn('Sankalp address could not be set:', error);
@@ -648,6 +650,10 @@
   window.SankalpVibeAuthUI = api;
 
   function init() {
+    // An Indo Account code is being exchanged right now. Do not draw the sign-in screen or
+    // rewrite the address over it; the exchange redirects to Home when it finishes.
+    if (window.__sankalpIndoSigningIn) return;
+
     // An explicit ?screen= is a request from a person, not a default. The landing page links
     // /app/login/ and /app/signup/ here, and so does any support message that says "sign in".
     // Those have to work even when this browser still holds a session - which is exactly the

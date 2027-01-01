@@ -60,6 +60,18 @@
   }
 
   function renderLoginNow() {
+    // An Indo Account sign-in is in flight or completed. It has no Firebase currentUser,
+    // so without these checks the boot gate drew the sign-in screen over it and, after
+    // five seconds, erased the session flag.
+    if (window.__sankalpIndoSigningIn) {
+      return false;
+    }
+
+    if (localStorage.getItem('sankalp_indo_account')) {
+      markAuthReady();
+      return false;
+    }
+
     // A signed-in session must never be covered by the sign-in screen. This
     // used to call showLogin() whenever the overlay was not already showing an
     // .auth-page, which put the beige backdrop back over the app after a
@@ -450,6 +462,18 @@
     return '';
   }
 
+  async function enterIndoAccountSession(indoAccount) {
+    authStateResolved = true;
+    window.SankalpVibeAuthUI?.close?.();
+
+    for (const key of [...AUTH_KEYS, ...AUTH_UID_KEYS]) {
+      sessionStorage.setItem(key, indoAccount);
+    }
+
+    await restoreSavedPage();
+    revealPage();
+  }
+
   async function showAuthOrHome(user) {
     if (authGateRunning) return;
 
@@ -459,6 +483,14 @@
       if (window.__indooneAuthPending) return;
 
       const persistedUid = authUid();
+      const indoAccount = localStorage.getItem('sankalp_indo_account');
+
+      if (!user && window.__sankalpIndoSigningIn) return;
+
+      if (!user && indoAccount) {
+        await enterIndoAccountSession(indoAccount);
+        return;
+      }
 
       if (!user) {
         if (persistedUid && !authStateResolved) return;
@@ -531,6 +563,13 @@
     window.__indooneAuthPending = false;
 
     if (!auth) {
+      const indoAccount = localStorage.getItem('sankalp_indo_account');
+
+      if (indoAccount) {
+        await enterIndoAccountSession(indoAccount);
+        return;
+      }
+
       return renderLoginNow();
     }
 
@@ -577,6 +616,7 @@
       // nothing working and no way in.
       setTimeout(() => {
         if (authStateResolved || auth.currentUser) return;
+        if (window.__sankalpIndoSigningIn || localStorage.getItem('sankalp_indo_account')) return;
 
         clearAuthKeys();
         renderLoginNow();
