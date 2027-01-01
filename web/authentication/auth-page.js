@@ -261,7 +261,7 @@
     return `
       <aside class="auth-brand">
         <div class="auth-brand-mark">
-          <img class="auth-brand-logo" src="branding/sankalp-mark.png" alt="" width="34" height="34" />
+          <img class="auth-brand-logo" src="assets/mark.png" alt="" width="34" height="34" />
           <span class="auth-brand-name">Sankalp</span>
         </div>
         <h2 class="auth-brand-title">${signIn
