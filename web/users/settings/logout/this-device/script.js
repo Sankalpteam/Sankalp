@@ -5,22 +5,38 @@ window.initMenuLogoutThisDevice = function () {
     return;
   }
 
-  const clearLocalSession = () => {
-    try {
-      Object.keys(localStorage).forEach(key => {
-        if (key.startsWith('indoone')) {
-          localStorage.removeItem(key);
-        }
-      });
-    } catch (_) {}
+  // Every name the app stores a session under. This used to clear only keys starting with
+  // "indoone" - so an Indo Account session kept "sankalp_indo_account" (and the uid, email and
+  // name keys). On the next load the auth gate read that flag and put the person straight back
+  // into the app after logging out. Home's tab memory is per-tab in sessionStorage and is
+  // cleared too, so the next sign-in starts on Home.
+  const SESSION_PREFIXES = [
+    'indoone',
+    'sankalp_indo_',
+    'sankalp_otp_',
+    'sankalp_authenticated_'
+  ];
+  const SESSION_KEYS = [
+    'sankalp_current_page',
+    'indoone_current_page'
+  ];
 
+  const clearStorage = storage => {
     try {
-      Object.keys(sessionStorage).forEach(key => {
-        if (key.startsWith('indoone')) {
-          sessionStorage.removeItem(key);
+      Object.keys(storage).forEach(key => {
+        if (
+          SESSION_KEYS.includes(key) ||
+          SESSION_PREFIXES.some(prefix => key.startsWith(prefix))
+        ) {
+          storage.removeItem(key);
         }
       });
     } catch (_) {}
+  };
+
+  const clearLocalSession = () => {
+    clearStorage(localStorage);
+    clearStorage(sessionStorage);
 
     try {
       window.SankalpVibePersistence?.lock?.();
@@ -29,22 +45,21 @@ window.initMenuLogoutThisDevice = function () {
     try {
       window.SankalpVibePersistence?.clear?.();
     } catch (_) {}
-
-    try {
-    } catch (_) {}
   };
 
-  confirmButton.addEventListener(
-    'click',
-    async () => {
-      try {
-        clearLocalSession();
-        await window.SankalpVibeFirebase?.auth?.signOut?.();
-        closeModal();
-        window.location.reload();
-      } catch (error) {
-        toast(error?.message || 'Could not log out');
-      }
+  confirmButton.addEventListener('click', async () => {
+    if (confirmButton.disabled) return;
+    confirmButton.disabled = true;
+
+    clearLocalSession();
+
+    try {
+      await window.SankalpVibeFirebase?.auth?.signOut?.();
+    } catch (error) {
+      console.warn('Sankalp Firebase sign-out failed; the local session is cleared.', error);
     }
-  );
+
+    closeModal();
+    window.location.replace('/app/home');
+  });
 };
