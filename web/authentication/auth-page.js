@@ -265,8 +265,8 @@
           <span class="auth-brand-name">Sankalp</span>
         </div>
         <h2 class="auth-brand-title">${signIn
-          ? 'One account for every Indo Workspace app.'
-          : 'An account made once, used everywhere.'}</h2>
+          ? 'One Indo Account for every Indo Workspace app.'
+          : 'One Indo Account for every Indo Workspace app.'}</h2>
         <p class="auth-brand-text">Your Sankalp account is your Indo Account: the same address
           and password you use across Indo Workspace.</p>
         <ul class="auth-brand-points">
