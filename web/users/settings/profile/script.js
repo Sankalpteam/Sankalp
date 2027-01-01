@@ -38,6 +38,16 @@
     return window.SankalpVibeFirebase?.auth?.currentUser || null;
   }
 
+  // The address Indo Account signed in with, kept for a session where the Firebase user is
+  // not restored yet.
+  function indoAccountEmail() {
+    try {
+      return String(localStorage.getItem('sankalp_indo_email') || '').trim();
+    } catch (_) {
+      return '';
+    }
+  }
+
   // The app's sentence, word for word, from the status answer.
   function connectionSummary(status) {
     if (status?.connected && String(status.emailAddress || '').trim()) {
@@ -92,7 +102,10 @@
     const phone = document.getElementById('profilePhone');
 
     if (email) {
-      email.textContent = user?.email || 'Email not available';
+      email.textContent =
+        String(user?.email || '').trim() ||
+        indoAccountEmail() ||
+        'Email not available';
     }
 
     if (phone) {

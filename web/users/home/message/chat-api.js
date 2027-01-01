@@ -22,7 +22,9 @@
   const MAX_TOTAL_BYTES = 20000000;
 
   function firebaseUser() {
-    return window.firebase?.auth?.().currentUser || null;
+    return window.SankalpVibeFirebase?.auth?.currentUser ||
+      window.firebase?.auth?.()?.currentUser ||
+      null;
   }
 
   async function authToken() {

@@ -7,7 +7,7 @@
     // chat-api.js was written but never listed here, so window.SankalpVibeChatApi
     // was undefined and both the composer and Vibe threw the moment they tried
     // to send. It goes first, because the others call it.
-    'home/message/chat-api.js?v=20261115a',
+    'home/message/chat-api.js?v=20270101a',
     'home/message/cloud-chat.js?v=20261231g',
     'home/message/chat-store.js?v=20261231c',
     // The in-flight record. It has to load with the store, before anything can send.
