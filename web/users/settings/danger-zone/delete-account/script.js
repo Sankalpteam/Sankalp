@@ -65,7 +65,7 @@ window.initMenuDeleteAccount = function () {
   const clearLocalData = () => {
     // Same list as Log out. Clearing only "indoone*" left the Sankalp session keys behind, so a
     // deleted account came back signed in on the next load.
-    const prefixes = ['indoone', 'sankalp_indo_', 'sankalp_otp_', 'sankalp_authenticated_'];
+    const prefixes = ['indoone', 'sankalp_indo_', 'sankalp_otp_', 'sankalp_authenticated_', 'sankalp_session_'];
     const keys = ['sankalp_current_page', 'indoone_current_page'];
 
     for (const storage of [localStorage, sessionStorage]) {

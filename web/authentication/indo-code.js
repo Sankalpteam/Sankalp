@@ -35,6 +35,9 @@
     'sankalp_authenticated_uid',
     'indoone_authenticated_uid'
   ];
+  // Signed by the backend at the same time as the Firebase custom token. Chat uses this when
+  // the browser could not become a Firebase user, so sending a message still works.
+  const SESSION_TOKEN_KEY = 'sankalp_session_token';
 
   function signInWithFirebase(customToken) {
     const auth = window.SankalpVibeFirebase?.auth;
@@ -93,8 +96,20 @@
           localStorage.setItem(key, uid);
         }
       }
+
+      const sessionToken = String(result.session_token || '').trim();
+
+      if (sessionToken) {
+        localStorage.setItem(SESSION_TOKEN_KEY, sessionToken);
+      }
     } catch (_) {
       // A browser that blocks storage cannot keep the session; the server still answered.
+    }
+
+    if (!user) {
+      console.warn(
+        'Sankalp signed in without a Firebase session; chat will use the backend session token.'
+      );
     }
 
     syncProfile(user, result, email);
@@ -105,9 +120,19 @@
       sessionStorage.removeItem('sankalp_indo_code');
     } catch (_) {}
 
-    try {
-      localStorage.removeItem('sankalp_indo_account');
-    } catch (_) {}
+    for (const storage of [localStorage, sessionStorage]) {
+      try {
+        for (const key of [
+          'sankalp_indo_account',
+          'sankalp_indo_email',
+          'sankalp_indo_full_name',
+          SESSION_TOKEN_KEY,
+          ...AUTH_UID_KEYS
+        ]) {
+          storage.removeItem(key);
+        }
+      } catch (_) {}
+    }
   }
 
   params.delete('code');

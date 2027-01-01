@@ -198,10 +198,30 @@
     // keyed by this id, and it is that copy that answers the next message. Deleting only here
     // left the backend believing the thread was still open.
     try {
-      const user = window.firebase?.auth?.().currentUser;
+      const user = window.SankalpVibeFirebase?.auth?.currentUser ||
+        window.firebase?.auth?.()?.currentUser;
+      let token = '';
 
       if (user) {
-        const token = await user.getIdToken(false);
+        try {
+          token = (await user.getIdToken(false)) || '';
+        } catch (_) {
+          token = '';
+        }
+      }
+
+      if (!token) {
+        try {
+          token = String(
+            localStorage.getItem('sankalp_session_token') ||
+            sessionStorage.getItem('sankalp_session_token') || ''
+          ).trim();
+        } catch (_) {
+          token = '';
+        }
+      }
+
+      if (token) {
         const response = await fetch(
           `${String(window.SANKALP_BACKEND || '').replace(/\/+$/, '')}/api/chat/conversations/${encodeURIComponent(conversationId)}`,
           { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } },

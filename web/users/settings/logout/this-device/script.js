@@ -14,7 +14,8 @@ window.initMenuLogoutThisDevice = function () {
     'indoone',
     'sankalp_indo_',
     'sankalp_otp_',
-    'sankalp_authenticated_'
+    'sankalp_authenticated_',
+    'sankalp_session_'
   ];
   const SESSION_KEYS = [
     'sankalp_current_page',
