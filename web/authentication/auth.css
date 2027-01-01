@@ -800,3 +800,38 @@
   border-radius: 10px;
   margin-top: 6px;
 }
+
+.auth-brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 3px;
+}
+
+/* The action button is the brand blue, and stays blue when it is still disabled - it reads
+   as a button waiting for the tick, not as a dead grey bar. */
+.overlay.indoone-auth-screen #indoAccountButton {
+  background: #1857b8;
+  color: #ffffff;
+  border: 0;
+}
+
+.overlay.indoone-auth-screen #indoAccountButton:disabled {
+  background: #9bb4e0;
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+.overlay.indoone-auth-screen .auth-side {
+  justify-content: center;
+}
+
+.overlay.indoone-auth-screen .auth-page {
+  align-items: stretch;
+}
+
+.auth-brand {
+  height: 100%;
+}
