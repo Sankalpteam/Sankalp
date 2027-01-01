@@ -19,6 +19,10 @@ window.SankalpVibePageState = window.SankalpVibePageState || {
     // The address bar follows the screen: /app/lobby, /app/settings. Home is the plain /app/.
     if (window.__SANKALP_KEEP_PATH) return;
 
+    // The sign-in and sign-up pages have addresses of their own; a screen change must not put
+    // /app/home back over them while the account screen is what is on display.
+    if (/^\/(signin|signup)\/?$/.test(window.location.pathname)) return;
+
     try {
       const name = String(page || 'home');
       const asked = new URLSearchParams(window.location.search).get('screen');
