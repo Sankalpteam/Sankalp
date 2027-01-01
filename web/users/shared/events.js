@@ -37,7 +37,7 @@
   }
 
   function clearAuthKeys() {
-    for (const key of [...AUTH_KEYS, ...AUTH_UID_KEYS]) {
+    for (const key of [...AUTH_KEYS, ...AUTH_UID_KEYS, 'sankalp_session_token']) {
       localStorage.removeItem(key);
       sessionStorage.removeItem(key);
     }

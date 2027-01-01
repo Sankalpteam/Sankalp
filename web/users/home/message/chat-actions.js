@@ -16,13 +16,45 @@
   }
 
   async function authToken() {
-    const user = window.firebase?.auth?.().currentUser;
+    const user = window.SankalpVibeFirebase?.auth?.currentUser ||
+      window.firebase?.auth?.()?.currentUser ||
+      null;
 
-    if (!user) {
-      throw new Error('Please sign in again.');
+    if (user) {
+      try {
+        const token = await user.getIdToken(false);
+
+        if (token) {
+          return token;
+        }
+      } catch (error) {
+        const fallback = storedSessionToken();
+
+        if (!fallback) {
+          throw error;
+        }
+      }
     }
 
-    return user.getIdToken(false);
+    const sessionToken = storedSessionToken();
+
+    if (sessionToken) {
+      return sessionToken;
+    }
+
+    throw new Error('Please sign in again.');
+  }
+
+  function storedSessionToken() {
+    try {
+      return String(
+        localStorage.getItem('sankalp_session_token') ||
+        sessionStorage.getItem('sankalp_session_token') ||
+        ''
+      ).trim();
+    } catch (_) {
+      return '';
+    }
   }
 
   function toast(message) {

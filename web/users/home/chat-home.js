@@ -7,8 +7,8 @@
     // chat-api.js was written but never listed here, so window.SankalpVibeChatApi
     // was undefined and both the composer and Vibe threw the moment they tried
     // to send. It goes first, because the others call it.
-    'home/message/chat-api.js?v=20270101a',
-    'home/message/cloud-chat.js?v=20261231g',
+    'home/message/chat-api.js?v=20270101b',
+    'home/message/cloud-chat.js?v=20261231h',
     'home/message/chat-store.js?v=20261231c',
     // The in-flight record. It has to load with the store, before anything can send.
     'home/message/inflight.js?v=20261026a',
@@ -24,7 +24,7 @@
     'home/message/message.js?v=20261231i',
     'home/send/send.js?v=20261231i',
     // Share chat and rename chat: the two actions the app has and the web did not.
-    'home/message/chat-actions.js?v=20261128a',
+    'home/message/chat-actions.js?v=20270101b',
     'home/voice/voice.js?v=20261019f',
     'home/plus/plus.js?v=20261018b',
     'home/plus/camera/camera.js?v=20261018b',
