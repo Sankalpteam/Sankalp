@@ -267,12 +267,17 @@
         <h2 class="auth-brand-title">${signIn
           ? 'One Indo Account for every Indo app.'
           : 'One Indo Account for every Indo app.'}</h2>
-        <p class="auth-brand-text">Your Sankalp account is your Indo Account: the same address
-          and password you use across Indo Workspace.</p>
+        <p class="auth-brand-text">${signIn
+          ? 'Your Sankalp account is your Indo Account: the same address and password you use across Indo Workspace.'
+          : 'Make your Indo Account once and it works in every Indo Workspace app - no separate sign-up here.'}</p>
         <ul class="auth-brand-points">
-          <li><i class="auth-brand-tick">✓</i><span>One sign-in for every Indo Workspace app</span></li>
-          <li><i class="auth-brand-tick">✓</i><span>Your chats stay with your account</span></li>
-          <li><i class="auth-brand-tick">✓</i><span>Change your password in one place</span></li>
+          ${signIn
+            ? `<li><i class="auth-brand-tick">✓</i><span>One sign-in for every Indo Workspace app</span></li>
+               <li><i class="auth-brand-tick">✓</i><span>Your chats stay with your account</span></li>
+               <li><i class="auth-brand-tick">✓</i><span>Change your password in one place</span></li>`
+            : `<li><i class="auth-brand-tick">✓</i><span>One account, made once, free</span></li>
+               <li><i class="auth-brand-tick">✓</i><span>The same address works in every Indo Workspace app</span></li>
+               <li><i class="auth-brand-tick">✓</i><span>Your chats stay with your account</span></li>`}
         </ul>
         <p class="auth-brand-foot">SANKALP · POWERED BY INDO WORKSPACE</p>
       </aside>
