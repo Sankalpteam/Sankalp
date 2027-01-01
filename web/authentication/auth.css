@@ -674,7 +674,8 @@
   flex-direction: column;
   gap: 18px;
   padding: 36px 32px;
-  background: #111111;
+  /* The same brand panel gradient the other Indo Workspace apps use. */
+  background: linear-gradient(155deg, #1b4fa0 0%, #123a7d 55%, #0b2752 100%);
   color: #ffffff;
   min-height: 480px;
 }
