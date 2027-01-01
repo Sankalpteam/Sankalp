@@ -292,6 +292,9 @@
       <button type="button" class="auth-action-button" id="indoAccountButton" disabled>
         ${signIn ? 'Sign in with Indo Account' : 'Create my Indo Account'}
       </button>
+      ${signIn
+        ? `<p class="auth-forgot"><a href="https://indoaccount.indoworkspace.in/frontend/forgot/?next=${encodeURIComponent(RETURN_TO)}&app=${APP_ID}">Forgot your password?</a></p>`
+        : ''}
       <p class="auth-switch">${signIn
         ? 'New here? <a href="/signup">Create your Indo Account</a>'
         : 'Already have one? <a href="/signin">Sign in</a>'}</p>

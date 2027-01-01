@@ -1068,3 +1068,15 @@
   font-weight: 700;
   color: #101a2b;
 }
+
+.overlay.indoone-auth-screen .auth-forgot {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 12px;
+}
+
+.overlay.indoone-auth-screen .auth-forgot a {
+  color: #1857b8;
+  font-weight: 600;
+  text-decoration: none;
+}
