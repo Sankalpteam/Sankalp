@@ -133,7 +133,9 @@ window.initMenuProfile = function () {
   // Profile section afterwards worked, because by then the session had arrived.
   function paintAccount() {
     const account = window.SankalpVibeFirebase?.auth?.currentUser;
-    if (email) email.textContent = account?.email || 'Your Sankalp profile';
+    let fallback = '';
+    try { fallback = String(localStorage.getItem('sankalp_indo_email') || '').trim(); } catch (_) {}
+    if (email) email.textContent = account?.email || fallback || 'Your Sankalp profile';
     return account;
   }
 
@@ -164,49 +166,30 @@ window.initMenuProfile = function () {
     setStatus('Saving…');
 
     try {
-      await window.SankalpVibeUserData.updateProfile({
+      // updateProfile saves the account record (when there is a Firebase user) and the backend
+      // copy the model reads from. The backend call uses the signed session token when there is
+      // no Firebase user, so the name is saved for a session-token sign-in too.
+      const saved = await window.SankalpVibeUserData.updateProfile({
         name: name?.value || '',
         nickname: nickname?.value || '',
         profession: profession?.value || '',
-        language: language?.value || LANGUAGE_DEFAULT
+        default_language: language?.value || LANGUAGE_DEFAULT
       });
 
       // Written to the device as well as the profile: the voice session reads it from here to send
       // with the token, so the AI is told the language rather than left to infer it.
       storeLanguage(language?.value);
 
-      // And to the backend, which is where the model reads it from.
-      //
-      // This is the missing link: the profile screen saved to the account record, and the model's
-      // context is built from the backend's memory store, which nothing ever wrote to. That is why
-      // it answered "I don't know your name" for a person whose name was filled in.
-      try {
-        const user = window.SankalpVibeFirebase?.auth?.currentUser;
-        if (user) {
-          const base = String(window.SANKALP_BACKEND || '').replace(/\/+$/, '') || 'https://api.sankalp.indoworkspace.in';
-          await fetch(base + '/api/profile', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + (await user.getIdToken()),
-            },
-            body: JSON.stringify({
-              name: name?.value || '',
-              nickname: nickname?.value || '',
-              profession: profession?.value || '',
-              default_language: language?.value || LANGUAGE_DEFAULT,
-            }),
-          });
-        }
-      } catch (error) {
-        // The account record is saved; this copy is what the model reads. Say so rather than
-        // reporting a clean save that the assistant will not see.
-        setStatus('Saved, but the assistant may not see it yet.', 'warn');
-      }
-
       setEditing(false);
       await load();
-      setStatus('Profile saved.', 'ok');
+
+      if (saved && saved.synced === false) {
+        // Saved on the account; the copy the assistant reads could not be reached. Say so rather
+        // than reporting a clean save that the assistant will not see.
+        setStatus('Saved, but the assistant may not see it yet.', 'warn');
+      } else {
+        setStatus('Profile saved.', 'ok');
+      }
     } catch (error) {
       setStatus(error?.message || 'Could not save your profile.', 'error');
     } finally {

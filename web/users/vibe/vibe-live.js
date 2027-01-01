@@ -61,11 +61,29 @@
   async function authToken() {
     const user = window.firebase?.auth?.().currentUser || null;
 
-    if (!user) {
-      throw new Error('Please sign in again.');
+    if (user) {
+      try {
+        const token = await user.getIdToken(false);
+
+        if (token) {
+          return token;
+        }
+      } catch (_) {}
     }
 
-    return user.getIdToken(false);
+    // Same fallback as text chat: when there is no Firebase user, the signed backend session
+    // token from the Indo Account callback authenticates the Vibe session.
+    for (const storage of [localStorage, sessionStorage]) {
+      try {
+        const token = String(storage.getItem('sankalp_session_token') || '').trim();
+
+        if (token) {
+          return token;
+        }
+      } catch (_) {}
+    }
+
+    throw new Error('Please sign in again.');
   }
 
   function base64From(bytes) {
@@ -300,6 +318,12 @@
       try {
         name = String(window.firebase?.auth?.().currentUser?.displayName || '').trim();
       } catch (error) {}
+
+      if (!name) {
+        try {
+          name = String(localStorage.getItem('sankalp_indo_full_name') || '').trim();
+        } catch (error) {}
+      }
 
       let language = '';
       try {
