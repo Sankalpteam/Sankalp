@@ -663,7 +663,8 @@
     // signed-in user. A session can already be live by the time this runs - Firebase restores
     // it asynchronously - so events.js would take it down again, and the right place to not
     // put it up is here.
-    if (localStorage.getItem('indoone_otp_verified_uid')) return;
+    if (localStorage.getItem('indoone_otp_verified_uid') ||
+        localStorage.getItem('sankalp_indo_account')) return;
     if (window.SankalpVibeFirebase?.auth?.currentUser) return;
 
     showLogin();

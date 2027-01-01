@@ -5,6 +5,8 @@
   const AUTH_KEYS = [
     'sankalp_otp_verified_uid',
     'indoone_otp_verified_uid',
+    // Signing in through Indo Account leaves this one behind.
+    'sankalp_indo_account',
   ];
   const AUTH_UID_KEYS = [
     'sankalp_authenticated_uid',
@@ -598,7 +600,10 @@
     // This ran for everyone, and both branches it can take call closeModal() - which hides
     // #overlay, the element the sign-in screen is drawn in. So a refresh on a device with a
     // remembered tab closed the sign-in screen and left the chat on display, signed in or not.
-    if (!localStorage.getItem('indoone_otp_verified_uid')) {
+    const signedIn = localStorage.getItem('indoone_otp_verified_uid') ||
+      localStorage.getItem('sankalp_indo_account');
+
+    if (!signedIn) {
       return;
     }
 
