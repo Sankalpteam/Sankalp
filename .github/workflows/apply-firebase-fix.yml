@@ -1,3 +1,4 @@
+# Applies the Firebase session patch once, then removes itself.
 name: Apply Firebase session fix
 on:
   push:
@@ -18,7 +19,7 @@ jobs:
         run: |
           git apply --check .github/firebase-fix/change.patch
           git apply .github/firebase-fix/change.patch
-          rm -rf .github/firebase-fix .github/workflows/apply-firebase-fix.yml
+          rm -rf .github/firebase-fix .github/firebase-fix .github/workflows/apply-firebase-fix.yml
           git config user.name "Indoworkspace"
           git config user.email "developer@indoworkspace.in"
           git add -A
