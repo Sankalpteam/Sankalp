@@ -1,1 +1,1 @@
-<events.js full content>
+<FULL events.js content from read_files>
