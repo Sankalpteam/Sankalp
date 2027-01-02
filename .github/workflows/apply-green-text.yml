@@ -1,0 +1,25 @@
+name: Apply green text patch
+on:
+  push:
+    branches: [freebuff/green-text-to-black]
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.event.head_commit.message != 'fix(web/users): change green text and glyphs to body ink'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: freebuff/green-text-to-black
+      - name: Apply patch
+        run: |
+          cat .green-text-patch-* | base64 -d | gunzip > /tmp/green-text.patch
+          git apply --check /tmp/green-text.patch
+          git apply /tmp/green-text.patch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .green-text-patch-* .github/workflows/apply-green-text.yml
+          git add web/users
+          git commit -m "fix(web/users): change green text and glyphs to body ink"
+          git push origin HEAD:freebuff/green-text-to-black
