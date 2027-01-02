@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Indo Account sends the person back here with ?code=. The app handles it, so it is
+       forwarded with the code intact. -->
+  <script>
+    var code = new URLSearchParams(location.search).get('code');
+    if (code) {
+      // The app's own address sync can drop the query before the app reads it, so the code is
+      // stashed first.
+      try { sessionStorage.setItem('sankalp_indo_code', code); } catch (e) {}
+      location.replace('/app/' + location.search);
+    }
+  </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sankalp</title>

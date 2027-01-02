@@ -152,6 +152,18 @@
       token = '';
     }
 
+    // Without a Firebase user, the signed backend session token authenticates the request.
+    if (!token) {
+      for (const storage of [localStorage, sessionStorage]) {
+        try {
+          token = String(storage.getItem('sankalp_session_token') || '').trim();
+        } catch (error) {
+          token = '';
+        }
+        if (token) break;
+      }
+    }
+
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45000);
 

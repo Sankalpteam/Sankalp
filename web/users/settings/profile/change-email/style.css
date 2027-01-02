@@ -1,7 +1,7 @@
 /* The web counterpart of CurrentValueField in
    android/settings/profile/change-mobile-number/ChangeMobileNumberScreen.kt and
    ChangeEmailScreen.kt: a label in small bold caps, then a read-only box -
-   48dp tall, 12dp corners, #F1EEF6 behind a 1dp #E4DDEA border, text #625D68.
+   48dp tall, 12dp corners, #F1EEF6 behind a 1dp #E4DDEA border, text #2c2733.
    The value already on the account is shown, never typed into. */
 .change-mobile-page,
 .change-email-page {
@@ -31,7 +31,7 @@
 
 .change-note {
   margin: 5px 0 18px;
-  color: #77717f;
+  color: #6da34d;
   font-size: 12px;
   line-height: 1.55;
 }
@@ -42,7 +42,7 @@
 
 .current-value-label {
   display: block;
-  color: #625d68;
+  color: #2c2733;
   font-size: 9px;
   line-height: 11px;
   font-weight: 700;
@@ -58,7 +58,7 @@
   border: 1px solid #e4ddea;
   border-radius: 12px;
   background: #f1eef6;
-  color: #625d68;
+  color: #2c2733;
   font-size: 13px;
   line-height: 17px;
 }
@@ -88,7 +88,7 @@
   border: 1px solid #ddd9e4;
   border-radius: 999px;
   background: #fff;
-  color: #14121a;
+  color: #2c2733;
   margin-bottom: 14px;
 }
 

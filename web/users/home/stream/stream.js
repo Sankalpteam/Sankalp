@@ -50,23 +50,16 @@
   }
 
   // A tool's own status line, from its own file under stream/tools/.
+  // The label is chosen by the tool name the server sent, never by a stage keyword.
   function labelFor(status) {
     const tools = window.SankalpVibeStreamTools || {};
+    const tool = tools[String(status?.tool || '')];
+
+    if (tool) {
+      return typeof tool.label === 'function' ? tool.label(status) : tool.label;
+    }
+
     const stage = String(status?.stage || '');
-
-    if (stage === 'searching') {
-      return 'Searching the web…';
-    }
-
-    if (stage === 'reading') {
-      return `Reading ${status?.site || 'the page'}…`;
-    }
-
-    if (stage === 'working') {
-      const tool = tools[String(status?.detail || '')];
-      return tool?.label || 'Working…';
-    }
-
     return ACTIVITY_LABELS[stage] || ACTIVITY_LABELS.thinking;
   }
 

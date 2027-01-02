@@ -1,79 +1,91 @@
-// The web counterpart of android/menu/data/UserDataRepository.kt. Profile and
-// memory live in the same Realtime Database paths the app uses, so the same
-// account shows the same data in both.
+// Profile and memory for the web. Profile comes from GET /api/v1/me on demand and is
+// never copied to local storage. Memory is read and written through /api/memory.
 (() => {
-  function user() {
-    return window.SankalpVibeFirebase?.auth?.currentUser || null;
+  function backendBase() {
+    return String(window.SANKALP_BACKEND || '').replace(/\/+$/, '');
   }
 
-  function requireUser() {
-    const current = user();
-
-    if (!current) {
-      throw new Error('Please sign in again.');
+  function sessionToken() {
+    for (const storage of [localStorage, sessionStorage]) {
+      try {
+        const token = String(storage.getItem('sankalp_session_token') || '').trim();
+        if (token) return token;
+      } catch (_) {}
     }
-
-    return current;
+    return '';
   }
 
-  function db() {
-    const database = window.SankalpVibeFirebase?.database;
-
-    if (!database) {
-      throw new Error('Sankalp storage is unavailable.');
+  async function api(path, options = {}) {
+    const token = sessionToken();
+    if (!token) throw new Error('Please sign in again.');
+    const response = await fetch(`${backendBase()}${path}`, {
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+        ...(options.headers || {})
+      }
+    });
+    if (!response.ok) {
+      throw new Error(window.sankalpError?.fromStatus?.(response.status) || 'Something went wrong.');
     }
-
-    return database;
-  }
-
-  function userRef(child) {
-    const uid = requireUser().uid;
-    return db().ref('users').child(uid).child(child);
+    return response.status === 204 ? null : response.json();
   }
 
   async function readProfile() {
-    const snapshot = await userRef('profile').get();
-    return snapshot.val() || {};
+    const me = await api('/api/v1/me');
+    return {
+      name: String(me?.full_name || '').trim(),
+      full_name: String(me?.full_name || '').trim(),
+      email: String(me?.email || '').trim(),
+      plan: String(me?.plan || '').trim()
+    };
   }
 
-  async function updateProfile({ name, nickname, profession }) {
-    await userRef('profile').update({
-      name: name || '',
-      nickname: nickname || '',
-      profession: profession || '',
-      updated_at: Date.now()
-    });
+  // The profile is read-only now: the name and email live in Indo Account.
+  async function updateProfile() {
+    return { synced: false };
   }
 
   async function readMemory() {
-    const snapshot = await userRef('memory').get();
-    return snapshot.val() || {};
+    const body = await api('/api/memory');
+    const out = {};
+    for (const item of Array.isArray(body?.memories) ? body.memories : []) {
+      const key = String(item?.key || '').trim();
+      if (!key) continue;
+      out[key] = { id: String(item?.id || ''), value: String(item?.value || ''), updated_at: item?.updated_at };
+    }
+    return out;
   }
 
   async function setMemory(key, value) {
     if (!/^[A-Za-z0-9_-]+$/.test(key)) {
       throw new Error('A memory key can use letters, digits, - and _ only.');
     }
-
-    await userRef('memory').child(key).set({
-      value,
-      updated_at: Date.now()
+    await api('/api/memory', {
+      method: 'POST',
+      body: JSON.stringify({ key, value, confidence: 1, source: 'user' })
     });
   }
 
   async function deleteMemory(key) {
-    await userRef('memory').child(key).remove();
+    const memory = await readMemory();
+    const id = String(memory[key]?.id || '').trim();
+    if (!id) return;
+    await api('/api/memory', { method: 'DELETE', body: JSON.stringify({ memory_id: id }) });
   }
 
   async function listChats() {
-    const snapshot = await userRef('chats').get();
-    const index = snapshot.val() || {};
-
-    return Object.keys(index).map(id => ({ id, savedAt: index[id] }));
+    const body = await api('/api/conversations');
+    return (Array.isArray(body?.conversations) ? body.conversations : []).map(item => ({
+      id: String(item.conversation_id || ''),
+      savedAt: Number(item.updated_ms) || 0
+    }));
   }
 
   async function deleteChat(id) {
-    await userRef('chats').child(id).remove();
+    if (!id) return;
+    await api(`/api/conversations/${encodeURIComponent(id)}`, { method: 'DELETE' });
   }
 
   window.SankalpVibeUserData = {
@@ -87,6 +99,4 @@
   };
 })();
 
-// Sankalp is the name now. The old name is kept as an alias so a page still loading a
-// cached script of the previous version keeps working while the callers move across.
 window.SankalpUserData = window.SankalpVibeUserData;

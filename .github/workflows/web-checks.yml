@@ -1,0 +1,31 @@
+name: Web Checks
+
+on:
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - "web/**"
+      - "scripts/**"
+      - ".github/workflows/web-checks.yml"
+  push:
+    branches: [main, develop]
+    paths:
+      - "web/**"
+      - "scripts/**"
+      - ".github/workflows/web-checks.yml"
+
+jobs:
+  web-checks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check live status labels for every core tool
+        run: node scripts/test_stream_tool_labels.js

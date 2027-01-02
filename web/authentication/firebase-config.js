@@ -15,39 +15,18 @@
   }
 
   const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
-  const auth = firebase.auth();
-  // The new project has no Realtime Database, so asking for it throws when no databaseURL
-  // is configured. Chat history lives in Firestore; this stays optional.
-  let database = null;
-  try {
-    database = firebase.database ? firebase.database() : null;
-  } catch (error) {
-    console.warn('Sankalp Realtime Database is not configured:', error);
-  }
-  // The app's CloudChatRepository writes the conversation to Firestore, so
-  // the web has to reach the same place. Without this the chat had nowhere
-  // to save and every write failed quietly.
-  const firestore = firebase.firestore ? firebase.firestore() : null;
 
-  // Start LOCAL persistence immediately and expose its promise so the app can
-  // attach the auth-state listener only after Firebase finishes configuring it.
-  const persistenceReady = auth?.setPersistence && firebase.auth?.Auth?.Persistence?.LOCAL
-    ? auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(error => {
-        console.warn('Sankalp Firebase local persistence setup failed:', error);
-      })
-    : Promise.resolve();
-
+  // Sign-in is Indo Account only. The browser holds a backend session id, not a
+  // Firebase user or token, so Firebase Auth is not started here.
   window.SankalpVibeFirebase = {
     app,
-    auth,
-    database,
-    firestore,
-    fieldValue: firebase.firestore ? firebase.firestore.FieldValue : null,
+    auth: null,
+    database: null,
+    firestore: null,
+    fieldValue: null,
     config: firebaseConfig,
-    persistenceReady
+    persistenceReady: Promise.resolve()
   };
 })();
 
-// Sankalp is the name now. The old name is kept as an alias so a page still loading a
-// cached script of the previous version keeps working while the callers move across.
 window.SankalpFirebase = window.SankalpVibeFirebase;

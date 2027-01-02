@@ -21,18 +21,24 @@
   const MAX_DOCUMENT_BYTES = 8000000;
   const MAX_TOTAL_BYTES = 20000000;
 
-  function firebaseUser() {
-    return window.firebase?.auth?.().currentUser || null;
+  const SESSION_TOKEN_KEY = 'sankalp_session_token';
+
+  function storedSessionToken() {
+    try {
+      return String(
+        localStorage.getItem(SESSION_TOKEN_KEY) ||
+        sessionStorage.getItem(SESSION_TOKEN_KEY) ||
+        ''
+      ).trim();
+    } catch (_) {
+      return '';
+    }
   }
 
   async function authToken() {
-    const user = firebaseUser();
-
-    if (!user) {
-      throw new Error('Please sign in again.');
-    }
-
-    return user.getIdToken(false);
+    const sessionToken = storedSessionToken();
+    if (sessionToken) return sessionToken;
+    throw new Error('Please sign in again.');
   }
 
   function bytesToBase64(bytes) {

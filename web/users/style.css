@@ -15,7 +15,7 @@ body {
      system font and a desktop browser drew Segoe UI or the Mac face instead.
      Roboto is loaded above, so the web now draws what the app draws. */
   font-family: Roboto, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #17151d;
+  color: #2c2733;
 }
 
 body {
@@ -108,7 +108,7 @@ body {
 
 .brand strong {
   display: block;
-  color: #5e2dd2;
+  color: #6da34d;
   font-size: 19px;
   line-height: 18px;
 }
@@ -172,7 +172,7 @@ body {
 
 .eyebrow {
   margin: 0 0 3px;
-  color: #7650d8;
+  color: #6da34d;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.3px;
@@ -196,8 +196,8 @@ body {
 }
 
 .small-btn:hover {
-  border-color: #9b75e7;
-  color: #5e2dd2;
+  border-color: #6da34d;
+  color: #6da34d;
 }
 
 .account-list {
@@ -213,14 +213,14 @@ body {
   border: 1px solid #e3dfe8;
   border-radius: 18px;
   background: #fff;
-  box-shadow: 0 6px 20px #2b19520b;
+  box-shadow: 0 6px 20px #0000000b;
   cursor: pointer;
   transition: transform .15s, box-shadow .15s;
 }
 
 .account:hover {
   transform: translateY(-1px);
-  box-shadow: 0 9px 24px #2b195214;
+  box-shadow: 0 9px 24px #00000014;
 }
 
 .service-icon {
@@ -236,7 +236,7 @@ body {
 }
 
 .google {
-  color: #4285f4;
+  color: #6da34d;
 }
 
 .github {
@@ -252,7 +252,7 @@ body {
 }
 
 .dropbox {
-  color: #1976ff;
+  color: #6da34d;
 }
 
 /* AccountsScreen.kt's provider colour map has a zoho entry - 0xFFE42525 -
@@ -284,19 +284,19 @@ body {
 .account-info strong {
   font-size: 23px;
   letter-spacing: 1px;
-  color: #6331db;
+  color: #6da34d;
 }
 
 .timer {
   width: 35px;
   height: 35px;
-  border: 3px solid #eadffb;
-  border-top-color: #6d35e8;
+  border: 3px solid #eaf2e6;
+  border-top-color: #6da34d;
   border-radius: 50%;
   display: grid;
   place-items: center;
   font-size: 10px;
-  color: #5f31d4;
+  color: #6da34d;
 }
 
 /* The app draws the ring's arc in the same colour as the code
@@ -339,12 +339,12 @@ body {
   width: 57px;
   height: 57px;
   border: 0;
-  border-radius: 50%;
-  background: #2a2a2a;
+  border-radius: 16px;
+  background: #6DA34D;
   color: #fff;
   font-size: 31px;
   line-height: 1;
-  box-shadow: 0 10px 22px rgba(20, 18, 26, .28);
+  box-shadow: none;
   cursor: pointer;
   z-index: 4;
 }
@@ -385,7 +385,7 @@ body {
 }
 
 .nav-btn.active {
-  color: #6b34df;
+  color: #6da34d;
 }
 
 .empty-state {
@@ -409,7 +409,7 @@ body {
   margin: 14px 0 5px;
   font-size: 17px;
   font-weight: 700;
-  color: #17151d;
+  color: #2c2733;
 }
 
 /* The app's empty-state Add account is a plain purple TextButton, not the
@@ -548,7 +548,7 @@ body {
   display: block;
   flex: 1;
   padding-left: 9px;
-  color: #263753;
+  color: #2c2733;
   font-size: 19px;
   font-weight: 700;
 }
@@ -569,7 +569,7 @@ body {
   border: 0;
   background: none;
   padding: 0;
-  color: #59677d;
+  color: #6da34d;
   cursor: pointer;
 }
 
@@ -608,7 +608,7 @@ body {
   display: flex;
   align-items: center;
   padding: 0 10px;
-  color: #34445f;
+  color: #6da34d;
   font-family: inherit;
   font-size: 13px;
   text-align: left;
@@ -629,7 +629,7 @@ body {
   place-items: center;
   border-radius: 10px;
   background: linear-gradient(160deg, #ffffff, #fafafa);
-  color: #51627d;
+  color: #6da34d;
 }
 
 .drawer-item > [data-app-icon] svg {
@@ -656,7 +656,7 @@ body {
   font-size: 11px;
   font-weight: 700;
   background: #ece2f7;
-  color: #6b3fa5;
+  color: #6da34d;
   border-radius: 8px;
   padding: 3px 7px;
 }
@@ -678,7 +678,7 @@ body {
 }
 
 .drawer-item-new span {
-  color: #14121a;
+  color: #2c2733;
   font-weight: 700;
 }
 
@@ -693,7 +693,7 @@ body {
   width: 100%;
   max-width: 430px;
   z-index: 30;
-  background: #19141f55;
+  background: #00000055;
   display: grid;
   place-items: end center;
   padding: 14px;
@@ -802,7 +802,7 @@ body {
 
 .tabs button.selected {
   background: #fff;
-  color: #6330d5;
+  color: #6da34d;
   box-shadow: 0 2px 8px #0000000d;
 }
 
@@ -833,7 +833,7 @@ body {
 
 .field input:focus,
 .field select:focus {
-  border-color: #8652e7;
+  border-color: #e7eae7;
   background: #fff;
 }
 
@@ -842,12 +842,12 @@ body {
   height: 48px;
   border: 0;
   border-radius: 13px;
-  background: linear-gradient(90deg, #111111, #9147ed);
+  background: linear-gradient(90deg, #111111, #e7eae7);
   color: #fff;
   font-weight: 800;
   margin-top: 10px;
   cursor: pointer;
-  box-shadow: 0 7px 16px #7137df22;
+  box-shadow: 0 7px 16px #00000022;
 }
 
 .secondary {
@@ -864,14 +864,14 @@ body {
 
 .qr {
   height: 220px;
-  border: 2px solid #8b5ae9;
+  border: 2px solid #e7eae7;
   border-radius: 20px;
   display: grid;
   place-items: center;
   margin: 16px 0;
   background: repeating-linear-gradient(45deg, #fff, #fff 8px, #f8f3ff 8px, #f8f3ff 16px);
   font-size: 85px;
-  color: #18151d;
+  color: #2c2733;
 }
 
 .qr-actions {
@@ -919,8 +919,8 @@ body {
   height: 58px;
   margin: 0 auto 10px;
   border-radius: 18px;
-  background: #f2ecff;
-  color: #6b35df;
+  background: #eaf2e6;
+  color: #6da34d;
   display: grid;
   place-items: center;
   font-size: 27px;
@@ -949,7 +949,7 @@ body {
 .progress span {
   display: block;
   height: 100%;
-  background: #7540df;
+  background: #e7eae7;
   width: 60%;
   border-radius: 10px;
 }
@@ -1020,7 +1020,7 @@ body {
 }
 
 .toggle.on {
-  background: #6d35e8;
+  background: #e7eae7;
 }
 
 .toggle:after {
@@ -1050,7 +1050,7 @@ body {
   bottom: 88px;
   z-index: 50;
   transform: translate(-50%, 15px);
-  background: #26212d;
+  background: #2c2733;
   color: #fff;
   padding: 11px 15px;
   border-radius: 12px;
@@ -1086,7 +1086,7 @@ body {
 
 .pin button:hover {
   background: #f1eaff;
-  color: #6632d7;
+  color: #6da34d;
 }
 
 .pin-dots {
@@ -1104,7 +1104,7 @@ body {
 }
 
 .pin-dots i.on {
-  background: #6d35e8;
+  background: #e7eae7;
 }
 
 body.auth-open {
@@ -1310,7 +1310,7 @@ html, body { height: 100%; }
      |                |---------------------------|               |
      +----------------+---------------------------+---------------+
 
-   The menu is always there, so the hamburger and the drawer's close button
+   The menu is always open, so the hamburger and the drawer's close button
    have nothing to do and are put away. The tabs stay where the app keeps them,
    along the bottom, now across the part of the window the page is in.
    Nothing else changes: every option, every button, every animation.
@@ -1432,7 +1432,7 @@ html, body { height: 100%; }
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: #211D27;
+  color: #2c2733;
   font-size: 13.5px;
   text-align: left;
   cursor: pointer;
@@ -1462,7 +1462,7 @@ html, body { height: 100%; }
 .chat-rename-card h2 {
   margin: 0 0 12px;
   font-size: 16px;
-  color: #211D27;
+  color: #2c2733;
 }
 
 .chat-rename-card input {
@@ -1471,7 +1471,7 @@ html, body { height: 100%; }
   border: 1px solid #E3DCF2;
   border-radius: 12px;
   font-size: 14px;
-  color: #211D27;
+  color: #2c2733;
 }
 
 .chat-rename-actions {
@@ -1488,7 +1488,7 @@ html, body { height: 100%; }
   font-size: 13.5px;
   cursor: pointer;
   background: #F2EDFB;
-  color: #4B21B3;
+  color: #6da34d;
 }
 
 .chat-rename-actions #chatRenameSave {
@@ -1515,19 +1515,19 @@ html.booting body {
    arrow is not a brand element - it is a way out - and black is what every other app does.
    Written against the suffix rather than a list, because the list is what drifted. */
 [class$="-back"] {
-  color: #201b28 !important;
+  color: #2c2733 !important;
 }
 
 [class$="-back"] svg,
 [class$="-back"] span[data-app-icon] {
-  color: #201b28 !important;
+  color: #2c2733 !important;
   fill: currentColor;
 }
 
 /* Two layouts only: below 64rem a phone (the drawer slides over the app), and from 64rem a desktop
    where the menu and the conversation are two grid columns that scroll on their own. The earlier
    attempts moved the drawer with fixed widths and transforms; a grid column needs neither. */
-@media (min-width: 48rem) {
+@media (min-width: 768px) {
   /* The menu column's width, so anything anchored to the conversation (the + popover) can start
      after it. The older 1024px block defined it too; below that width it was unset. */
   :root { --menu-w: 264px; --nav-w: 92px; }
@@ -1596,7 +1596,7 @@ html.booting body {
 
 /* Desktop: the sidebar rests as a column of icons and opens when the pointer comes to it.
    Only the labels hide - every icon stays on screen, the way the app's rail does. */
-@media (min-width: 48rem) {
+@media (min-width: 768px) {
   :root {
     --menu-w: 76px;
   }
@@ -1636,8 +1636,8 @@ html.booting body {
 .empty-state .empty-icon {
   width: 64px;
   height: 64px;
-  border-radius: 50%;
-  background: #2a2a2a;
+  border-radius: 16px;
+  background: #6DA34D;
   color: #fff;
   font-size: 30px;
   line-height: 1;
@@ -1650,8 +1650,8 @@ html.booting body {
   margin-top: 16px;
   padding: 12px 26px;
   border: 0;
-  border-radius: 999px;
-  background: #2a2a2a;
+  border-radius: 12px;
+  background: #6DA34D;
   color: #fff;
   font: inherit;
   font-weight: 600;
@@ -1659,7 +1659,7 @@ html.booting body {
 }
 
 .empty-state .empty-add:hover {
-  background: #14121a;
+  background: #56823C;
 }
 
 /* Add Account: the two ways to add are rows of a list, not two cards side by side. */
@@ -1715,27 +1715,28 @@ html.booting body {
   width: 44px;
   height: 44px;
   flex: none;
-  border-radius: 50%;
-  background: #f1eff6;
-  color: #2a2a2a;
+  border-radius: 12px;
+  background: #6DA34D;
+  color: #fff;
   display: grid;
   place-items: center;
+  box-shadow: none;
 }
 
 .add-account-back {
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: 12px;
   border: 1px solid #e6e4ee;
-  background: #fff;
-  color: #2a2a2a;
+  background: #6DA34D;
+  color: #fff;
   display: grid;
   place-items: center;
   cursor: pointer;
 }
 
 .add-account-back:hover {
-  background: #f6f5f9;
+  background: #56823C;
 }
 
 /* The New Chat button pinned to the foot of the drawer. */
@@ -1756,7 +1757,7 @@ html.booting body {
 }
 
 .drawer-new-chat:hover {
-  background: #14121a;
+  background: #2c2733;
 }
 
 /* Option 20: the drawer is a tinted sheet and each group of rows is its own white card. */
@@ -1778,4 +1779,72 @@ html.booting body {
 
 .drawer-divider {
   display: none;
+}
+
+/* Trial: every menu row's icon tile takes the chat green, like the bubble. */
+.drawer-item > [data-app-icon] {
+  background: #6DA34D;
+  color: #ffffff;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+/* Trial: the Lobby's floating + is a rounded box, like the composer buttons, not a circle. */
+.fab {
+  border-radius: 16px;
+}
+
+/* Trial: the Add account disc and its back button are rounded boxes too. */
+.add-account-icon,
+.add-account-back {
+  border-radius: 12px;
+}
+
+/* Phone: one column, always. The desktop three-column grid was reaching a phone browser and
+   squeezing the conversation into a sliver beside the menu. */
+@media (max-width: 767.98px) {
+  body {
+    display: block !important;
+    grid-template-columns: none !important;
+  }
+
+  .drawer {
+    position: fixed !important;
+  }
+
+  .phone-shell {
+    max-width: 100% !important;
+  }
+}
+
+/* Green/box restyle: solid discs and icon tiles. */
+.fab,
+.empty-state .empty-icon,
+.empty-state .empty-add,
+.add-account-icon,
+.add-account-back {
+  background: #6DA34D;
+  color: #fff;
+  box-shadow: none;
+}
+
+.fab { border-radius: 16px; }
+.empty-state .empty-icon { border-radius: 16px; }
+.empty-state .empty-add { border-radius: 12px; }
+.add-account-icon,
+.add-account-back { border-radius: 12px; }
+
+.pin-dots i.on { background: #6DA34D; }
+
+/* Green/box restyle: drawer new chat and new-account tile. */
+.drawer-item-new > [data-app-icon],
+.drawer-new-chat {
+  background: #6DA34D;
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.drawer-new-chat:hover {
+  background: #56823C;
 }

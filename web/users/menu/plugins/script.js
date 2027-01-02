@@ -145,14 +145,13 @@ window.SankalpVibePluginMarks = {
   // This was a violet envelope - a generic mail icon - so the two clients showed different
   // logos for the same provider, and the one on the web was not Gmail at all.
   email: '<svg viewBox="0 0 24 24" aria-hidden="true">' +
-    '<path fill="#4285F4" d="M1.636 20.182H5.455V10.909L0 7.182v11.363' +
+    '<path fill="#6da34d" d="M1.636 20.182H5.455V10.909L0 7.182v11.363' +
     'c0 .904.732 1.637 1.636 1.637Z"></path>' +
     '<path fill="#34A853" d="M18.545 20.182h3.819c.904 0 1.636-.733 1.636-1.637V7.182' +
     'l-5.455 3.727Z"></path>' +
     '<path fill="#FBBC04" d="M18.545 4.364v6.545L24 7.182V5.182c0-2.023-2.309-3.178-3.927-1.964Z"></path>' +
     '<path fill="#EA4335" d="M5.455 10.909V4.364L12 9.273l6.545-4.909v6.545L12 15.818Z"></path>' +
-    '<path fill="#C5221F" d="M0 5.182v2L5.455 10.909V4.364L3.927 3.218C2.309 2.004 0 3.159 0 5.182Z"></path>' +
-    '</svg>',
+    '<path fill="#C5221F" d="M0 5.182v2L5.455 10.909V4.364L3.927 3.218C2.309 2.004 0 3.159 0 5.182Z"></path></svg>',
 
   github: '<svg viewBox="0 0 24 24" aria-hidden="true">' +
     '<path fill="#181717" d="M12 0.297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 ' +
@@ -175,7 +174,7 @@ window.SankalpVibePluginMarks = {
     '1.925 16 3.167 16H12.833C14.075 16 15.289 15.024 15.66 14.257 ' +
     '16.03 13.49 16 12.8 16 12.8V6.2C16 5.477 15.644 4.8 15.049 4.389L9.249 0.389' +
     'C8.884 0.137 8.451 0 8.008 0Z"></path>' +
-    '<path fill="none" stroke="#2F7ABB" stroke-width="0.95" stroke-linecap="round" ' +
+    '<path fill="none" stroke="#6da34d" stroke-width="0.95" stroke-linecap="round" ' +
     'stroke-linejoin="round" d="M2.5 10.5V12.5C2.5 12.5 2.5 13.5 3.466 13.5H12.534' +
     'C13.5 13.5 13.5 12.5 13.5 12.5V6.2L8 2.5L2.5 6.2V8.483L8 11.5L11.5 9.5"></path>' +
     '<path fill="none" stroke="#FFAD42" stroke-width="0.95" stroke-linecap="round" ' +

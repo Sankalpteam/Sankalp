@@ -63,21 +63,20 @@ window.initMenuDeleteAccount = function () {
   };
 
   const clearLocalData = () => {
-    try {
-      Object.keys(localStorage).forEach(key => {
-        if (key.startsWith('indoone')) {
-          localStorage.removeItem(key);
-        }
-      });
-    } catch (_) {}
+    // Same list as Log out. Clearing only "indoone*" left the Sankalp session keys behind, so a
+    // deleted account came back signed in on the next load.
+    const prefixes = ['indoone', 'sankalp_indo_', 'sankalp_otp_', 'sankalp_authenticated_', 'sankalp_session_'];
+    const keys = ['sankalp_current_page', 'indoone_current_page'];
 
-    try {
-      Object.keys(sessionStorage).forEach(key => {
-        if (key.startsWith('indoone')) {
-          sessionStorage.removeItem(key);
-        }
-      });
-    } catch (_) {}
+    for (const storage of [localStorage, sessionStorage]) {
+      try {
+        Object.keys(storage).forEach(key => {
+          if (keys.includes(key) || prefixes.some(prefix => key.startsWith(prefix))) {
+            storage.removeItem(key);
+          }
+        });
+      } catch (_) {}
+    }
 
     try {
       window.SankalpVibePersistence?.lock?.();
@@ -86,7 +85,6 @@ window.initMenuDeleteAccount = function () {
     try {
       window.SankalpVibePersistence?.clear?.();
     } catch (_) {}
-
   };
 
   document

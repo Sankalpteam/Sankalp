@@ -3,10 +3,18 @@
 (() => {
   const KEY = 'indoone_chat_thread_v1';
 
-  // Cache is per Firebase identity: never restore one account's chat in another session.
+  // Cache is per backend session: never restore one account's chat in another session.
+  function sessionToken() {
+    try {
+      return String(localStorage.getItem('sankalp_session_token') || sessionStorage.getItem('sankalp_session_token') || '').trim();
+    } catch (_) {
+      return '';
+    }
+  }
+
   function cacheKey() {
-    const user = window.SankalpVibeFirebase?.auth?.currentUser;
-    return user?.uid ? `${KEY}:${user.uid}` : null;
+    const token = sessionToken();
+    return token ? `${KEY}:${token.slice(-24)}` : null;
   }
   const MAX_MESSAGES = 200;
 
@@ -43,7 +51,7 @@
   }
 
   function signedIn() {
-    return Boolean(window.SankalpVibeFirebase?.auth?.currentUser);
+    return Boolean(sessionToken());
   }
 
   // Load the account's newest conversation, falling back to the cache when

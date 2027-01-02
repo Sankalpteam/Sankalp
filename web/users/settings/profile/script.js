@@ -1,29 +1,9 @@
 (() => {
-  // The web counterpart of android/settings/profile/ProfileScreen.kt - the
-  // ACCOUNT screen, not the drawer's profile editor, which is menu/profile.
-  //
-  // This screen is a menu feature, opened by menu/script.js the same way Danger
-  // Zone and Log out are: the loader fetches the fragment into #modal, calls
-  // this initializer, then shows the page.
-  //
-  // The app draws three rows here, not two. The third is
-  //   ProfileActionRow("Connections & plugins", gmailConnectionSummary)
-  // and its description is not a fixed line - ProfileScreen.kt fills it from the
-  // Gmail connection status:
-  //
-  //   "Checking saved connections…"                        while it looks
-  //   "Gmail linked · ${status.emailAddress}"               connected, with an address
-  //   "Gmail linked to this Sankalp profile"                connected, no address
-  //   "Connect Gmail and manage your plugin connections"    not connected
-  //   "Could not load saved connections"                    the call failed
-  //
-  // The same five strings are used here, from the same endpoint the plugins
-  // screen reads: api/integrations/gmail/status.
+  // Settings -> Profile. The account now comes from Indo Account, so this screen
+  // shows the name and email read from GET /api/v1/me and one button that opens
+  // the Indo Account management panel in the same tab. Nothing is copied locally.
+  const INDO_ACCOUNT_MANAGEMENT = 'https://indoaccount.indoworkspace.in/frontend/management/';
 
-  // One place, not five: see /config.js. A page can override it before this loads.
-    // config.js owns the address, and this is read when a request is made rather than when the
-  // file loads: the modules load in a fixed order, and a copy captured at load time is how the
-  // old host survived in five files after the shared one was fixed.
   function backendBase() {
     const value = String(window.SANKALP_BACKEND || '').replace(/\/+$/, '');
 
@@ -34,96 +14,55 @@
     return value;
   }
 
-  function currentUser() {
-    return window.SankalpVibeFirebase?.auth?.currentUser || null;
+  function sessionToken() {
+    for (const storage of [localStorage, sessionStorage]) {
+      try {
+        const token = String(storage.getItem('sankalp_session_token') || '').trim();
+
+        if (token) {
+          return token;
+        }
+      } catch (_) {}
+    }
+
+    return '';
   }
 
-  // The app's sentence, word for word, from the status answer.
-  function connectionSummary(status) {
-    if (status?.connected && String(status.emailAddress || '').trim()) {
-      return `Gmail linked · ${String(status.emailAddress).trim()}`;
-    }
+  function paint(me) {
+    const name = String(me?.full_name || '').trim() || 'Your Indo Account';
+    const email = String(me?.email || '').trim();
+    const nameNode = document.getElementById('profileName');
+    const emailNode = document.getElementById('profileEmail');
+    const avatar = document.getElementById('profileAvatar');
 
-    if (status?.connected) {
-      return 'Gmail linked to this Sankalp profile';
-    }
-
-    return 'Connect Gmail and manage your plugin connections';
+    if (nameNode) nameNode.textContent = name;
+    if (emailNode) emailNode.textContent = email || 'Email not available';
+    if (avatar) avatar.textContent = (name || 'P').trim().charAt(0).toUpperCase() || 'P';
   }
 
-  async function renderConnections() {
-    const node = document.getElementById('profileConnections');
+  async function refreshProfile() {
+    const token = sessionToken();
+    const base = backendBase();
 
-    if (!node) {
-      return;
-    }
-
-    node.textContent = 'Checking saved connections…';
-
-    const user = currentUser();
-
-    if (!user?.uid) {
-      node.textContent = 'Could not load saved connections';
+    if (!token || !base) {
+      paint({ full_name: 'Please sign in again', email: '' });
       return;
     }
 
     try {
-      const idToken = await user.getIdToken(false);
-      const response = await fetch(
-        `${backendBase()}/api/integrations/gmail/status?user_id=${encodeURIComponent(user.uid)}`,
-        { headers: { Authorization: `Bearer ${idToken}` } }
-      );
+      const response = await fetch(`${base}/api/v1/me`, {
+        headers: { Authorization: `Bearer ${token}` },
+        cache: 'no-store'
+      });
 
       if (!response.ok) {
-        window.sankalpError?.report(new Error(`${response.status} from the profile request`), 'profile');
-        throw new Error(window.sankalpError?.fromStatus(response.status) || 'Something went wrong.');
-      }
-
-      const status = await response.json().catch(() => ({}));
-      node.textContent = connectionSummary(status);
-    } catch (_) {
-      node.textContent = 'Could not load saved connections';
-    }
-  }
-
-  async function renderProfile() {
-    const user = currentUser();
-    const email = document.getElementById('profileEmail');
-    const phone = document.getElementById('profilePhone');
-
-    if (email) {
-      email.textContent = user?.email || 'Email not available';
-    }
-
-    if (phone) {
-      phone.textContent = 'Mobile number not set';
-    }
-
-    if (!user || !phone) {
-      return;
-    }
-
-    try {
-      const db = window.SankalpVibeFirebase?.database;
-
-      if (!db) {
+        paint({ full_name: 'Could not load your profile', email: '' });
         return;
       }
 
-      const snapshot = await db
-        .ref(`users/${user.uid}/profile/mobile`)
-        .once('value');
-
-      const mobile =
-        window.SankalpVibeFirebaseAuthBase?.normalizeMobile?.(
-          snapshot.val() || ''
-        ) || String(snapshot.val() || '');
-
-      phone.textContent =
-        mobile || 'Mobile number not set';
+      paint(await response.json().catch(() => ({})));
     } catch (_) {
-      phone.textContent =
-        'Mobile number not available';
+      paint({ full_name: 'Could not load your profile', email: '' });
     }
   }
 
@@ -134,66 +73,17 @@
       return false;
     }
 
-    void renderProfile();
-    void renderConnections();
+    const button = page.querySelector('#profileManageAccount');
 
-    page
-      .querySelectorAll('[data-profile-action]')
-      .forEach(button => {
-        const action = button.dataset.profileAction;
-
-        if (action === 'mobile') {
-          button.addEventListener(
-            'click',
-            () => window.openMenuFeature?.('change-mobile-number')
-          );
-        }
-
-        if (action === 'email') {
-          button.addEventListener(
-            'click',
-            () => window.openMenuFeature?.('change-email')
-          );
-        }
-
-        // The app's onPluginsClick opens the Plugins screen, which is where
-        // Gmail is actually connected and disconnected.
-        if (action === 'plugins') {
-          button.addEventListener(
-            'click',
-            () => window.openMenuFeature?.('plugins')
-          );
-        }
+    if (button) {
+      button.setAttribute('href', INDO_ACCOUNT_MANAGEMENT);
+      button.addEventListener('click', event => {
+        event.preventDefault();
+        window.location.href = INDO_ACCOUNT_MANAGEMENT;
       });
+    }
 
+    void refreshProfile();
     return true;
   };
-})();
-
-// The default language, kept on this device.
-//
-// Sankalp Vibe greets a person by name when it connects, and it should greet them in their own
-// language. Nothing else in the product stores a language, so this is the one place it is set and
-// the one place it is read. English is the default when it has never been chosen, because a
-// greeting in a language someone did not pick is worse than one in the language the app already
-// speaks.
-const LANGUAGE_KEY = 'sankalp_default_language';
-const LANGUAGE_DEFAULT = 'en-IN';
-
-(function () {
-  const field = document.getElementById('profileLanguage');
-  if (!field) return;
-
-  let stored = '';
-  try { stored = localStorage.getItem(LANGUAGE_KEY) || ''; } catch (error) {}
-
-  field.value = stored || LANGUAGE_DEFAULT;
-
-  field.addEventListener('change', function () {
-    try {
-      localStorage.setItem(LANGUAGE_KEY, field.value);
-    } catch (error) {
-      return;
-    }
-  });
 })();
