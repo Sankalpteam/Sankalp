@@ -1133,3 +1133,23 @@
 .composer-round.composer-cancel:hover {
   background: #5f9143;
 }
+
+/* The same green as the bubble, with no dark shadow under it - the shadow was what made the
+   button read a shade dimmer than the bubble it matches. */
+.composer-round.composer-plus,
+.composer-round.composer-mic,
+.composer-round.composer-send,
+.composer-round.composer-cancel {
+  background: #6DA34D;
+  color: #ffffff;
+  box-shadow: none;
+  border: 0;
+}
+
+.composer-round.composer-plus:hover,
+.composer-round.composer-mic:hover,
+.composer-round.composer-send:hover,
+.composer-round.composer-cancel:hover {
+  background: #6DA34D;
+  box-shadow: none;
+}
