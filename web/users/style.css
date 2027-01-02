@@ -1672,3 +1672,14 @@ html.booting body {
 #app .topbar-left .brand {
   display: none;
 }
+
+/* Mobile: keep the top bar short so chat starts right below the menu and
+   three-dot buttons. Desktop keeps its own layout. */
+@media (max-width: 767px) {
+  body #app.phone-shell .topbar {
+    height: calc(56px + var(--indoone-safe-top)) !important;
+    min-height: calc(56px + var(--indoone-safe-top)) !important;
+    padding-top: calc(8px + var(--indoone-safe-top)) !important;
+    padding-bottom: 8px !important;
+  }
+}
