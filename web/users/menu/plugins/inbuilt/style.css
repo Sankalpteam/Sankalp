@@ -16,7 +16,7 @@
 .inbuilt-intro {
   margin: 0 0 18px;
   font-size: 13px;
-  color: #6e6777;
+  color: #6da34d;
 }
 
 .inbuilt-list {
@@ -34,7 +34,7 @@
 }
 
 .inbuilt-row:hover {
-  border-color: #cdb8f5;
+  border-color: #eaf2e6;
 }
 
 .inbuilt-name {
@@ -48,5 +48,5 @@
   display: block;
   margin-top: 3px;
   font-size: 13px;
-  color: #6e6777;
+  color: #6da34d;
 }
