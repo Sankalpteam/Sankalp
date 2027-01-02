@@ -1080,3 +1080,9 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* Trial: the composer buttons are rounded boxes, not circles - the same shape as the message
+   box they sit in. Remove this block to go back to the circles. */
+.composer-round {
+  border-radius: 12px;
+}
