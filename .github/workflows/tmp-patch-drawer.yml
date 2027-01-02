@@ -1,4 +1,4 @@
-name: Tmp patch drawer width
+name: Tmp patch drawer width 2
 on:
   workflow_dispatch:
 permissions:
@@ -26,7 +26,7 @@ jobs:
           c = c.replace('width: min(292px, 86vw) !important;', 'width: 60vw !important;')
           open(q, 'w').write(c)
           h = open('web/users/index.html').read()
-          assert h.count('style.css?v=20270102ag') == 1
+          assert h.count('style.css?v=20270102ag') == 4
           h = h.replace('style.css?v=20270102ag', 'style.css?v=20270102ah')
           open('web/users/index.html', 'w').write(h)
           PY
