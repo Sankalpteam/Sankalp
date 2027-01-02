@@ -642,3 +642,469 @@
   font-weight: 600;
   text-decoration: underline;
 }
+
+/* The terms tick above the Indo Account button. */
+.auth-terms {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 14px 0 12px;
+}
+
+.auth-terms input {
+  margin-top: 2px;
+}
+
+/* ---- Two-panel account screen: brand on the left, the action on the right ---- */
+.auth-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  width: min(980px, 94vw);
+  max-width: none;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 36px 32px;
+  /* The same brand panel gradient the other Indo Workspace apps use. */
+  background: linear-gradient(155deg, #1b4fa0 0%, #123a7d 55%, #0b2752 100%);
+  color: #ffffff;
+  min-height: 480px;
+}
+
+.auth-brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.auth-brand-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.auth-brand-title {
+  font-size: 26px;
+  line-height: 1.25;
+  margin: 8px 0 0;
+}
+
+.auth-brand-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #d6d6d6;
+  margin: 0;
+}
+
+.auth-brand-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  color: #e8e8e8;
+}
+
+.auth-brand-points li::before {
+  content: '✓';
+  margin-right: 8px;
+}
+
+.auth-brand-foot {
+  margin-top: auto;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #9a9a9a;
+}
+
+.auth-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px 32px;
+  background: #ffffff;
+}
+
+/* One column on a phone: the brand block sits above the action, shorter. */
+@media (max-width: 48rem) {
+  .auth-page {
+    grid-template-columns: 1fr;
+    width: 94vw;
+  }
+
+  .auth-brand {
+    min-height: 0;
+    padding: 22px 20px;
+    gap: 10px;
+  }
+
+  .auth-brand-title {
+    font-size: 20px;
+  }
+
+  .auth-brand-points,
+  .auth-brand-foot {
+    display: none;
+  }
+
+  .auth-side {
+    padding: 22px 20px 26px;
+  }
+}
+
+/* The account screen is a full-width two-panel page like the other Indo Workspace apps,
+   not a narrow phone sheet: the sheet capped it at 460px and the brand panel was squeezed. */
+.overlay.indoone-auth-screen .modal {
+  max-width: none;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.overlay.indoone-auth-screen .auth-page {
+  width: min(1120px, 96vw);
+  min-height: min(640px, 88vh);
+}
+
+.overlay.indoone-auth-screen .auth-side h1 {
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+.overlay.indoone-auth-screen .auth-side p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #555;
+}
+
+.overlay.indoone-auth-screen .auth-action-button,
+.overlay.indoone-auth-screen #indoAccountButton {
+  width: 100%;
+  padding: 15px 18px;
+  font-size: 16px;
+  border-radius: 10px;
+  margin-top: 6px;
+}
+
+.auth-brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 3px;
+}
+
+/* The action button is the brand blue, and stays blue when it is still disabled - it reads
+   as a button waiting for the tick, not as a dead grey bar. */
+.overlay.indoone-auth-screen #indoAccountButton {
+  background: #1857b8;
+  color: #ffffff;
+  border: 0;
+}
+
+.overlay.indoone-auth-screen #indoAccountButton:disabled {
+  background: #9bb4e0;
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+.overlay.indoone-auth-screen .auth-side {
+  justify-content: center;
+}
+
+.overlay.indoone-auth-screen .auth-page {
+  align-items: stretch;
+}
+
+.auth-brand {
+  height: 100%;
+}
+
+/* Full window, like the other Indo Workspace account pages: the two panels fill the screen
+   instead of sitting as a card on a grey backdrop. */
+.overlay.indoone-auth-screen {
+  padding: 0;
+  background: #ffffff;
+}
+
+.overlay.indoone-auth-screen .modal {
+  max-width: none;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay.indoone-auth-screen .auth-page {
+  width: 100%;
+  min-height: 100vh;
+  border-radius: 0;
+  box-shadow: none;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 48rem) {
+  .overlay.indoone-auth-screen .auth-page {
+    width: 100%;
+    min-height: 100vh;
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Matched exactly to the Eyemail account pages (their values, their sizes) ---- */
+.overlay.indoone-auth-screen {
+  background: radial-gradient(900px 520px at 12% -8%, rgba(24,87,184,.13), transparent 60%), #eef1f4;
+  padding: 16px;
+}
+
+.overlay.indoone-auth-screen .auth-page {
+  gap: 16px;
+  grid-template-columns: 1.05fr .95fr;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  min-height: calc(100vh - 32px);
+  width: 100%;
+  font-family: "Plus Jakarta Sans", -apple-system, "Segoe UI", sans-serif;
+}
+
+.overlay.indoone-auth-screen .auth-brand {
+  border-radius: 22px;
+  padding: 38px 40px;
+  position: relative;
+  overflow: hidden;
+  justify-content: space-between;
+  box-shadow: 0 30px 70px -34px rgba(16,26,43,.5);
+}
+
+.overlay.indoone-auth-screen .auth-brand::after {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  right: -160px;
+  top: -180px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.16), transparent 62%);
+}
+
+.overlay.indoone-auth-screen .auth-brand-mark {
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -.02em;
+  gap: 11px;
+  position: relative;
+  z-index: 1;
+}
+
+/* The tile is the same as the Eyemail logo tile: a translucent rounded square with a thin
+   white border, the mark sitting inside it. It was a solid white square before, which stood
+   out against the blue panel. */
+.overlay.indoone-auth-screen .auth-brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.22);
+  padding: 7px;
+  object-fit: contain;
+}
+
+.overlay.indoone-auth-screen .auth-brand-title {
+  font-size: 31px;
+  line-height: 1.24;
+  letter-spacing: -.03em;
+  max-width: 15ch;
+  margin: 34px 0 12px;
+}
+
+.overlay.indoone-auth-screen .auth-brand-text {
+  font-size: 13.6px;
+  line-height: 1.65;
+  color: rgba(255,255,255,.78);
+  max-width: 34ch;
+}
+
+.overlay.indoone-auth-screen .auth-brand-points {
+  font-size: 12.8px;
+  color: rgba(255,255,255,.9);
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.overlay.indoone-auth-screen .auth-brand-foot {
+  font: 500 10.5px/1.6 "Azeret Mono", monospace;
+  color: rgba(255,255,255,.55);
+  letter-spacing: .05em;
+}
+
+.overlay.indoone-auth-screen .auth-side {
+  padding: 24px;
+  align-items: center;
+}
+
+.overlay.indoone-auth-screen .auth-side > * {
+  width: 100%;
+  max-width: 404px;
+}
+
+.overlay.indoone-auth-screen .auth-side h1 {
+  font-size: 26px;
+  letter-spacing: -.03em;
+  margin: 0 0 6px;
+}
+
+.overlay.indoone-auth-screen .auth-side p {
+  font-size: 13px;
+  color: #8494a3;
+  line-height: 1.55;
+  margin: 0 0 22px;
+}
+
+.overlay.indoone-auth-screen .auth-terms {
+  font-size: 12.5px;
+  color: #4a5a6a;
+  line-height: 1.5;
+  gap: 9px;
+  margin: 14px 0 12px;
+}
+
+.overlay.indoone-auth-screen .auth-terms input {
+  width: 16px;
+  height: 16px;
+  accent-color: #1857b8;
+}
+
+.overlay.indoone-auth-screen .auth-terms a {
+  color: #1857b8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.overlay.indoone-auth-screen #indoAccountButton {
+  background: linear-gradient(150deg, #1857b8, #0f3d86);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font: 700 13.5px/1 "Plus Jakarta Sans", sans-serif;
+  box-shadow: 0 12px 24px -16px rgba(24,87,184,.95);
+}
+
+.overlay.indoone-auth-screen #indoAccountButton:disabled {
+  opacity: .65;
+  background: linear-gradient(150deg, #1857b8, #0f3d86);
+}
+
+/* Left-aligned brand panel with the logo at the top-left, as the Eyemail page has it. */
+.overlay.indoone-auth-screen .auth-brand {
+  text-align: left;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.overlay.indoone-auth-screen .auth-brand-mark {
+  align-self: flex-start;
+}
+
+.overlay.indoone-auth-screen .auth-brand-points li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.overlay.indoone-auth-screen .auth-brand-tick {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: rgba(255,255,255,.16);
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-style: normal;
+  margin-top: 1px;
+}
+
+.overlay.indoone-auth-screen .auth-brand-points li::before {
+  content: none;
+}
+
+.overlay.indoone-auth-screen .auth-switch {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: #5d6f83;
+}
+
+.overlay.indoone-auth-screen .auth-switch a {
+  color: #1857b8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.overlay.indoone-auth-screen .auth-powered {
+  margin: 14px 0 0;
+  text-align: center;
+  font: 500 10px/1.6 "Azeret Mono", monospace;
+  letter-spacing: .08em;
+  color: #8494a3;
+}
+
+.overlay.indoone-auth-screen .auth-powered b {
+  font-weight: 700;
+  color: #101a2b;
+}
+
+.overlay.indoone-auth-screen .auth-forgot {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 12px;
+}
+
+.overlay.indoone-auth-screen .auth-forgot a {
+  color: #1857b8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Phone: one column, and the brand panel is hidden exactly as the Eyemail page does it.
+   The later desktop rules above had put the two columns back over the media query. */
+@media (max-width: 900px) {
+  .overlay.indoone-auth-screen {
+    padding: 0;
+  }
+
+  .overlay.indoone-auth-screen .auth-page {
+    grid-template-columns: 1fr;
+    gap: 0;
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  .overlay.indoone-auth-screen .auth-brand {
+    display: none;
+  }
+
+  .overlay.indoone-auth-screen .auth-side {
+    padding: 28px 20px;
+    justify-content: flex-start;
+  }
+
+  .overlay.indoone-auth-screen .auth-side > * {
+    max-width: none;
+  }
+}

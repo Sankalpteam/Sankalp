@@ -7,7 +7,7 @@
 
 .eyebrow,
 .settings-page-head .eyebrow {
-  color: #7650d8 !important;
+  color: #6da34d !important;
   font-size: 9px !important;
 }
 
@@ -16,7 +16,7 @@
    New Chat row (0xFFEDE3FA, radius 15px, margin 2px 0) and the brand row (5px
    left padding with the wordmark 9px in from the mark).
  *
- * This file used to override all three with different values - #8d87a0 at
+ * This file used to override all three with different values - #d9f0df at
  * 9.5px, a gradient with 13px corners, and a 9px gap with no left padding - and
  * because it loads after style.css those overrides won. They are gone, so the
  * app-matching rules in style.css now apply.
@@ -24,7 +24,7 @@
 
 .drawer-brand-name {
   flex: 1 1 auto;
-  color: #263753;
+  color: #2c2733;
   font-size: 19px;
   font-weight: 700;
 }
@@ -36,7 +36,7 @@
   border: 0;
   border-radius: 11px;
   background: transparent;
-  color: #59677d;
+  color: #6da34d;
   font-size: 20px;
   line-height: 1;
   cursor: pointer;

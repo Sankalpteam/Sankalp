@@ -32,7 +32,7 @@
   border: 0;
   background: none;
   padding: 0;
-  color: #201b28;
+  color: #2c2733;
   cursor: pointer;
 }
 
@@ -53,7 +53,7 @@
   text-align: left !important;
   font-size: 24px;
   font-weight: 700;
-  color: #201b28;
+  color: #2c2733;
 }
 
 .usage-card {
@@ -78,7 +78,7 @@
 .usage-plan-badge {
   font-size: 12px;
   font-weight: 600;
-  color: #5b3ea8;
+  color: #6da34d;
   background: #f0e9ff;
   border-radius: 999px;
   padding: 3px 10px;
@@ -87,7 +87,7 @@
 .usage-figure {
   margin: 10px 0 0;
   line-height: 1;
-  color: #201b28;
+  color: #2c2733;
 }
 
 .usage-figure strong {
@@ -121,7 +121,7 @@
   height: 100%;
   width: 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, #8b6fd6, #5b3ea8);
+  background: linear-gradient(90deg, #e7eae7, #6da34d);
   transition: width 240ms ease;
 }
 
@@ -150,7 +150,7 @@
   margin: 28px 0 12px;
   font-size: 16px;
   font-weight: 600;
-  color: #201b28;
+  color: #2c2733;
 }
 
 .usage-plans {
@@ -174,14 +174,14 @@
   margin: 0;
   font-size: 15px;
   font-weight: 600;
-  color: #201b28;
+  color: #2c2733;
 }
 
 .usage-plan-price {
   margin: 4px 0 0;
   font-size: 18px;
   font-weight: 700;
-  color: #5b3ea8;
+  color: #6da34d;
 }
 
 .usage-plan-limit {
@@ -194,7 +194,7 @@
   margin: 8px 0 0;
   font-size: 12px;
   font-weight: 600;
-  color: #5b3ea8;
+  color: #6da34d;
 }
 
 .usage-empty {

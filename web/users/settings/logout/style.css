@@ -4,7 +4,7 @@
 
 .menu-feature-note {
   margin: 8px 0 0;
-  color: #77717f;
+  color: #6da34d;
   font-size: 12px;
   line-height: 1.5;
 }
@@ -41,7 +41,7 @@
   place-items: center;
   border-radius: 13px;
   background: #f1ecff;
-  color: #6835d5;
+  color: #6da34d;
 }
 
 .menu-feature-icon svg {
@@ -85,7 +85,7 @@
 
 .menu-feature-row:hover,
 .menu-feature-row:focus-visible {
-  border-color: #d7c9ee !important;
+  border-color: #eaf2e6 !important;
   background: #fcfaff !important;
   outline: none;
 }

@@ -19,6 +19,10 @@ window.SankalpVibePageState = window.SankalpVibePageState || {
     // The address bar follows the screen: /app/lobby, /app/settings. Home is the plain /app/.
     if (window.__SANKALP_KEEP_PATH) return;
 
+    // The sign-in and sign-up pages have addresses of their own; a screen change must not put
+    // /app/home back over them while the account screen is what is on display.
+    if (/^\/(signin|signup)\/?$/.test(window.location.pathname)) return;
+
     try {
       const name = String(page || 'home');
       const asked = new URLSearchParams(window.location.search).get('screen');
@@ -33,10 +37,12 @@ window.SankalpVibePageState = window.SankalpVibePageState || {
       }
 
       const target = '/app/' + encodeURIComponent(name);
+      const signInCode = new URLSearchParams(window.location.search).get('code');
+      const keepCode = signInCode ? `?code=${encodeURIComponent(signInCode)}` : '';
       const here = window.location.pathname.replace(/\/+$/, '') || '/app';
 
-      if (here !== target.replace(/\/+$/, '')) {
-        history.replaceState(null, '', target + window.location.hash);
+      if (here !== target.replace(/\/+$/, '') || keepCode) {
+        history.replaceState(null, '', target + keepCode + window.location.hash);
       }
     } catch (_) {}
   },
@@ -136,7 +142,7 @@ window.toast = function (message) {
     t = document.createElement('div');
     t.id = 'toast';
     t.style.cssText =
-      'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#19151f;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;z-index:9999;box-shadow:0 8px 30px #0003;';
+      'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#2c2733;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;z-index:9999;box-shadow:0 8px 30px #0003;';
     document.body.appendChild(t);
   }
 

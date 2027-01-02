@@ -16,13 +16,21 @@
   }
 
   async function authToken() {
-    const user = window.firebase?.auth?.().currentUser;
+    const sessionToken = storedSessionToken();
+    if (sessionToken) return sessionToken;
+    throw new Error('Please sign in again.');
+  }
 
-    if (!user) {
-      throw new Error('Please sign in again.');
+  function storedSessionToken() {
+    try {
+      return String(
+        localStorage.getItem('sankalp_session_token') ||
+        sessionStorage.getItem('sankalp_session_token') ||
+        ''
+      ).trim();
+    } catch (_) {
+      return '';
     }
-
-    return user.getIdToken(false);
   }
 
   function toast(message) {
@@ -116,14 +124,6 @@
       method: 'PATCH',
       body: JSON.stringify({ title: value }),
     });
-
-    // The account's own copy is what Chat History lists, so it is renamed too. A failure here
-    // must not undo the rename that already succeeded on the backend.
-    try {
-      await window.SankalpVibeCloudChat?.renameConversation?.(thread, value);
-    } catch (error) {
-      console.warn('Sankalp chat title was not saved to the account:', error);
-    }
 
     toast('Chat renamed');
     return true;

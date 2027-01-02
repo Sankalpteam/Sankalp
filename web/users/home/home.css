@@ -54,7 +54,7 @@
    the name in the brand purple. chat-home.js fills it in. */
 .welcome-title {
   margin: 12px 0 0;
-  color: #352742;
+  color: #2c2733;
   font-size: 19px;
   font-weight: 800;
 }
@@ -91,12 +91,12 @@
   top: 0;
   bottom: 0;
   width: 3px;
-  background: linear-gradient(180deg, #2a2a2a, #b78bff);
+  background: linear-gradient(180deg, #2a2a2a, #e7eae7);
 }
 
 .welcome-hi {
   display: block;
-  color: #352742;
+  color: #2c2733;
   font-size: 16px;
   font-weight: 600;
 }
@@ -129,7 +129,7 @@
   border-radius: 16px;
   border: 1px solid #e0d1fa;
   background: #f0e7ff;
-  color: #5e2dd2;
+  color: #e7eae7;
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
@@ -188,13 +188,13 @@
   top: 0;
   bottom: 0;
   width: 3px;
-  background: linear-gradient(180deg, #2a2a2a, #b78bff);
+  background: linear-gradient(180deg, #2a2a2a, #e7eae7);
 }
 
 .welcome-resume-row b {
   display: block;
   min-width: 0;
-  color: #352742;
+  color: #2c2733;
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
@@ -258,7 +258,7 @@
   height: 64px;
   border-radius: 9px;
   background: #f0e9fb;
-  color: #5e2dd2;
+  color: #e7eae7;
   font-size: 10px;
   font-weight: 700;
   display: grid;
@@ -273,7 +273,7 @@
   height: 22px;
   border: 0;
   border-radius: 50%;
-  background: #292431;
+  background: #2c2733;
   color: #fff;
   font-size: 15px;
   font-weight: 700;
@@ -284,7 +284,7 @@
 
 .pending-name {
   width: 82px;
-  color: #5e2dd2;
+  color: #e7eae7;
   font-size: 10px;
   text-align: center;
   white-space: nowrap;
@@ -337,7 +337,7 @@
   font: inherit;
   font-size: 15px;
   line-height: 1.5;
-  color: #17151d;
+  color: #2c2733;
   /* Two lines tall from the start, so the box does not jump on the first newline; it grows a line at a
      time after that. */
   min-height: 45px;
@@ -1070,7 +1070,7 @@
 .chat-topbar-title {
   font-size: 17px;
   font-weight: 700;
-  color: #14121a;
+  color: #2c2733;
 }
 
 .chat-topbar-who {
@@ -1079,4 +1079,125 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Trial: the composer buttons are rounded boxes, not circles - the same shape as the message
+   box they sit in. Remove this block to go back to the circles. */
+.composer-round {
+  border-radius: 12px;
+}
+
+/* Trial: the solid composer buttons take the bubble green instead of black. Remove this block
+   to go back to black. */
+.composer-send,
+.composer-mic.listening {
+  background: #6DA34D;
+  color: #ffffff;
+}
+
+.composer-send:hover,
+.composer-mic.listening:hover {
+  background: #5f9143;
+}
+
+/* The same rule with the specificity the black disc uses, so the green actually wins. */
+.composer-round.composer-send,
+.composer-round.composer-mic.listening {
+  background: #6DA34D;
+  color: #ffffff;
+}
+
+.composer-round.composer-send:hover,
+.composer-round.composer-mic.listening:hover {
+  background: #5f9143;
+}
+
+/* The + and the mic are black discs too; they take the green as well, listening or not. */
+.composer-round.composer-plus,
+.composer-round.composer-mic {
+  background: #6DA34D;
+  color: #ffffff;
+}
+
+.composer-round.composer-plus:hover,
+.composer-round.composer-mic:hover {
+  background: #5f9143;
+}
+
+/* The ✕ that shows while the mic is listening is a black disc as well. */
+.composer-round.composer-cancel {
+  background: #6DA34D;
+  color: #ffffff;
+}
+
+.composer-round.composer-cancel:hover {
+  background: #5f9143;
+}
+
+/* The same green as the bubble, with no dark shadow under it - the shadow was what made the
+   button read a shade dimmer than the bubble it matches. */
+.composer-round.composer-plus,
+.composer-round.composer-mic,
+.composer-round.composer-send,
+.composer-round.composer-cancel {
+  background: #6DA34D;
+  color: #ffffff;
+  box-shadow: none;
+  border: 0;
+}
+
+.composer-round.composer-plus:hover,
+.composer-round.composer-mic:hover,
+.composer-round.composer-send:hover,
+.composer-round.composer-cancel:hover {
+  background: #6DA34D;
+  box-shadow: none;
+}
+
+/* A shade darker than the bubble, so the small button does not read lighter than it is. */
+.composer-round.composer-plus,
+.composer-round.composer-mic,
+.composer-round.composer-send,
+.composer-round.composer-cancel {
+  background: #5f9143;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.composer-round.composer-plus:hover,
+.composer-round.composer-mic:hover,
+.composer-round.composer-send:hover,
+.composer-round.composer-cancel:hover {
+  background: #537d3a;
+  box-shadow: none;
+}
+
+/* Green/box restyle: solid composer buttons and related discs. */
+.composer-round.composer-plus,
+.composer-round.composer-mic,
+.composer-round.composer-send,
+.composer-round.composer-cancel,
+.composer-mic.listening,
+.listening-mic {
+  background: #6DA34D;
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.composer-round.composer-plus:hover,
+.composer-round.composer-mic:hover,
+.composer-round.composer-send:hover,
+.composer-round.composer-cancel:hover {
+  background: #56823C;
+  box-shadow: none;
+  transform: translateY(-1px);
+}
+
+.camera-cancel {
+  background: #6DA34D;
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: none;
 }
