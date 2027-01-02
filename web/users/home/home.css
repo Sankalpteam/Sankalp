@@ -23,18 +23,7 @@
   }
 }
 
-/* Wide monitors: a reply stretched across 2000px is hard to read. The conversation
-   and the composer sit in one centred column instead. */
-@media (min-width: 900px) {
-  .chat-scroll,
-  .chat-composer {
-    width: 100%;
-    max-width: 860px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-}
-
+/* The conversation and composer fill their column at every width. */
 /* ------------------------------------------------------ the welcome block */
 
 .chat-welcome {
