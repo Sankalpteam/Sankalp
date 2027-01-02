@@ -1,0 +1,33 @@
+name: Tmp patch width
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply patch
+        run: |
+          python3 - <<'PY'
+          p = 'web/users/style.css'
+          s = open(p).read()
+          if 'On wide desktop screens keep the chat column' not in s:
+              anchor = "  .drawer:hover .drawer-powered {\n    opacity: 1;\n  }\n}\n"
+              assert s.count(anchor) == 1
+              add = anchor + "\n/* On wide desktop screens keep the chat column a little narrower and centred,\n   so the messages and composer do not stretch edge to edge. */\n@media (min-width: 1280px) {\n  .phone-shell {\n    width: 100%;\n    max-width: 1080px;\n    justify-self: center;\n  }\n}\n"
+              s = s.replace(anchor, add)
+              open(p, 'w').write(s)
+          h = open('web/users/index.html').read()
+          h = h.replace('20270102ac', '20270102ad')
+          open('web/users/index.html', 'w').write(h)
+          assert len(s) > 30000 and len(h) > 30000
+          PY
+          git config user.name "Indoworkspace"
+          git config user.email "developer@indoworkspace.in"
+          git add web/users/style.css web/users/index.html
+          git commit -m "fix(web/users): cap chat width on wide desktop screens" || true
+          git push origin HEAD:main
