@@ -1779,3 +1779,10 @@ html.booting body {
 .drawer-divider {
   display: none;
 }
+
+/* Trial: every menu row's icon tile takes the chat green, like the bubble. */
+.drawer-item > [data-app-icon] {
+  background: #6DA34D;
+  color: #ffffff;
+  box-shadow: none;
+}
