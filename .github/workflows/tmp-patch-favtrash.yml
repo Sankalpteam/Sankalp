@@ -1,0 +1,21 @@
+name: Tmp patch favorites trash lines
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply patch
+        run: |
+          echo 'cCA9ICd3ZWIvdXNlcnMvaW5kZXguaHRtbCcKcyA9IG9wZW4ocCkucmVhZCgpCmEgPSAnWW91ciBzdGFycmVkIGNoYXRzJwpiID0gJ0RlbGV0ZWQgY2hhdHMnCmFzc2VydCBzLmNvdW50KGEpID09IDEgYW5kIHMuY291bnQoYikgPT0gMQpzID0gcy5yZXBsYWNlKGEsICdZb3VyIHN0YXJyZWQgYWNjb3VudHMnKS5yZXBsYWNlKGIsICdEZWxldGVkIGFjY291bnRzJykKb3BlbihwLCAndycpLndyaXRlKHMpCgpxID0gJ2FuZHJvaWQvbWVudS9NZW51RHJhd2VyLmt0JwprID0gb3BlbihxKS5yZWFkKCkKYXNzZXJ0IGsuY291bnQoJ3N1YnRpdGxlID0gIllvdXIgc3RhcnJlZCBjaGF0cyInKSA9PSAxCmFzc2VydCBrLmNvdW50KCdzdWJ0aXRsZSA9ICJEZWxldGVkIGNoYXRzIicpID09IDEKayA9IGsucmVwbGFjZSgnc3VidGl0bGUgPSAiWW91ciBzdGFycmVkIGNoYXRzIicsICdzdWJ0aXRsZSA9ICJZb3VyIHN0YXJyZWQgYWNjb3VudHMiJykKayA9IGsucmVwbGFjZSgnc3VidGl0bGUgPSAiRGVsZXRlZCBjaGF0cyInLCAnc3VidGl0bGUgPSAiRGVsZXRlZCBhY2NvdW50cyInKQpvcGVuKHEsICd3Jykud3JpdGUoaykKcHJpbnQoJ29rJykK' | base64 -d > /tmp/patch18.py
+          python3 /tmp/patch18.py
+          git config user.name "Indoworkspace"
+          git config user.email "developer@indoworkspace.in"
+          git add web/users/index.html android/menu/MenuDrawer.kt
+          git commit -m "fix: Favorites and Trash menu lines refer to accounts, not chats, on web and Android" || true
+          git push origin HEAD:main
