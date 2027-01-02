@@ -1,0 +1,32 @@
+name: Tmp patch revert desktop
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply patch
+        run: |
+          python3 - <<'EOF'
+          p = 'web/users/style.css'
+          s = open(p).read()
+          marker = '/* Top bar: no brand logo or name. */'
+          assert s.count(marker) == 1
+          s = s[:s.index(marker)].rstrip() + '\n\n' + marker + '\n#app .topbar-left .brand {\n  display: none;\n}\n'
+          open(p, 'w').write(s)
+          h = open('web/users/index.html').read()
+          assert h.count('style.css?v=20270102aj') == 4
+          h = h.replace('style.css?v=20270102aj', 'style.css?v=20270102ak')
+          open('web/users/index.html', 'w').write(h)
+          print('reverted desktop, brand still hidden')
+          EOF
+          git config user.name "Indoworkspace"
+          git config user.email "developer@indoworkspace.in"
+          git add web/users/style.css web/users/index.html
+          git commit -m "fix(web/users): restore desktop left menu rail and hover, keep brand hidden" || true
+          git push origin HEAD:main
