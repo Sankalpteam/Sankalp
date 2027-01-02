@@ -27,7 +27,7 @@
     // Share chat and rename chat: the two actions the app has and the web did not.
     'home/message/chat-actions.js?v=20270101b',
     'home/voice/voice.js?v=20270101a',
-    'home/plus/plus.js?v=20261018b',
+    'home/plus/plus.js?v=20270102a',
     'home/plus/camera/camera.js?v=20261018b',
     'home/plus/photos/photos.js?v=20261018b',
     'home/plus/files/files.js?v=20261018b',

@@ -2,13 +2,34 @@
 // is the same three, and it hands the chosen option to the matching folder.
 (() => {
   let host = null;
+  let outsideHandler = null;
+
+  function onOutside(event) {
+    if (!host || !isOpen()) return;
+    const card = host.querySelector('.plus-sheet-card');
+    if (card && card.contains(event.target)) return;
+    if (event.target && event.target.closest && event.target.closest('#plusBtn')) return;
+    close();
+  }
+
+  function stopOutside() {
+    if (outsideHandler) {
+      document.removeEventListener('pointerdown', outsideHandler, true);
+      outsideHandler = null;
+    }
+  }
 
   function close() {
     host?.setAttribute('hidden', '');
+    stopOutside();
   }
 
   function open() {
     host?.removeAttribute('hidden');
+    if (!outsideHandler) {
+      outsideHandler = onOutside;
+      document.addEventListener('pointerdown', outsideHandler, true);
+    }
   }
 
   function isOpen() {
