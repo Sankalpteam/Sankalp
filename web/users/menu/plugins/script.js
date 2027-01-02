@@ -245,7 +245,7 @@ window.initMenuPlugins = function () {
   }
 
   function connectedColour() {
-    return '#218653';
+    return '#2c2733';
   }
 
   function mark(provider) {

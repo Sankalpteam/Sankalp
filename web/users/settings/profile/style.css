@@ -17,7 +17,7 @@
   display:grid;
   place-items:center;
   background:#eee6ff;
-  color:#6da34d;
+  color:#2c2733;
   font-weight:700
 }
 .profile-card h3
@@ -27,7 +27,7 @@
 }
 .profile-card small
 {
-  color:#6da34d
+  color:#2c2733
 }
 .profile-actions
 {

@@ -28,7 +28,7 @@
 {
   display:block;
   margin-top:2px;
-  color:#6da34d;
+  color:#2c2733;
   font-size:11px;
   line-height:15px
 }
@@ -60,7 +60,7 @@
 {
   border-color:#eaf2e6;
   background:#faf7ff;
-  color:#6da34d
+  color:#2c2733
 }
 .settings-choice b
 {
@@ -75,7 +75,7 @@
   place-items:center;
   border-radius:16px;
   background:#f2ebff;
-  color:#6da34d;
+  color:#2c2733;
   font-weight:800;
   font-size:24px
 }
@@ -87,7 +87,7 @@
 .about-copy
 {
   text-align:center;
-  color:#6da34d;
+  color:#2c2733;
   line-height:1.5;
   margin:0 0 18px
 }
@@ -101,7 +101,7 @@
 }
 .about-meta span
 {
-  color:#6da34d
+  color:#2c2733
 }
 .settings-content
 {
@@ -133,7 +133,7 @@
 .settings-page-head p:last-child
 {
   margin:7px 0 0;
-  color:#6da34d;
+  color:#2c2733;
   font-size:12px;
   line-height:1.55
 }
@@ -209,7 +209,7 @@
 {
   display:block;
   margin-top:2px;
-  color:#6da34d;
+  color:#2c2733;
   font-size:11px;
   line-height:15px
 }
@@ -237,7 +237,7 @@
   display:grid;
   place-items:center;
   flex:none;
-  color:#6da34d
+  color:#2c2733
 }
 .settings-content .settings-arrow .settings-option-icon
 {
