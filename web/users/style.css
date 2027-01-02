@@ -1667,3 +1667,86 @@ html.booting body {
 .drawer-new-chat:hover {
   background: #56823C;
 }
+
+/* Top bar: no brand logo or name. */
+#app .topbar-left .brand {
+  display: none;
+}
+
+/* Desktop: no permanent left menu rail. The menu opens from the top bar
+   button as an overlay, like on small screens. */
+@media (min-width: 768px) {
+  body {
+    grid-template-columns: minmax(0, 1fr) var(--nav-w);
+  }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 30;
+    background: none;
+    transition: none;
+  }
+
+  .drawer.open {
+    pointer-events: auto;
+  }
+
+  .drawer:hover,
+  .drawer:focus-within {
+    width: 100%;
+    box-shadow: none;
+  }
+
+  .drawer-panel {
+    position: absolute;
+    width: 360px;
+    max-width: 85vw;
+    height: auto;
+    transform: translateX(-105%);
+    transition: .23s;
+    border-radius: 0 26px 26px 0;
+    border-right: 0;
+    box-shadow: 0 0 22px rgba(52, 30, 96, 0.22);
+  }
+
+  .drawer.open .drawer-panel {
+    transform: translateX(0);
+  }
+
+  .drawer-backdrop {
+    display: block;
+  }
+
+  .drawer-hover-zone {
+    display: none;
+  }
+
+  .menu-top-btn {
+    display: inline-block;
+  }
+
+  .topbar {
+    display: grid;
+  }
+
+  .phone-shell {
+    grid-column: 1;
+    border-left: none;
+  }
+
+  .drawer-item > span:not([data-app-icon]),
+  .drawer-section-label,
+  .drawer-brand small,
+  .drawer-powered {
+    opacity: 1;
+    white-space: normal;
+  }
+}
