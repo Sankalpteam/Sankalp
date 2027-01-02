@@ -1,0 +1,200 @@
+diff --git a/web/users/style.css b/web/users/style.css
+index c947938..b59111f 100644
+--- a/web/users/style.css
++++ b/web/users/style.css
+@@ -39,20 +39,24 @@ body {
+ 
+ .phone-shell {
+   position: relative;
++  display: flex;
++  flex-direction: column;
+   width: 100%;
+-  max-width: 430px;
+-  min-height: 100vh;
+-  margin: auto;
++  max-width: none;
++  height: 100dvh;
++  min-height: 0;
++  margin: 0;
+   background: #fff;
+   overflow: hidden;
+-  box-shadow: 0 20px 70px #00000012;
++  box-shadow: none;
+ }
+ 
+ .topbar {
+   height: 76px;
+-  display: flex;
++  display: grid;
++  grid-template-columns: 40px minmax(0, 1fr) 40px;
+   align-items: center;
+-  justify-content: space-between;
++  column-gap: 10px;
+   padding: 18px 18px 8px;
+   border-bottom: 1px solid #e3dfe8;
+   background: #fff;
+@@ -354,10 +358,8 @@ body {
+ }
+ 
+ .bottom-nav {
+-  position: absolute;
+-  left: 0;
+-  right: 0;
+-  bottom: 0;
++  position: static;
++  flex: 0 0 auto;
+   height: 67px;
+   background: #fff;
+   border-top: 1px solid #e3dfe8;
+@@ -445,15 +447,12 @@ body {
+   position: fixed;
+   top: 0;
+   bottom: 0;
+-  left: 50%;
+-  transform: translateX(-50%);
++  left: 0;
+   width: 100%;
+-  max-width: 430px;
++  max-width: none;
+   z-index: 20;
+   pointer-events: none;
+-  /* The panel waits off to the left at -105%. Now that the drawer is only as
+-     wide as the phone, that waiting position is over the page background
+-     rather than off the window, so it has to be clipped here. */
++  /* The closed panel waits off the left edge, so clip it at the viewport. */
+   overflow: hidden;
+ }
+ 
+@@ -686,12 +685,9 @@ body {
+    the dimming and the sheet land on the phone and not on the empty space. */
+ .overlay {
+   position: fixed;
+-  top: 0;
+-  bottom: 0;
+-  left: 50%;
+-  transform: translateX(-50%);
++  inset: 0;
+   width: 100%;
+-  max-width: 430px;
++  max-width: none;
+   z-index: 30;
+   background: #00000055;
+   display: grid;
+@@ -1142,31 +1138,12 @@ body.auth-open {
+ }
+ 
+ 
+-/* On a phone the shell is the whole screen. On a desktop it sits beside the
+-   menu, which is always open there. */
+-.phone-shell {
+-  width: 100% !important;
+-  max-width: 430px !important;
+-  margin-left: auto !important;
+-  margin-right: auto !important;
+-}
+-
+ html, body { height: 100%; }
+ 
+-/* Step 3: use one viewport-height flex shell. Header/navigation are fixed
+-   flex items and the active content region owns the remaining height. */
+-.phone-shell {
+-  display: flex !important;
+-  flex-direction: column !important;
+-  height: 100dvh !important;
+-  min-height: 0 !important;
+-  max-height: 100dvh !important;
+-}
+-
+ .topbar,
+ .bottom-nav,
+ #searchWrap {
+-  flex: 0 0 auto !important;
++  flex: 0 0 auto;
+ }
+ 
+ .account-info strong.code-green { color: #20883e; }
+@@ -1204,182 +1181,42 @@ html, body { height: 100%; }
+   display: none !important;
+ }
+ 
+-/* Step 4: safe-area sizing/offsets live only in
+-   shared/safe-layout/safe-layout.css. This file keeps only visual geometry and
+-   viewport/flex behavior so the same inset is never applied twice. */
+-
++/* Safe-area sizing lives in shared/safe-layout/safe-layout.css. The active
++   screen fills the space between the fixed shell bars and owns its scrolling. */
+ #app.phone-shell > #content,
+ #app.phone-shell > #homeContent,
+ #app.phone-shell > .settings-content,
+ #app.phone-shell > #modal {
+-  flex: 1 1 auto !important;
+-  min-height: 0 !important;
+-  height: auto !important;
+-  max-height: none !important;
+-  overflow-y: auto !important;
++  flex: 1 1 auto;
++  min-height: 0;
++  height: auto;
++  max-height: none;
++  overflow-y: auto;
+ }
+ 
+ /* The chat page owns its own scrolling, so it must not scroll again here. */
+ #app.phone-shell > #homeContent {
+-  overflow: hidden !important;
+-}
+-
+-/* The bar is the last row of the shell in the app, not something floating
+-   over the content. Absolute positioning is what put it on top of the
+-   composer and cut the buttons off. */
+-.bottom-nav {
+-  position: static !important;
+-  flex: 0 0 auto !important;
++  overflow: hidden;
+ }
+ 
+-
+ /* Shared headings stay aligned; safe-area padding is handled centrally. */
+ #app.phone-shell > #content .page-heading,
+ #app.phone-shell > .settings-content .settings-page-head {
+-  margin-top: 0 !important;
+-  padding-top: 0 !important;
++  margin-top: 0;
++  padding-top: 0;
+ }
+ 
+-/* ChromeOS/browser preview: keep the app centered while reusing the same
+-   safe-area contract as mobile WebView layouts. */
+-@media (min-width: 768px) {
+-  #app.phone-shell > #content,
+-  #app.phone-shell > .settings-content {
+-    padding-right: calc(18px + var(--indoone-safe-right)) !important;
+-    padding-left: calc(18px + var(--indoone-safe-left)) !important;
+-  }
+-
+-  :root { --indoone-bottom-nav-base: 58px; }
+-}
+-
+-/* Shared topbar geometry. Visual details stay in the component layout. */
+-.topbar {
+-  display: grid !important;
+-  grid-template-columns: 40px minmax(0, 1fr) 40px !important;
+-  align-items: center !important;
+-  column-gap: 10px !important;
+-}
+-.topbar-left { display: contents !important; }
+-.topbar-left .menu-top-btn { grid-column: 1 !important; grid-row: 1 !important; }
+-.topbar-left .brand { grid-column: 2 !important; grid-row: 1 !important; justify-self: center !important; margin: 0 !important; }
+-.top-actions { grid-column: 3 !important; grid-row: 1 !important; justify-self: end !important; display: flex !important; }
+-@media (max-width: 360px) {
+-  .topbar { column-gap: 4px !important; padding-left: 10px !important; padding-right: 10px !important; }
+-}
++/* Top bar placement. The #app scope beats header.css, which loads later. */
++#app .topbar-left { display: contents; }
++#app .topbar-left .menu-top-btn { grid-column: 1; grid-row: 1; }
++#app .topbar-left .brand { grid-column: 2; grid-row: 1; justify-self: center; margin: 0; }
++#app .top-actions { grid-column: 3; grid-row: 1; justify-self: end; display: flex; }
+ 
+-@media (min-width: 768px) {
+-  .bottom-nav { bottom: 0 !important; }
+-}
