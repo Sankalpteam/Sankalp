@@ -1111,3 +1111,15 @@
 .composer-round.composer-mic.listening:hover {
   background: #5f9143;
 }
+
+/* The + and the mic are black discs too; they take the green as well, listening or not. */
+.composer-round.composer-plus,
+.composer-round.composer-mic {
+  background: #6DA34D;
+  color: #ffffff;
+}
+
+.composer-round.composer-plus:hover,
+.composer-round.composer-mic:hover {
+  background: #5f9143;
+}
