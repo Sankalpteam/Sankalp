@@ -24,7 +24,7 @@
   border: 0;
   background: none;
   padding: 0;
-  color: #201b28;
+  color: #2c2733;
   cursor: pointer;
 }
 
@@ -37,7 +37,7 @@
   margin: 0;
   font-size: 24px;
   font-weight: 700;
-  color: #201b28;
+  color: #2c2733;
 }
 
 .custom-intro {
@@ -57,7 +57,7 @@
   margin-bottom: 6px;
   font-size: 13px;
   font-weight: 600;
-  color: #201b28;
+  color: #2c2733;
 }
 
 .custom-field small {
@@ -73,7 +73,7 @@
   padding: 10px 12px;
   font: inherit;
   font-size: 14px;
-  color: #201b28;
+  color: #2c2733;
   background: #fbfaff;
   outline: none;
 }
@@ -90,7 +90,7 @@
   border: 1px solid #e3dfe8;
   border-radius: 12px;
   background: #fff;
-  color: #201b28;
+  color: #2c2733;
   font: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -136,7 +136,7 @@
 .custom-row strong {
   display: block;
   font-size: 14px;
-  color: #201b28;
+  color: #2c2733;
 }
 
 .custom-row small {

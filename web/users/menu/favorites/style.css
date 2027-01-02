@@ -63,8 +63,8 @@
   border: 1px solid #e9e5ef;
   border-radius: 16px;
   background: #fff;
-  box-shadow: 0 5px 16px #2b19520a;
-  color: #17151d;
+  box-shadow: 0 5px 16px #0000000a;
+  color: #2c2733;
   text-align: left;
   font: inherit;
   cursor: pointer;
@@ -75,7 +75,7 @@
 .favorite-account-row:hover {
   border-color: #eaf2e6;
   background: #fcfbff;
-  box-shadow: 0 8px 20px #2b195212;
+  box-shadow: 0 8px 20px #00000012;
 }
 
 .favorite-account-row:focus-visible {
@@ -96,7 +96,7 @@
 }
 
 .favorite-account-icon.google { color: #6da34d; }
-.favorite-account-icon.github { color: #17151d; }
+.favorite-account-icon.github { color: #2c2733; }
 .favorite-account-icon.microsoft { color: #ef5b35; }
 .favorite-account-icon.binance { color: #d99c00; }
 .favorite-account-icon.dropbox { color: #6da34d; }
@@ -119,7 +119,7 @@
 .favorite-account-name {
   font-size: 13px;
   font-weight: 800;
-  color: #211d27;
+  color: #2c2733;
 }
 
 .favorite-account-email {
@@ -175,7 +175,7 @@
 
 .favorite-empty h3 {
   margin: 0 0 5px;
-  color: #211d27;
+  color: #2c2733;
   font-size: 16px;
 }
 
