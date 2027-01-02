@@ -1804,8 +1804,6 @@ html.booting body {
   body {
     display: block !important;
     grid-template-columns: none !important;
-    height: auto !important;
-    overflow: auto !important;
   }
 
   .drawer {
