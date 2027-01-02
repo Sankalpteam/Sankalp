@@ -1786,3 +1786,8 @@ html.booting body {
   color: #ffffff;
   box-shadow: none;
 }
+
+/* Trial: the Lobby's floating + is a rounded box, like the composer buttons, not a circle. */
+.fab {
+  border-radius: 16px;
+}
