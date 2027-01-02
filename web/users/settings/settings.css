@@ -397,3 +397,9 @@
 .settings-section-label:first-of-type {
   margin-top: 8px;
 }
+
+/* Trial: the settings icon tiles take the same green as the menu. */
+.settings-option-icon-wrap {
+  background: #6DA34D;
+  color: #ffffff;
+}
