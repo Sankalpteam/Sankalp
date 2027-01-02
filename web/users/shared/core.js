@@ -142,7 +142,7 @@ window.toast = function (message) {
     t = document.createElement('div');
     t.id = 'toast';
     t.style.cssText =
-      'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#19151f;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;z-index:9999;box-shadow:0 8px 30px #0003;';
+      'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#2c2733;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;z-index:9999;box-shadow:0 8px 30px #0003;';
     document.body.appendChild(t);
   }
 

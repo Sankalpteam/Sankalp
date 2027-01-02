@@ -91,7 +91,7 @@
   border: 1px solid #e3dfe8;
   border-radius: 18px;
   background: #fff;
-  box-shadow: 0 2px 4px #17151d0f;
+  box-shadow: 0 2px 4px #0000000f;
   text-align: left;
   cursor: pointer;
   transition: border-color .15s ease, background .15s ease, transform .15s ease;
