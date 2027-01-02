@@ -1123,3 +1123,13 @@
 .composer-round.composer-mic:hover {
   background: #5f9143;
 }
+
+/* The ✕ that shows while the mic is listening is a black disc as well. */
+.composer-round.composer-cancel {
+  background: #6DA34D;
+  color: #ffffff;
+}
+
+.composer-round.composer-cancel:hover {
+  background: #5f9143;
+}
