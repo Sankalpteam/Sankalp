@@ -1,0 +1,200 @@
+-
+-/* The three-line button stays on every screen size, and the panel slides in
+-   over the app rather than pushing it sideways. On a desktop it also comes out
+-   when the pointer reaches the left edge, which is what the wide screen is
+-   there for. */
++/* The menu is always open on wide screens, so no edge hover zone is needed. */
+ .drawer-hover-zone {
+   display: none;
+ }
+ 
+-@media (min-width: 768px) {
+-  .drawer-hover-zone {
+-    display: block;
+-    position: fixed;
+-    top: 0;
+-    bottom: 0;
+-    /* the shell's left edge: half the window, less half of 430px */
+-    left: max(0px, calc(50% - 215px));
+-    width: 14px;
+-    z-index: 19;
+-  }
+-}
+-
+-
+-/* ==========================================================================
+-   The desktop layout
+-   ==========================================================================
+-
+-   A phone gets the app as it is: one column, the menu in a drawer that slides
+-   in, the tabs along the bottom.
+-
+-   A desktop gets room to work in:
+-
+-     +----------------+---------------------------+---------------+
+-     |                |  top bar                  |               |
+-     |   the menu     |---------------------------|   Home        |
+-     |   always open  |                           |   Lobby       |
+-     |                |                           |   Settings    |
+-     |                |---------------------------|               |
+-     +----------------+---------------------------+---------------+
+-
+-   The menu is always open, so the hamburger and the drawer's close button
+-   have nothing to do and are put away. The tabs stay where the app keeps them,
+-   along the bottom, now across the part of the window the page is in.
+-   Nothing else changes: every option, every button, every animation.
+-   ========================================================================== */
+-
+-/* The desktop shell: the menu standing open on the left, the tabs standing up
+-   on the right, and the page between them. It needs a wide window AND a real
+-   pointer. Width alone is not enough: a phone whose browser asks for the
+-   desktop site reports a wide viewport while still being a phone, and that is
+-   how the rail and the 264px margin ended up on a handset. */
+-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+-  :root {
+-    --nav-w: 92px;
+-  }
+-
+-  /* the menu, standing open on the left */
+-  .drawer {
+-    left: 0;
+-    transform: none;
+-    width: var(--menu-w);
+-    max-width: var(--menu-w);
+-    overflow: visible;
+-    pointer-events: auto;
+-    z-index: 20;
+-  }
+-
+-  .drawer-panel {
+-    width: 100%;
+-    transform: none;
+-    border-right: 1px solid #e3dfe8;
+-    box-shadow: none;
+-  }
+-
+-  /* nothing to dim, and nothing to hover for */
+-  .drawer-backdrop,
+-  .drawer-hover-zone {
+-    display: none !important;
+-  }
+-
+-  /* the menu is open, so these have no work to do */
+-  .menu-top-btn,
+-  .drawer-close {
+-    display: none !important;
+-  }
+-
+-  /* The grid (see the 768px block) already places and sizes the shell, so no
+-     width or margin override is needed here. */
+-  .phone-shell {
+-    box-shadow: none;
+-    border-left: 1px solid #e3dfe8;
+-  }
+-
+-  /* The chat column fills the space the grid gives it; no reading-column cap. */
+-  .chat-page,
+-  .accounts-content,
+-  #content,
+-  #lobbyContent,
+-  .settings-content {
+-    max-width: none;
+-    margin: 0;
+-    width: 100%;
+-  }
+-
+-  /* the top bar's contents keep to the same column as the page */
+-  .topbar {
+-    padding-left: 34px;
+-    padding-right: 34px;
+-  }
+-}
+ 
+ 
+ /* Present for a crawler and a screen reader, out of the way for everyone else. The home page
+@@ -1516,94 +1353,89 @@ html.booting body {
+   fill: currentColor;
+ }
+ 
+-/* Two layouts only: below 64rem a phone (the drawer slides over the app), and from 64rem a desktop
+-   where the menu and the conversation are two grid columns that scroll on their own. The earlier
+-   attempts moved the drawer with fixed widths and transforms; a grid column needs neither. */
++/* One breakpoint for the whole shell: below 768px is one full-width column,
++   768px and up is the menu | chat | nav grid that fills the viewport. */
+ @media (min-width: 768px) {
+-  /* The menu column's width, so anything anchored to the conversation (the + popover) can start
+-     after it. The older 1024px block defined it too; below that width it was unset. */
+-  :root { --menu-w: 264px; --nav-w: 92px; }
++  :root {
++    --menu-w: 76px;
++    --nav-w: 92px;
++  }
+ 
+   body {
+     display: grid;
+-    grid-template-columns: var(--menu-w, 15rem) minmax(0, 1fr) var(--nav-w, 92px);
++    grid-template-columns: var(--menu-w) minmax(0, 1fr) var(--nav-w);
+     height: 100dvh;
++    min-height: 0;
+     overflow: hidden;
+   }
+ 
+-  /* The drawer comes after the app in the markup, so without a column it took the second one and the
+-     menu ended up on the right with the conversation squeezed into the left. */
+   .drawer {
+     grid-column: 1;
+     grid-row: 1;
+     position: static;
++    top: auto;
++    bottom: auto;
+     left: auto;
+-    transform: none;
+-    width: auto;
++    width: var(--menu-w);
+     max-width: none;
+     height: 100dvh;
+     overflow-y: auto;
+     overflow-x: hidden;
+     pointer-events: auto;
+-    z-index: 1;
++    z-index: 30;
++    background: #f7f6fb;
++    transition: width .18s ease;
++  }
++
++  .drawer:hover,
++  .drawer:focus-within {
++    width: 264px;
++    box-shadow: 0 12px 40px rgba(20, 18, 26, .14);
+   }
+ 
+   .drawer-panel {
+     position: static;
+-    width: auto;
++    width: 100%;
+     height: 100%;
+     transform: none;
+     transition: none;
+     border-radius: 0;
++    border-right: 1px solid #e3dfe8;
+     box-shadow: none;
+   }
+ 
+-  .drawer-backdrop {
++  .drawer-backdrop,
++  .drawer-hover-zone {
+     display: none;
+   }
+ 
+-  /* On a desktop the menu is always open, so nothing opens or closes it. The brand in the chat
+-     header goes too: the menu already carries Sankalp, and the conversation starts at the top. */
+   .menu-top-btn,
+   .drawer-close,
+-  .topbar .brand {
+-    display: none !important;
+-  }
+-
+-  /* The whole header goes on a desktop: the menu has the name and the conversation starts at the
+-     top instead of leaving an empty strip. */
+   .topbar {
+-    display: none !important;
