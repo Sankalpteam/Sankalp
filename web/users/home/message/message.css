@@ -402,3 +402,20 @@
 .chat-sources-list[hidden] {
   display: none;
 }
+
+/* Trial: the WhatsApp-green bubbles. Sent is solid green with white words, the answer is a
+   light grey card. Revert this block to go back to the black-and-white bubbles. */
+.chat-row.mine .chat-bubble {
+  background: #6DA34D;
+  border: 1px solid #56823C;
+  color: #ffffff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.chat-row.theirs .chat-bubble {
+  background: #E7EAE7;
+  border: 1px solid #d9ddd9;
+  box-shadow: none;
+  color: #111111;
+}
