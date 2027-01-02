@@ -1099,3 +1099,15 @@
 .composer-mic.listening:hover {
   background: #5f9143;
 }
+
+/* The same rule with the specificity the black disc uses, so the green actually wins. */
+.composer-round.composer-send,
+.composer-round.composer-mic.listening {
+  background: #6DA34D;
+  color: #ffffff;
+}
+
+.composer-round.composer-send:hover,
+.composer-round.composer-mic.listening:hover {
+  background: #5f9143;
+}
