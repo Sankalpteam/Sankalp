@@ -28,8 +28,8 @@
 
 .mm-title {
   margin: 0;
-  /* #211B29, the app's own title colour (MemoryMenuScreen.kt). */
-  color: #211b29;
+  /* #2c2733, the app's own title colour (MemoryMenuScreen.kt). */
+  color: #2c2733;
   font-size: 21px;
   font-weight: 700;
 }
@@ -82,7 +82,7 @@
 
 .mm-hero-text b {
   display: block;
-  color: #201b28;
+  color: #2c2733;
   font-size: 15px;
   font-weight: 700;
 }
@@ -134,7 +134,7 @@
 .mm-row-text span {
   display: block;
   margin-top: 5px;
-  color: #29232f;
+  color: #2c2733;
   font-size: 14px;
   line-height: 19px;
   word-break: break-word;
@@ -218,7 +218,7 @@
 
 .mm-dialog h3 {
   margin: 0 0 14px;
-  color: #211b29;
+  color: #2c2733;
   /* 20, which is the heading size the app's own dialog draws (Material's default title). At
      17 the same confirmation read as a caption on the web and as a heading in the app. */
   font-size: 20px;
@@ -241,7 +241,7 @@
   padding: 10px 12px;
   font: inherit;
   font-size: 14px;
-  color: #201b28;
+  color: #2c2733;
   background: #fbfaff;
   outline: none;
 }
@@ -281,6 +281,8 @@
 }
 
 .mm-confirm {
-  background: #2a2a2a;
+  background: #6DA34D;
   color: #fff;
+  border-radius: 12px;
+  box-shadow: none;
 }
