@@ -52,7 +52,6 @@ import androidx.compose.material.icons.outlined.Logout
 import androidx.compose.material.icons.outlined.NotificationsNone
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -77,7 +76,6 @@ import com.indoone.settings.autolock.AutoLockScreen
 import com.indoone.settings.autolock.AutoLockStore
 import com.indoone.settings.biometric.BiometricAuthenticator
 import com.indoone.settings.biometric.BiometricUnlockStore
-import com.indoone.settings.dangerzone.DangerZoneScreen
 import com.indoone.settings.logout.LogoutScreen
 
 private val ProfileIcon = Icons.Outlined.Person
@@ -98,7 +96,6 @@ private fun SettingsSectionLabel(text: String) {
     )
 }
 
-private val DangerZoneIcon = Icons.Outlined.WarningAmber
 private val LogoutIcon = Icons.Outlined.Logout
 
 private val ItemTitleColor = Color(0xFF2C2733)
@@ -139,7 +136,6 @@ fun SettingsScreen(
     var appLockPage by remember { mutableStateOf(false) }
     var biometricAfterPin by remember { mutableStateOf(false) }
     var autoLockPage by remember { mutableStateOf(false) }
-    var dangerZonePage by remember { mutableStateOf(false) }
     var legalPage by remember { mutableStateOf("") }
     var aboutPage by remember { mutableStateOf(false) }
     var logoutPage by remember { mutableStateOf(false) }
@@ -240,7 +236,7 @@ fun SettingsScreen(
     // The screen behind the App Lock sheet stays readable but soft, the way a blurred backdrop
     // reads as "this is a sheet over the page", not as a broken screen.
     Surface(
-        Modifier.fillMaxSize().blur(if (appLockPage || dangerZonePage || logoutPage) 16.dp else 0.dp),
+        Modifier.fillMaxSize().blur(if (appLockPage || logoutPage) 16.dp else 0.dp),
         color = Color.White,
     ) {
         Column(Modifier.fillMaxSize()) {
@@ -296,8 +292,6 @@ fun SettingsScreen(
                 SettingsMenuItem(InfoIcon, "About Sankalp", subtitle = "What Sankalp is and who makes it") { aboutPage = true }
                 SettingsMenuItem(Icons.Outlined.MailOutline, "Contact us", subtitle = "Reach the team on email or Instagram", onClick = onContactUs)
 
-                SettingsSectionLabel("ACCOUNT")
-                SettingsMenuItem(DangerZoneIcon, "Danger Zone", subtitle = "Delete your account - this cannot be undone") { dangerZonePage = true }
                 SettingsSectionLabel("SESSION")
                 SettingsMenuItem(
                     icon = LogoutIcon,
@@ -451,16 +445,6 @@ fun SettingsScreen(
         MenuAboutScreen(onBack = { aboutPage = false }, onAccountsClick = onAccountsClick, onLobbyClick = onLobbyClick, onVibeClick = onVibeClick, onSettingsClick = onSettingsClick)
         return
     }
-    if (dangerZonePage) {
-        DangerZoneScreen(
-            onBack = { dangerZonePage = false },
-            onAccountsClick = onAccountsClick,
-            onLobbyClick = onLobbyClick,
-            onVibeClick = onVibeClick,
-            onSettingsClick = onSettingsClick,
-        )
-    }
-
     if (logoutPage) {
         LogoutScreen(
             onDismiss = { logoutPage = false },

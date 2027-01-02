@@ -90,14 +90,6 @@
       }
     },
     {
-      id: 'danger-zone',
-      title: 'Danger Zone',
-      section: 'ACCOUNT',
-      subtitle: 'Delete your account - this cannot be undone',
-      icon: 'warning',
-      action: () => window.openMenuFeature?.('danger-zone')
-    },
-    {
       id: 'logout',
       title: 'Log out',
       section: 'SESSION',
