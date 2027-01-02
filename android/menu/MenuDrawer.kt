@@ -262,8 +262,8 @@ fun MenuDrawer(
                 DrawerItem(Icons.Outlined.Insights, "Usage", null, subtitle = "Your usage", onClick = onUsage)
 
                 DrawerSectionLabel("ACCOUNTS")
-                DrawerItem(Icons.Outlined.StarBorder, "Favorites", null, subtitle = "Your starred chats", onClick = onFavorites)
-                DrawerItem(Icons.Outlined.DeleteOutline, "Trash", null, subtitle = "Deleted chats") { showTrash = true }
+                DrawerItem(Icons.Outlined.StarBorder, "Favorites", null, subtitle = "Your starred accounts", onClick = onFavorites)
+                DrawerItem(Icons.Outlined.DeleteOutline, "Trash", null, subtitle = "Deleted accounts") { showTrash = true }
 
                 DrawerSectionLabel("FOR DEVELOPERS")
                 // The label and nothing else. A subtitle under it explained what the console
