@@ -1797,3 +1797,22 @@ html.booting body {
 .add-account-back {
   border-radius: 12px;
 }
+
+/* Phone: one column, always. The desktop three-column grid was reaching a phone browser and
+   squeezing the conversation into a sliver beside the menu. */
+@media (max-width: 47.99rem) {
+  body {
+    display: block !important;
+    grid-template-columns: none !important;
+    height: auto !important;
+    overflow: auto !important;
+  }
+
+  .drawer {
+    position: fixed !important;
+  }
+
+  .phone-shell {
+    max-width: 100% !important;
+  }
+}
