@@ -1,0 +1,47 @@
+name: Tmp patch nav active
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply patch
+        run: |
+          python3 - <<'PY'
+          p = 'web/users/bottom-nav-svg.css'
+          s = open(p).read()
+          old = """.nav-btn.active {
+  background: linear-gradient(
+    to bottom,
+    #f0e6ff,
+    #eaf2e6 50%,
+    #f5f7f5
+  );
+  border: 1px solid #ffffff;
+  box-shadow: 0 5px 13px #6da34d2e;
+  color: #2c2733;
+}"""
+          new = """.nav-btn.active {
+  background: #6DA34D;
+  border: 1px solid #6DA34D;
+  box-shadow: 0 5px 13px #6da34d40;
+  color: #ffffff;
+}"""
+          assert s.count(old) == 1
+          s = s.replace(old, new)
+          open(p, 'w').write(s)
+          h = open('web/users/index.html').read()
+          assert h.count('bottom-nav-svg.css?v=20270102ag') == 1
+          h = h.replace('bottom-nav-svg.css?v=20270102ag', 'bottom-nav-svg.css?v=20270102ah')
+          open('web/users/index.html', 'w').write(h)
+          PY
+          git config user.name "Indoworkspace"
+          git config user.email "developer@indoworkspace.in"
+          git add web/users/bottom-nav-svg.css web/users/index.html
+          git commit -m "fix(web/users): make active nav section a green bubble with white icon" || true
+          git push origin HEAD:main
