@@ -1,0 +1,57 @@
+name: Tmp patch remove danger zone
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply patch
+        run: |
+          python3 - <<'EOF'
+          p = 'web/users/settings/settings.js'
+          s = open(p).read()
+          old = """    {
+                id: 'danger-zone',
+                title: 'Danger Zone',
+                section: 'ACCOUNT',
+                subtitle: 'Delete your account - this cannot be undone',
+                icon: 'warning',
+                action: () => window.openMenuFeature?.('danger-zone')
+              },
+          """
+          assert s.count(old) == 1
+          open(p, 'w').write(s.replace(old, ''))
+
+          h = open('web/users/index.html').read()
+          assert h.count('settings/settings.js?v=20261229h') == 1
+          open('web/users/index.html', 'w').write(h.replace('settings/settings.js?v=20261229h', 'settings/settings.js?v=20270102a'))
+
+          a = 'android/settings/SettingsScreen.kt'
+          k = open(a).read()
+          removals = [
+              "import androidx.compose.material.icons.outlined.WarningAmber\n",
+              "import com.indoone.settings.dangerzone.DangerZoneScreen\n",
+              "private val DangerZoneIcon = Icons.Outlined.WarningAmber\n",
+              "    var dangerZonePage by remember { mutableStateOf(false) }\n",
+              "                SettingsSectionLabel(\"ACCOUNT\")\n                SettingsMenuItem(DangerZoneIcon, \"Danger Zone\", subtitle = \"Delete your account - this cannot be undone\") { dangerZonePage = true }\n",
+              "    if (dangerZonePage) {\n        DangerZoneScreen(\n            onBack = { dangerZonePage = false },\n            onAccountsClick = onAccountsClick,\n            onLobbyClick = onLobbyClick,\n            onVibeClick = onVibeClick,\n            onSettingsClick = onSettingsClick,\n        )\n    }\n\n",
+          ]
+          for r in removals:
+              assert k.count(r) == 1, r
+              k = k.replace(r, '')
+          old_blur = "if (appLockPage || dangerZonePage || logoutPage)"
+          assert k.count(old_blur) == 1
+          k = k.replace(old_blur, "if (appLockPage || logoutPage)")
+          open(a, 'w').write(k)
+          print('ok')
+          EOF
+          git config user.name "Indoworkspace"
+          git config user.email "developer@indoworkspace.in"
+          git add android/settings/SettingsScreen.kt web/users/settings/settings.js web/users/index.html
+          git commit -m "fix: remove Danger Zone option from Android and web settings" || true
+          git push origin HEAD:main
