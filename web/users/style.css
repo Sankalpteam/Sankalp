@@ -1455,6 +1455,16 @@ html.booting body {
   }
 }
 
+/* On wide desktop screens keep the chat column a little narrower and centred,
+   so the messages and composer do not stretch edge to edge. */
+@media (min-width: 1280px) {
+  .phone-shell {
+    width: 100%;
+    max-width: 1080px;
+    justify-self: center;
+  }
+}
+
 /* The Lobby empty state: the plus is the same round disc as the composer, and Add account is a
    real button rather than a text link. */
 .empty-state .empty-icon {
