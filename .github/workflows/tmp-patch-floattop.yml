@@ -1,0 +1,66 @@
+name: Tmp patch floating topbar
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply patch
+        run: |
+          python3 - <<'EOF'
+          p = 'web/users/style.css'
+          s = open(p).read()
+          assert 'no bar strip' not in s
+          css = """
+          /* Mobile: no top bar strip. The menu and three-dot buttons float over the
+             chat, and chat starts at the top of the screen. Desktop keeps its layout. */
+          @media (max-width: 767px) {
+            body #app.phone-shell {
+              position: relative;
+            }
+
+            body #app.phone-shell .topbar {
+              position: absolute !important;
+              top: 0 !important;
+              left: 0 !important;
+              right: 0 !important;
+              z-index: 8;
+              height: calc(48px + var(--indoone-safe-top)) !important;
+              min-height: calc(48px + var(--indoone-safe-top)) !important;
+              padding: calc(4px + var(--indoone-safe-top)) 10px 4px !important;
+              background: transparent !important;
+              border-bottom: 0 !important;
+              pointer-events: none;
+            }
+
+            body #app.phone-shell .topbar .icon-btn {
+              pointer-events: auto;
+              background: rgba(255, 255, 255, 0.92);
+              border-radius: 12px;
+              box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
+            }
+
+            body #app.phone-shell > #content,
+            body #app.phone-shell > #homeContent,
+            body #app.phone-shell > .settings-content {
+              padding-top: calc(48px + var(--indoone-safe-top)) !important;
+            }
+          }
+          """
+          open(p, 'w').write(s.rstrip() + '\n' + css)
+          h = open('web/users/index.html').read()
+          assert h.count('style.css?v=20270102al') == 4
+          h = h.replace('style.css?v=20270102al', 'style.css?v=20270102am')
+          open('web/users/index.html', 'w').write(h)
+          print('ok')
+          EOF
+          git config user.name "Indoworkspace"
+          git config user.email "developer@indoworkspace.in"
+          git add web/users/style.css web/users/index.html
+          git commit -m "fix(web/users): mobile top bar becomes floating buttons over chat, no white strip" || true
+          git push origin HEAD:main
