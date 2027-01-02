@@ -1712,3 +1712,29 @@ html.booting body {
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
   }
 }
+
+/* Menu rows stay a plain list, no white cards, with a small line under each name. */
+.drawer-item,
+.drawer a.drawer-item,
+.drawer-item-new {
+  background: transparent;
+  border-radius: 15px;
+  margin: 2px 0;
+  box-shadow: none;
+}
+
+.drawer-item-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.drawer-item .drawer-item-sub {
+  display: block;
+  margin-top: 1px;
+  padding-left: 0;
+  font-size: 10.5px;
+  line-height: 13px;
+  font-weight: 500;
+  color: #85808b;
+}
