@@ -165,9 +165,10 @@
   display:grid;
   place-items:center;
   flex:none;
-  border-radius:10px;
-  background:linear-gradient(180deg,#fff,#f3effa);
-  color:#6da34d
+  border-radius:12px;
+  background:#6DA34D;
+  color:#fff;
+  box-shadow:none
 }
 /* The app's SettingsMenuIcon holds an 18dp icon (SettingsScreen.kt). */
 .settings-option-icon
@@ -318,7 +319,7 @@
   font-size:18px;
   font-weight:900;
   line-height:1;
-  box-shadow:0 6px 15px #703be333
+  box-shadow:0 6px 15px #00000033
 }
 /* .drawer-brand strong is NOT listed: the drawer's wordmark is
    MenuDrawer.kt's 0xFF263753 at 19sp Bold, which style.css already draws. This

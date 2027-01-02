@@ -1,13 +1,13 @@
-/* ChatHistoryScreen.kt's screen, in the brand purple. The web used to be a flat list of rows;
-   the app groups them by day and shows them as cards with a preview line. */
-.ch-history-head {
+/* The app's header: a back arrow, the title, and a count of what is here.
+   PluginsMenuScreen.kt's header is the same shape, so the two read alike. */
+.ch-head {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 16px;
 }
 
-.ch-history-back {
+.ch-back {
   display: grid;
   place-items: center;
   width: 40px;
@@ -16,100 +16,271 @@
   border: 0;
   background: none;
   padding: 0;
-  color: #2c2733;
+  color: #e7eae7;
   cursor: pointer;
 }
 
-.ch-history-back svg {
+.ch-back svg {
   width: 24px;
   height: 24px;
 }
 
-.ch-history-title {
+.ch-title {
   margin: 0;
   color: #2c2733;
   font-size: 21px;
   font-weight: 700;
 }
 
-.ch-history-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.ch-history-group-label {
-  margin: 0 0 8px;
-  color: #8b8694;
+.ch-count {
+  margin-left: auto;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  color: #e7eae7;
+  background: #f0e7ff;
+  border: 1px solid #e0d1fa;
+  border-radius: 999px;
+  padding: 3px 10px;
 }
 
-.ch-history-row {
+.ch-count[hidden] {
+  display: none;
+}
+
+.menu-feature-intro {
+  margin: 0 0 12px;
+  color: #24212a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.menu-feature-note {
+  margin: 0 0 12px;
+  /* #9A929F, the muted grey the app uses for the same line (ChatHistoryMuted). */
+  color: #9a929f;
+  /* 12, not 12.5: the app draws this line at 12sp, and a half pixel of difference between two
+     clients is a difference nobody can name and everybody notices. */
+  font-size: 12px;
+}
+
+.menu-feature-list {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* The row. It carries the same 3px purple edge the welcome's "pick up where you
+   left off" rows use, the conversation's own title, how big it is and when it
+   was last touched, and one button for the actions. */
+.ch-row {
+  position: relative;
+  display: flex;
+  align-items: center;
   gap: 12px;
-  width: 100%;
-  padding: 13px 14px;
-  border: 1px solid #e3dfe8;
-  border-radius: 16px;
-  background: #fff;
-  text-align: left;
-  cursor: pointer;
-  font: inherit;
-  color: #2c2733;
+  padding: 12px 10px 12px 14px;
+  border: 1px solid #ece4fa;
+  border-radius: 14px;
+  /* The violet bar down the left edge, painted as a background layer rather than as a child
+     box. A box with square top and bottom corners poked out of the card's rounded corner, so it
+     read as a separate line lying next to the row instead of part of it - which is what it looks
+     like on the web and does not on the app, where Compose clips the surface to its shape.
+     A background is clipped to the radius for free, and it leaves the row's overflow alone, so
+     the actions menu can still hang outside it. */
+  background:
+    linear-gradient(180deg, #2a2a2a, #e7eae7) left / 3px 100% no-repeat,
+    #fbf9ff;
 }
 
-.ch-history-row:hover {
-  background: #faf8ff;
-  border-color: #eaf2e6;
-}
-
-.ch-history-row svg {
-  width: 20px;
-  height: 20px;
-  flex: none;
-  margin-top: 1px;
-  color: #6da34d;
-}
-
-.ch-history-row-body {
+.ch-row-text {
   flex: 1;
   min-width: 0;
 }
 
-.ch-history-row-title {
+.ch-row-text b {
   display: block;
-  font-size: 14px;
+  color: #24212a;
+  font-size: 13.5px;
   font-weight: 600;
-  color: #2c2733;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-.ch-history-row-preview {
+.ch-row-text small {
   display: block;
-  margin-top: 4px;
+  color: #9a929f;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.ch-more {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  border-radius: 10px;
+  color: #8a8492;
+  cursor: pointer;
+}
+
+.ch-more svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Open and Delete, shown in the row itself on a screen with room for them.
+   Hidden by default: on a phone the ellipsis is the right control, because a delete button
+   sitting next to every chat is a trap for a thumb. */
+.ch-actions {
+  display: none;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.ch-actions button {
+  border: 1px solid #ece4fa;
+  background: #fafafa;
+  color: #6da34d;
+  font: inherit;
   font-size: 12px;
-  color: #6e6777;
-  line-height: 1.4;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 9px;
+  cursor: pointer;
   white-space: nowrap;
 }
 
-.ch-history-row-time {
-  flex: none;
+.ch-actions button:hover {
+  background: #f0f0f0;
+}
+
+.ch-actions button.danger {
+  color: #b4232b;
+  border-color: #f3dada;
+  background: #fff8f8;
+}
+
+.ch-actions button.danger:hover {
+  background: #fdeeee;
+}
+
+/* A desktop has the width, so the two actions come out of the menu. */
+@media (min-width: 720px) {
+  .ch-actions {
+    display: flex;
+  }
+
+  .ch-more,
+  .ch-menu {
+    display: none;
+  }
+}
+
+/* Delete moved behind this, so it is no longer a peer of the row itself. */
+.ch-menu {
+  position: absolute;
+  right: 8px;
+  top: 46px;
+  z-index: 6;
+  min-width: 148px;
+  padding: 6px;
+  display: grid;
+  gap: 2px;
+  border: 1px solid #ece4fa;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 14px 30px -14px rgba(40, 24, 70, .4);
+}
+
+.ch-menu[hidden] {
+  display: none;
+}
+
+.ch-menu button {
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #24212a;
+  cursor: pointer;
+}
+
+.ch-menu button:hover {
+  background: #f6f1ff;
+}
+
+.ch-menu button.danger {
+  color: #b4232b;
+}
+
+.menu-feature-status {
+  min-height: 18px;
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #9a929f;
+}
+
+/* Design D: the history is a two-column grid of tiles, each with its own Open and Delete. */
+.menu-feature-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ch-row {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  min-height: 104px;
+  gap: 10px;
+  padding: 13px;
+  border: 0;
+  border-radius: 14px;
+  background: #f7f6fb;
+}
+
+.ch-row-text b {
+  display: block;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.ch-row-text small {
   font-size: 11px;
   color: #8b8694;
 }
 
-.ch-history-empty {
-  margin: 40px 0 0;
-  text-align: center;
-  color: #8b8694;
-  font-size: 13px;
+/* The two actions are always visible, in both columns. */
+.ch-actions,
+.ch-more,
+.ch-menu {
+  display: none;
+}
+
+.ch-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.ch-actions button {
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ch-actions button.danger {
+  border: 1px solid #f0d6d2;
+  background: #fff;
+  color: #c0392b;
 }
