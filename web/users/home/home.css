@@ -1153,3 +1153,21 @@
   background: #6DA34D;
   box-shadow: none;
 }
+
+/* A shade darker than the bubble, so the small button does not read lighter than it is. */
+.composer-round.composer-plus,
+.composer-round.composer-mic,
+.composer-round.composer-send,
+.composer-round.composer-cancel {
+  background: #5f9143;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.composer-round.composer-plus:hover,
+.composer-round.composer-mic:hover,
+.composer-round.composer-send:hover,
+.composer-round.composer-cancel:hover {
+  background: #537d3a;
+  box-shadow: none;
+}
