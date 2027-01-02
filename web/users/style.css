@@ -39,20 +39,24 @@ body {
 
 .phone-shell {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  max-width: 430px;
-  min-height: 100vh;
-  margin: auto;
+  max-width: none;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
   background: #fff;
   overflow: hidden;
-  box-shadow: 0 20px 70px #00000012;
+  box-shadow: none;
 }
 
 .topbar {
   height: 76px;
-  display: flex;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
   align-items: center;
-  justify-content: space-between;
+  column-gap: 10px;
   padding: 18px 18px 8px;
   border-bottom: 1px solid #e3dfe8;
   background: #fff;
@@ -354,10 +358,8 @@ body {
 }
 
 .bottom-nav {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  position: static;
+  flex: 0 0 auto;
   height: 67px;
   background: #fff;
   border-top: 1px solid #e3dfe8;
@@ -445,15 +447,12 @@ body {
   position: fixed;
   top: 0;
   bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
   width: 100%;
-  max-width: 430px;
+  max-width: none;
   z-index: 20;
   pointer-events: none;
-  /* The panel waits off to the left at -105%. Now that the drawer is only as
-     wide as the phone, that waiting position is over the page background
-     rather than off the window, so it has to be clipped here. */
+  /* The closed panel waits off the left edge, so clip it at the viewport. */
   overflow: hidden;
 }
 
@@ -686,12 +685,9 @@ body {
    the dimming and the sheet land on the phone and not on the empty space. */
 .overlay {
   position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  inset: 0;
   width: 100%;
-  max-width: 430px;
+  max-width: none;
   z-index: 30;
   background: #00000055;
   display: grid;
@@ -1142,31 +1138,12 @@ body.auth-open {
 }
 
 
-/* On a phone the shell is the whole screen. On a desktop it sits beside the
-   menu, which is always open there. */
-.phone-shell {
-  width: 100% !important;
-  max-width: 430px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-
 html, body { height: 100%; }
-
-/* Step 3: use one viewport-height flex shell. Header/navigation are fixed
-   flex items and the active content region owns the remaining height. */
-.phone-shell {
-  display: flex !important;
-  flex-direction: column !important;
-  height: 100dvh !important;
-  min-height: 0 !important;
-  max-height: 100dvh !important;
-}
 
 .topbar,
 .bottom-nav,
 #searchWrap {
-  flex: 0 0 auto !important;
+  flex: 0 0 auto;
 }
 
 .account-info strong.code-green { color: #20883e; }
@@ -1204,182 +1181,42 @@ html, body { height: 100%; }
   display: none !important;
 }
 
-/* Step 4: safe-area sizing/offsets live only in
-   shared/safe-layout/safe-layout.css. This file keeps only visual geometry and
-   viewport/flex behavior so the same inset is never applied twice. */
-
+/* Safe-area sizing lives in shared/safe-layout/safe-layout.css. The active
+   screen fills the space between the fixed shell bars and owns its scrolling. */
 #app.phone-shell > #content,
 #app.phone-shell > #homeContent,
 #app.phone-shell > .settings-content,
 #app.phone-shell > #modal {
-  flex: 1 1 auto !important;
-  min-height: 0 !important;
-  height: auto !important;
-  max-height: none !important;
-  overflow-y: auto !important;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  overflow-y: auto;
 }
 
 /* The chat page owns its own scrolling, so it must not scroll again here. */
 #app.phone-shell > #homeContent {
-  overflow: hidden !important;
+  overflow: hidden;
 }
-
-/* The bar is the last row of the shell in the app, not something floating
-   over the content. Absolute positioning is what put it on top of the
-   composer and cut the buttons off. */
-.bottom-nav {
-  position: static !important;
-  flex: 0 0 auto !important;
-}
-
 
 /* Shared headings stay aligned; safe-area padding is handled centrally. */
 #app.phone-shell > #content .page-heading,
 #app.phone-shell > .settings-content .settings-page-head {
-  margin-top: 0 !important;
-  padding-top: 0 !important;
+  margin-top: 0;
+  padding-top: 0;
 }
 
-/* ChromeOS/browser preview: keep the app centered while reusing the same
-   safe-area contract as mobile WebView layouts. */
-@media (min-width: 768px) {
-  #app.phone-shell > #content,
-  #app.phone-shell > .settings-content {
-    padding-right: calc(18px + var(--indoone-safe-right)) !important;
-    padding-left: calc(18px + var(--indoone-safe-left)) !important;
-  }
+/* Top bar placement. The #app scope beats header.css, which loads later. */
+#app .topbar-left { display: contents; }
+#app .topbar-left .menu-top-btn { grid-column: 1; grid-row: 1; }
+#app .topbar-left .brand { grid-column: 2; grid-row: 1; justify-self: center; margin: 0; }
+#app .top-actions { grid-column: 3; grid-row: 1; justify-self: end; display: flex; }
 
-  :root { --indoone-bottom-nav-base: 58px; }
-}
-
-/* Shared topbar geometry. Visual details stay in the component layout. */
-.topbar {
-  display: grid !important;
-  grid-template-columns: 40px minmax(0, 1fr) 40px !important;
-  align-items: center !important;
-  column-gap: 10px !important;
-}
-.topbar-left { display: contents !important; }
-.topbar-left .menu-top-btn { grid-column: 1 !important; grid-row: 1 !important; }
-.topbar-left .brand { grid-column: 2 !important; grid-row: 1 !important; justify-self: center !important; margin: 0 !important; }
-.top-actions { grid-column: 3 !important; grid-row: 1 !important; justify-self: end !important; display: flex !important; }
-@media (max-width: 360px) {
-  .topbar { column-gap: 4px !important; padding-left: 10px !important; padding-right: 10px !important; }
-}
-
-@media (min-width: 768px) {
-  .bottom-nav { bottom: 0 !important; }
-}
-
-/* The three-line button stays on every screen size, and the panel slides in
-   over the app rather than pushing it sideways. On a desktop it also comes out
-   when the pointer reaches the left edge, which is what the wide screen is
-   there for. */
+/* The menu is always open on wide screens, so no edge hover zone is needed. */
 .drawer-hover-zone {
   display: none;
 }
 
-@media (min-width: 768px) {
-  .drawer-hover-zone {
-    display: block;
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    /* the shell's left edge: half the window, less half of 430px */
-    left: max(0px, calc(50% - 215px));
-    width: 14px;
-    z-index: 19;
-  }
-}
-
-
-/* ==========================================================================
-   The desktop layout
-   ==========================================================================
-
-   A phone gets the app as it is: one column, the menu in a drawer that slides
-   in, the tabs along the bottom.
-
-   A desktop gets room to work in:
-
-     +----------------+---------------------------+---------------+
-     |                |  top bar                  |               |
-     |   the menu     |---------------------------|   Home        |
-     |   always open  |                           |   Lobby       |
-     |                |                           |   Settings    |
-     |                |---------------------------|               |
-     +----------------+---------------------------+---------------+
-
-   The menu is always open, so the hamburger and the drawer's close button
-   have nothing to do and are put away. The tabs stay where the app keeps them,
-   along the bottom, now across the part of the window the page is in.
-   Nothing else changes: every option, every button, every animation.
-   ========================================================================== */
-
-/* The desktop shell: the menu standing open on the left, the tabs standing up
-   on the right, and the page between them. It needs a wide window AND a real
-   pointer. Width alone is not enough: a phone whose browser asks for the
-   desktop site reports a wide viewport while still being a phone, and that is
-   how the rail and the 264px margin ended up on a handset. */
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  :root {
-    --nav-w: 92px;
-  }
-
-  /* the menu, standing open on the left */
-  .drawer {
-    left: 0;
-    transform: none;
-    width: var(--menu-w);
-    max-width: var(--menu-w);
-    overflow: visible;
-    pointer-events: auto;
-    z-index: 20;
-  }
-
-  .drawer-panel {
-    width: 100%;
-    transform: none;
-    border-right: 1px solid #e3dfe8;
-    box-shadow: none;
-  }
-
-  /* nothing to dim, and nothing to hover for */
-  .drawer-backdrop,
-  .drawer-hover-zone {
-    display: none !important;
-  }
-
-  /* the menu is open, so these have no work to do */
-  .menu-top-btn,
-  .drawer-close {
-    display: none !important;
-  }
-
-  /* The grid (see the 768px block) already places and sizes the shell, so no
-     width or margin override is needed here. */
-  .phone-shell {
-    box-shadow: none;
-    border-left: 1px solid #e3dfe8;
-  }
-
-  /* The chat column fills the space the grid gives it; no reading-column cap. */
-  .chat-page,
-  .accounts-content,
-  #content,
-  #lobbyContent,
-  .settings-content {
-    max-width: none;
-    margin: 0;
-    width: 100%;
-  }
-
-  /* the top bar's contents keep to the same column as the page */
-  .topbar {
-    padding-left: 34px;
-    padding-right: 34px;
-  }
-}
 
 
 /* Present for a crawler and a screen reader, out of the way for everyone else. The home page
@@ -1516,94 +1353,89 @@ html.booting body {
   fill: currentColor;
 }
 
-/* Two layouts only: below 64rem a phone (the drawer slides over the app), and from 64rem a desktop
-   where the menu and the conversation are two grid columns that scroll on their own. The earlier
-   attempts moved the drawer with fixed widths and transforms; a grid column needs neither. */
+/* One breakpoint for the whole shell: below 768px is one full-width column,
+   768px and up is the menu | chat | nav grid that fills the viewport. */
 @media (min-width: 768px) {
-  /* The menu column's width, so anything anchored to the conversation (the + popover) can start
-     after it. The older 1024px block defined it too; below that width it was unset. */
-  :root { --menu-w: 264px; --nav-w: 92px; }
+  :root {
+    --menu-w: 76px;
+    --nav-w: 92px;
+  }
 
   body {
     display: grid;
-    grid-template-columns: var(--menu-w, 15rem) minmax(0, 1fr) var(--nav-w, 92px);
+    grid-template-columns: var(--menu-w) minmax(0, 1fr) var(--nav-w);
     height: 100dvh;
+    min-height: 0;
     overflow: hidden;
   }
 
-  /* The drawer comes after the app in the markup, so without a column it took the second one and the
-     menu ended up on the right with the conversation squeezed into the left. */
   .drawer {
     grid-column: 1;
     grid-row: 1;
     position: static;
+    top: auto;
+    bottom: auto;
     left: auto;
-    transform: none;
-    width: auto;
+    width: var(--menu-w);
     max-width: none;
     height: 100dvh;
     overflow-y: auto;
     overflow-x: hidden;
     pointer-events: auto;
-    z-index: 1;
-  }
-
-  .drawer-panel {
-    position: static;
-    width: auto;
-    height: 100%;
-    transform: none;
-    transition: none;
-    border-radius: 0;
-    box-shadow: none;
-  }
-
-  .drawer-backdrop {
-    display: none;
-  }
-
-  /* On a desktop the menu is always open, so nothing opens or closes it. The brand in the chat
-     header goes too: the menu already carries Sankalp, and the conversation starts at the top. */
-  .menu-top-btn,
-  .drawer-close,
-  .topbar .brand {
-    display: none !important;
-  }
-
-  /* The whole header goes on a desktop: the menu has the name and the conversation starts at the
-     top instead of leaving an empty strip. */
-  .topbar {
-    display: none !important;
-  }
-
-  .phone-shell {
-    grid-column: 2;
-    grid-row: 1;
-    max-width: none !important;
-    width: auto !important;
-    margin: 0 !important;
-    height: 100dvh !important;
-  }
-}
-
-/* Desktop: the sidebar rests as a column of icons and opens when the pointer comes to it.
-   Only the labels hide - every icon stays on screen, the way the app's rail does. */
-@media (min-width: 768px) {
-  :root {
-    --menu-w: 76px;
-  }
-
-  .drawer {
-    width: 76px;
-    overflow: hidden;
-    transition: width .18s ease;
     z-index: 30;
+    background: #f7f6fb;
+    transition: width .18s ease;
   }
 
   .drawer:hover,
   .drawer:focus-within {
     width: 264px;
     box-shadow: 0 12px 40px rgba(20, 18, 26, .14);
+  }
+
+  .drawer-panel {
+    position: static;
+    width: 100%;
+    height: 100%;
+    transform: none;
+    transition: none;
+    border-radius: 0;
+    border-right: 1px solid #e3dfe8;
+    box-shadow: none;
+  }
+
+  .drawer-backdrop,
+  .drawer-hover-zone {
+    display: none;
+  }
+
+  .menu-top-btn,
+  .drawer-close,
+  .topbar {
+    display: none;
+  }
+
+  .phone-shell {
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+    max-width: none;
+    height: 100dvh;
+    min-height: 0;
+    max-height: 100dvh;
+    margin: 0;
+    border-left: 1px solid #e3dfe8;
+    box-shadow: none;
+  }
+
+  .chat-page,
+  .accounts-content,
+  #content,
+  #lobbyContent,
+  .settings-content {
+    width: 100%;
+    max-width: none;
+    margin: 0;
   }
 
   .drawer-item > span:not([data-app-icon]),
@@ -1752,11 +1584,8 @@ html.booting body {
   background: #2c2733;
 }
 
-/* Option 20: the drawer is a tinted sheet and each group of rows is its own white card. */
-.drawer {
-  background: #f7f6fb;
-}
-
+/* Option 20: each group of menu rows is its own white card. The tinted sheet
+   belongs to the open desktop drawer only, inside the 768px block above. */
 .drawer-item,
 .drawer a.drawer-item {
   background: #fff;
@@ -1790,23 +1619,6 @@ html.booting body {
 .add-account-icon,
 .add-account-back {
   border-radius: 12px;
-}
-
-/* Phone: one column, always. The desktop three-column grid was reaching a phone browser and
-   squeezing the conversation into a sliver beside the menu. */
-@media (max-width: 767.98px) {
-  body {
-    display: block !important;
-    grid-template-columns: none !important;
-  }
-
-  .drawer {
-    position: fixed !important;
-  }
-
-  .phone-shell {
-    max-width: 100% !important;
-  }
 }
 
 /* Green/box restyle: solid discs and icon tiles. */

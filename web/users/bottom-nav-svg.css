@@ -228,25 +228,18 @@
    style.css is overruled by that file whatever it says, which is why the bar
    stayed 58px tall and the tabs bunched up at the top.
    -------------------------------------------------------------------------- */
-/* Standing the tabs up the side is for a pointer, not for a narrow screen
-   pretending to be wide. A phone in desktop mode gets the bottom bar. */
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+/* From 768px the tabs stand up the right side as the third grid column. */
+@media (min-width: 768px) {
   /* The row becomes the rail. It carries no surface: the tray keeps its own
      gradient below, and the Vibe button keeps its circle. */
   #app.phone-shell .bottom-nav {
     position: fixed !important;
-    /* below the top bar's line, not over it: the tabs start where the page
-       starts, the way they do in the app */
-    top: var(--indoone-topbar-base, 76px) !important;
+    top: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
     left: auto !important;
     width: var(--nav-w, 92px) !important;
-    /* Both a height and a top+bottom. top:76px with bottom:0 should already stretch this, and in my
-       own renders it does - but on your screen the rail collapsed to about 230px with the tabs
-       bunched at the top, which is what happens when the stretch is not applied. Saying the height
-       outright removes the dependency on that. */
-    height: calc(100vh - var(--indoone-topbar-base, 76px)) !important;
+    height: 100dvh !important;
     min-height: 0 !important;
     max-height: none !important;
     flex: 0 0 auto !important;
