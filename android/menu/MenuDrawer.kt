@@ -243,6 +243,7 @@ fun MenuDrawer(
                     icon = Icons.Outlined.AddComment,
                     title = "New Chat",
                     trailing = null,
+                    subtitle = "Start a new chat",
                     highlighted = true,
                 ) {
                     context.startActivity(
@@ -254,20 +255,20 @@ fun MenuDrawer(
                 }
 
                 DrawerSectionLabel("PERSONAL")
-                DrawerItem(Icons.Outlined.PersonOutline, "Profile", null) { showProfile = true }
-                DrawerItem(Icons.Outlined.Memory, "Memory", null) { showMemory = true }
-                DrawerItem(Icons.Outlined.Apps, "Plugins", null) { showPlugins = true }
-                DrawerItem(Icons.Outlined.History, "Chat History", null) { showChatHistory = true }
-                DrawerItem(Icons.Outlined.Insights, "Usage", null, onClick = onUsage)
+                DrawerItem(Icons.Outlined.PersonOutline, "Profile", null, subtitle = "Your name, email and mobile number") { showProfile = true }
+                DrawerItem(Icons.Outlined.Memory, "Memory", null, subtitle = "What Sankalp remembers") { showMemory = true }
+                DrawerItem(Icons.Outlined.Apps, "Plugins", null, subtitle = "Your apps and tools") { showPlugins = true }
+                DrawerItem(Icons.Outlined.History, "Chat History", null, subtitle = "Your past chats") { showChatHistory = true }
+                DrawerItem(Icons.Outlined.Insights, "Usage", null, subtitle = "Your usage", onClick = onUsage)
 
                 DrawerSectionLabel("ACCOUNTS")
-                DrawerItem(Icons.Outlined.StarBorder, "Favorites", null, onClick = onFavorites)
-                DrawerItem(Icons.Outlined.DeleteOutline, "Trash", null) { showTrash = true }
+                DrawerItem(Icons.Outlined.StarBorder, "Favorites", null, subtitle = "Your starred chats", onClick = onFavorites)
+                DrawerItem(Icons.Outlined.DeleteOutline, "Trash", null, subtitle = "Deleted chats") { showTrash = true }
 
                 DrawerSectionLabel("FOR DEVELOPERS")
                 // The label and nothing else. A subtitle under it explained what the console
                 // contains, which is a thing to read once and then skip past every time.
-                DrawerItem(Icons.Outlined.Terminal, DeveloperConsole.TITLE, null) {
+                DrawerItem(Icons.Outlined.Terminal, DeveloperConsole.TITLE, null, subtitle = "Tools for developers") {
                     // The drawer closes first: the browser is a full screen, and leaving the
                     // drawer open underneath it means it is still there on the way back.
                     onDismiss()
@@ -276,7 +277,7 @@ fun MenuDrawer(
 
                 DrawerSectionLabel("SECURITY & INFORMATION")
                 // Beside About, because it answers the next question: "and how do I reach them?"
-                DrawerItem(Icons.Outlined.Lock, "Lock App", null) {
+                DrawerItem(Icons.Outlined.Lock, "Lock App", null, subtitle = "Protect the app with a PIN") {
                     if (AppLockStore(context).isEnabled()) {
                         onDismiss()
                         context.startActivity(Intent(context, UnlockAppActivity::class.java))
@@ -338,6 +339,7 @@ private fun DrawerItem(
     icon: ImageVector,
     title: String,
     trailing: String?,
+    subtitle: String? = null,
     highlighted: Boolean = false,
     onClick: () -> Unit,
 ) {
@@ -383,14 +385,26 @@ private fun DrawerItem(
             }
         }
 
-        Text(
-            text = title,
+        Column(
             modifier = Modifier.weight(1f).padding(start = 11.dp),
-            color = labelColor,
-            fontSize = 13.sp,
-            fontWeight = if (highlighted) FontWeight.Bold else FontWeight.SemiBold,
-            lineHeight = 17.sp,
-        )
+        ) {
+            Text(
+                text = title,
+                color = labelColor,
+                fontSize = 13.sp,
+                fontWeight = if (highlighted) FontWeight.Bold else FontWeight.SemiBold,
+                lineHeight = 17.sp,
+            )
+            if (subtitle != null) {
+                Text(
+                    text = subtitle,
+                    color = Color(0xFF85808B),
+                    fontSize = 10.5.sp,
+                    fontWeight = FontWeight.Medium,
+                    lineHeight = 13.sp,
+                )
+            }
+        }
 
         if (trailing != null) {
             Surface(
