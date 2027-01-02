@@ -403,3 +403,11 @@
   background: #6DA34D;
   color: #ffffff;
 }
+
+/* The same green, written so no other rule can win: the row's own class plus the row class. */
+.settings-option-row .settings-option-icon-wrap,
+.settings-row-toggle .settings-option-icon-wrap,
+.settings-option-icon-wrap {
+  background: #6DA34D !important;
+  color: #ffffff !important;
+}
