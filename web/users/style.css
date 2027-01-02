@@ -1527,7 +1527,7 @@ html.booting body {
 /* Two layouts only: below 64rem a phone (the drawer slides over the app), and from 64rem a desktop
    where the menu and the conversation are two grid columns that scroll on their own. The earlier
    attempts moved the drawer with fixed widths and transforms; a grid column needs neither. */
-@media (min-width: 48rem) {
+@media (min-width: 768px) {
   /* The menu column's width, so anything anchored to the conversation (the + popover) can start
      after it. The older 1024px block defined it too; below that width it was unset. */
   :root { --menu-w: 264px; --nav-w: 92px; }
@@ -1596,7 +1596,7 @@ html.booting body {
 
 /* Desktop: the sidebar rests as a column of icons and opens when the pointer comes to it.
    Only the labels hide - every icon stays on screen, the way the app's rail does. */
-@media (min-width: 48rem) {
+@media (min-width: 768px) {
   :root {
     --menu-w: 76px;
   }
@@ -1800,7 +1800,7 @@ html.booting body {
 
 /* Phone: one column, always. The desktop three-column grid was reaching a phone browser and
    squeezing the conversation into a sliver beside the menu. */
-@media (max-width: 47.99rem) {
+@media (max-width: 767.98px) {
   body {
     display: block !important;
     grid-template-columns: none !important;
