@@ -17,7 +17,7 @@
   display:grid;
   place-items:center;
   background:#eee6ff;
-  color:#632fe5;
+  color:#6da34d;
   font-weight:700
 }
 .profile-card h3
@@ -27,7 +27,7 @@
 }
 .profile-card small
 {
-  color:#77707f
+  color:#6da34d
 }
 .profile-actions
 {
@@ -91,12 +91,13 @@
   width: 100%;
   justify-content: center;
   border: 0;
-  border-radius: 999px;
+  border-radius: 12px;
   padding: 13px 22px;
   font: inherit;
   font-weight: 600;
-  background: #2a2a2a;
+  background: #6da34d;
   color: #fff;
+  box-shadow: none;
 }
 
 .profile-actions button + button {
@@ -160,10 +161,11 @@
   text-align: center;
   text-decoration: none;
   border: 0;
-  border-radius: 999px;
+  border-radius: 12px;
   padding: 13px 22px;
   font: inherit;
   font-weight: 600;
-  background: #2a2a2a;
+  background: #6da34d;
   color: #fff;
+  box-shadow: none;
 }
