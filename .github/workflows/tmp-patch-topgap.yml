@@ -1,0 +1,38 @@
+name: Tmp patch remove top gap
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply patch
+        run: |
+          python3 - <<'EOF'
+          p = 'web/users/style.css'
+          s = open(p).read()
+          old = """
+            body #app.phone-shell > #content,
+            body #app.phone-shell > #homeContent,
+            body #app.phone-shell > .settings-content {
+              padding-top: calc(48px + var(--indoone-safe-top)) !important;
+            }
+          """
+          assert s.count(old) == 1
+          s = s.replace(old, '')
+          open(p, 'w').write(s)
+          h = open('web/users/index.html').read()
+          assert h.count('style.css?v=20270102am') == 4
+          h = h.replace('style.css?v=20270102am', 'style.css?v=20270102an')
+          open('web/users/index.html', 'w').write(h)
+          print('ok')
+          EOF
+          git config user.name "Indoworkspace"
+          git config user.email "developer@indoworkspace.in"
+          git add web/users/style.css web/users/index.html
+          git commit -m "fix(web/users): mobile chat starts at top, remove blank space under floating buttons" || true
+          git push origin HEAD:main
