@@ -190,7 +190,7 @@
 .vibe-label {
   font-size: 12px;
   letter-spacing: 3px;
-  color: #7c5cff;
+  color: #6da34d;
 }
 
 .vibe-state {
@@ -217,7 +217,7 @@
   display: block;
   font-size: 10px;
   letter-spacing: 1.6px;
-  color: #a78bff;
+  color: #eaf2e6;
 }
 
 .vibe-transcript {
@@ -292,9 +292,9 @@
      second colour lands exactly on the button's edge. */
   background: radial-gradient(
     circle 68px at 50% 50%,
-    #9b5cff 0%,
-    #6d3bdb 50%,
-    #3c216e 100%
+    #6da34d 0%,
+    #6da34d 50%,
+    #2c2733 100%
   );
 }
 

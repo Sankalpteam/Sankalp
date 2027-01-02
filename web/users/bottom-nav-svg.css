@@ -56,7 +56,7 @@
   border: 0;
   border-radius: 15px;
   background: transparent;
-  color: #344157;
+  color: #2c2733;
   font: inherit;
   cursor: pointer;
   transition: background .18s, color .18s, box-shadow .18s;
@@ -72,12 +72,12 @@
   background: linear-gradient(
     to bottom,
     #f0e6ff,
-    #e0ceff 50%,
-    #e9dafa
+    #eaf2e6 50%,
+    #f5f7f5
   );
   border: 1px solid #ffffff;
-  box-shadow: 0 5px 13px #6d35d02e;
-  color: #6d35d0;
+  box-shadow: 0 5px 13px #6da34d2e;
+  color: #6da34d;
 }
 
 .nav-btn.active span {
@@ -97,7 +97,7 @@
 }
 
 .nav-btn:focus-visible {
-  outline: 2px solid #9a6be8;
+  outline: 2px solid #6da34d;
   outline-offset: -3px;
   border-radius: 15px;
 }
@@ -112,7 +112,7 @@
      2  the highlight  a light wash at the top left, centred at 28% by 24%
      3  the core       white, 7px of the 48, breathing between 0.88 and 1.08
                        every 1100ms
-     4  the orbit      a #D6B7FF dot at 5.5% riding 25% out from the centre,
+     4  the orbit      a #eaf2e6 dot at 5.5% riding 25% out from the centre,
                        a full turn every 3200ms, with a white pip inside it
 
    The app animates this on a Canvas; the web does the same work in CSS. */
@@ -166,7 +166,7 @@
   background: radial-gradient(
     circle at 50% 50%,
     #ffffffd9 0 1.2px,
-    #d6b7ff 1.2px 100%
+    #eaf2e6 1.2px 100%
   );
   transform-origin: 2.5px 14.5px;
   animation: nav-vibe-orbit 3.2s linear infinite;
@@ -196,7 +196,7 @@
 }
 
 .nav-vibe:focus-visible {
-  outline: 2px solid #9a6be8;
+  outline: 2px solid #6da34d;
   outline-offset: 2px;
 }
 

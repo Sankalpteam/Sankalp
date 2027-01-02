@@ -28,7 +28,7 @@
   border: 1px solid #eeeaf4;
   border-radius: 11px;
   background: #faf9fd;
-  color: #6e6878;
+  color: #6da34d;
   font-size: 11px;
   font-weight: 700;
 }
@@ -40,7 +40,7 @@
   place-items: center;
   border-radius: 7px;
   background: #eee7ff;
-  color: #7040d8;
+  color: #6da34d;
   font-size: 11px;
 }
 
@@ -73,13 +73,13 @@
 }
 
 .favorite-account-row:hover {
-  border-color: #d8c9f4;
+  border-color: #eaf2e6;
   background: #fcfbff;
   box-shadow: 0 8px 20px #2b195212;
 }
 
 .favorite-account-row:focus-visible {
-  outline: 2px solid #8f5be8;
+  outline: 2px solid #6da34d;
   outline-offset: 2px;
 }
 
@@ -95,11 +95,11 @@
   font-weight: 900;
 }
 
-.favorite-account-icon.google { color: #4285f4; }
+.favorite-account-icon.google { color: #6da34d; }
 .favorite-account-icon.github { color: #17151d; }
 .favorite-account-icon.microsoft { color: #ef5b35; }
 .favorite-account-icon.binance { color: #d99c00; }
-.favorite-account-icon.dropbox { color: #1976ff; }
+.favorite-account-icon.dropbox { color: #6da34d; }
 .favorite-account-icon.zoho { color: #e42525; }
 
 .favorite-account-main {
@@ -143,14 +143,14 @@
   padding: 0 9px;
   border-radius: 9px;
   background: #f0f0f0;
-  color: #6331db;
+  color: #6da34d;
   font-size: 13px;
   font-weight: 900;
   letter-spacing: 1px;
 }
 
 .favorite-account-arrow {
-  color: #aaa2b4;
+  color: #d9f0df;
   font-size: 22px;
   line-height: 1;
 }
@@ -168,9 +168,9 @@
   place-items: center;
   border-radius: 18px;
   background: #f0eaff;
-  color: #7140da;
+  color: #6da34d;
   font-size: 25px;
-  box-shadow: inset 0 0 0 1px #e6dbfa;
+  box-shadow: inset 0 0 0 1px #f5f7f5;
 }
 
 .favorite-empty h3 {
