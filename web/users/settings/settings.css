@@ -2,7 +2,7 @@
    RoundedCornerShape(18.dp), a 1dp #e3dfe8 border, white, shadowElevation 2.dp,
    padding(vertical = 5.dp) between rows, height(64.dp), padding(horizontal =
    14.dp, vertical = 8.dp), and a 32dp gradient tile holding an 18dp icon
-   tinted #51627D. There is no section heading and no eyebrow above the title,
+   tinted #6da34d. There is no section heading and no eyebrow above the title,
    so the rules for those are gone. */
 .settings-row-button
 {
@@ -28,7 +28,7 @@
 {
   display:block;
   margin-top:2px;
-  color:#77717f;
+  color:#6da34d;
   font-size:11px;
   line-height:15px
 }
@@ -58,9 +58,9 @@
 }
 .settings-choice.selected
 {
-  border-color:#cbb8ec;
+  border-color:#eaf2e6;
   background:#faf7ff;
-  color:#5c2ac7
+  color:#6da34d
 }
 .settings-choice b
 {
@@ -75,7 +75,7 @@
   place-items:center;
   border-radius:16px;
   background:#f2ebff;
-  color:#5c2ac7;
+  color:#6da34d;
   font-weight:800;
   font-size:24px
 }
@@ -87,7 +87,7 @@
 .about-copy
 {
   text-align:center;
-  color:#756f7f;
+  color:#6da34d;
   line-height:1.5;
   margin:0 0 18px
 }
@@ -101,7 +101,7 @@
 }
 .about-meta span
 {
-  color:#756f7f
+  color:#6da34d
 }
 .settings-content
 {
@@ -133,7 +133,7 @@
 .settings-page-head p:last-child
 {
   margin:7px 0 0;
-  color:#77717f;
+  color:#6da34d;
   font-size:12px;
   line-height:1.55
 }
@@ -165,9 +165,10 @@
   display:grid;
   place-items:center;
   flex:none;
-  border-radius:10px;
-  background:linear-gradient(180deg,#fff,#f3effa);
-  color:#51627d
+  border-radius:12px;
+  background:#6DA34D;
+  color:#fff;
+  box-shadow:none
 }
 /* The app's SettingsMenuIcon holds an 18dp icon (SettingsScreen.kt). */
 .settings-option-icon
@@ -208,7 +209,7 @@
 {
   display:block;
   margin-top:2px;
-  color:#77717f;
+  color:#6da34d;
   font-size:11px;
   line-height:15px
 }
@@ -228,7 +229,7 @@
   font-weight:600
 }
 
-/* AppChevron: 22dp KeyboardArrowRight tinted #7A6F8C (AppPageChrome.kt). */
+/* AppChevron: 22dp KeyboardArrowRight tinted #6da34d (AppPageChrome.kt). */
 .settings-content .settings-arrow
 {
   width:22px;
@@ -236,7 +237,7 @@
   display:grid;
   place-items:center;
   flex:none;
-  color:#7a6f8c
+  color:#6da34d
 }
 .settings-content .settings-arrow .settings-option-icon
 {
@@ -313,12 +314,12 @@
   display:grid;
   place-items:center;
   border-radius:10px;
-  background:linear-gradient(145deg,#6d35e8,#8744ee);
+  background:linear-gradient(145deg,#6da34d,#6da34d);
   color:#fff;
   font-size:18px;
   font-weight:900;
   line-height:1;
-  box-shadow:0 6px 15px #703be333
+  box-shadow:0 6px 15px #00000033
 }
 /* .drawer-brand strong is NOT listed: the drawer's wordmark is
    MenuDrawer.kt's 0xFF263753 at 19sp Bold, which style.css already draws. This
@@ -345,7 +346,7 @@
 }
 .about-mark
 {
-  background:linear-gradient(145deg,#6d35e8,#8744ee);
+  background:linear-gradient(145deg,#6da34d,#6da34d);
   color:#fff;
   border-radius:10px;
   font-size:18px;
@@ -396,18 +397,4 @@
 
 .settings-section-label:first-of-type {
   margin-top: 8px;
-}
-
-/* Trial: the settings icon tiles take the same green as the menu. */
-.settings-option-icon-wrap {
-  background: #6DA34D;
-  color: #ffffff;
-}
-
-/* The same green, written so no other rule can win: the row's own class plus the row class. */
-.settings-option-row .settings-option-icon-wrap,
-.settings-row-toggle .settings-option-icon-wrap,
-.settings-option-icon-wrap {
-  background: #6DA34D !important;
-  color: #ffffff !important;
 }

@@ -18,7 +18,7 @@
   border: 0;
   background: none;
   padding: 0;
-  color: #5e2dd2;
+  color: #e7eae7;
   cursor: pointer;
 }
 
@@ -29,9 +29,9 @@
 
 .pf-title {
   margin: 0;
-  /* #211B29: the app's own title colour (ProfileMenuScreen.kt). Two greys this close are not a
+  /* #2c2733: the app's own title colour (ProfileMenuScreen.kt). Two greys this close are not a
      design difference, they are two people writing the same value from memory. */
-  color: #211b29;
+  color: #2c2733;
   font-size: 21px;
   font-weight: 700;
 }
@@ -60,7 +60,7 @@
 
 .pf-hero b {
   margin-top: 10px;
-  color: #201b28;
+  color: #2c2733;
   font-size: 18px;
   font-weight: 700;
 }
@@ -81,7 +81,7 @@
 .pf-section-head h3 {
   flex: 1;
   margin: 0;
-  color: #201b28;
+  color: #2c2733;
   font-size: 15px;
   font-weight: 700;
 }
@@ -137,7 +137,7 @@
 .pf-detail-value {
   display: block;
   margin-top: 2px;
-  color: #201b28;
+  color: #2c2733;
   font-size: 14px;
   font-weight: 600;
 }
@@ -168,7 +168,7 @@
   padding: 10px 12px;
   font: inherit;
   font-size: 14px;
-  color: #201b28;
+  color: #2c2733;
   background: #fbfaff;
   outline: none;
 }
@@ -196,7 +196,7 @@
   height: 18px;
   flex: none;
   /* ProfileMenuScreen.kt tints the shield 0xFF6B3FD1 */
-  color: #6b3fd1;
+  color: #e7eae7;
 }
 
 .menu-feature-status {
@@ -276,7 +276,7 @@
 .pf-stat b {
   font-size: 17px;
   font-weight: 700;
-  color: #14121a;
+  color: #2c2733;
 }
 
 .pf-stat span {

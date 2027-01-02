@@ -70,7 +70,7 @@
   border: 1px solid rgba(20, 18, 26, 0.16);
   -webkit-backdrop-filter: blur(10px) saturate(1.1);
   backdrop-filter: blur(10px) saturate(1.1);
-  color: #17151d;
+  color: #2c2733;
 }
 
 /* Received: no bubble at all. The reply is the page - plain text on the background, aligned
@@ -210,7 +210,7 @@
   border-radius: 0.6em;
   font-size: inherit;
   background: transparent;
-  color: #5f6470;
+  color: #2c2733;
   cursor: pointer;
 }
 
@@ -281,8 +281,8 @@
   max-width: 220px;
   padding: 9px 10px;
   border-radius: 9px;
-  border: 1px solid #a09bab;
-  background: #2a2a2a;
+  border: 1px solid #56823c;
+  background: #6da34d;
   color: #fff;
   font-size: 11px;
   line-height: 15px;
@@ -304,14 +304,14 @@
   font-size: 11px;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: #8b8698;
+  color: #6da34d;
   margin-bottom: 6px;
 }
 
 .chat-source-title {
   font-size: 13px;
   line-height: 1.35;
-  color: #4a4459;
+  color: #2c2733;
   margin-bottom: 4px;
   overflow-wrap: anywhere;
 }
@@ -409,6 +409,7 @@
   background: #6DA34D;
   border: 1px solid #56823C;
   color: #ffffff;
+  box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }

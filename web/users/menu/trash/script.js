@@ -7,7 +7,7 @@ window.initMenuTrash = async function () {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/\"/g, '&quot;')
-    .replace(/'/g, '&#039;');
+    .replace(/'/g, '&#39;');
 
   const daysLeft = purgeAt => {
     const day = 24 * 60 * 60 * 1000;

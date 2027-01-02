@@ -51,7 +51,7 @@
 
 .menu-feature-shell .close-btn
 {
-  color: #5d5666;
+  color: #2c2733;
   font-size: 23px;
   line-height: 1;
 }
@@ -91,7 +91,7 @@
   border: 1px solid #e3dfe8;
   border-radius: 18px;
   background: #fff;
-  box-shadow: 0 2px 4px #17151d0f;
+  box-shadow: 0 2px 4px #0000000f;
   text-align: left;
   cursor: pointer;
   transition: border-color .15s ease, background .15s ease, transform .15s ease;
@@ -101,7 +101,7 @@
 {
   min-width: 0;
   display: block;
-  color: #3a3442;
+  color: #2c2733;
   font-size: 13px;
   line-height: 1.25;
   font-weight: 700;
@@ -117,12 +117,12 @@
   font-weight: 400;
 }
 
-/* AppChevron: a 22px arrow in #7A6F8C, not the 24px › the list rows use. */
+/* AppChevron: a 22px arrow in #6da34d, not the 24px › the list rows use. */
 .settings-row.danger > b
 {
   flex: 0 0 auto;
   margin: 0;
-  color: #7a6f8c;
+  color: #6da34d;
   font-size: 22px;
   line-height: 1;
   font-weight: 400;
@@ -132,7 +132,7 @@
 .settings-row.danger:hover,
 .settings-row.danger:focus-visible
 {
-  border-color: #d7c9ee;
+  border-color: #eaf2e6;
   background: #fcfaff;
   outline: none;
 }

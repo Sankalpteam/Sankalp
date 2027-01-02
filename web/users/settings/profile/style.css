@@ -17,7 +17,7 @@
   display:grid;
   place-items:center;
   background:#eee6ff;
-  color:#632fe5;
+  color:#6da34d;
   font-weight:700
 }
 .profile-card h3
@@ -27,7 +27,7 @@
 }
 .profile-card small
 {
-  color:#77707f
+  color:#6da34d
 }
 .profile-actions
 {
@@ -91,17 +91,18 @@
   width: 100%;
   justify-content: center;
   border: 0;
-  border-radius: 999px;
+  border-radius: 12px;
   padding: 13px 22px;
   font: inherit;
   font-weight: 600;
-  background: #2a2a2a;
+  background: #6da34d;
   color: #fff;
+  box-shadow: none;
 }
 
 .profile-actions button + button {
   background: #fff;
-  color: #14121a;
+  color: #2c2733;
   border: 1px solid #ddd9e4;
 }
 
@@ -115,7 +116,7 @@
   border-bottom: 1px solid #f2f0f6;
   padding: 16px 4px;
   background: transparent;
-  color: #14121a;
+  color: #2c2733;
   text-align: left;
   font: inherit;
   font-weight: 400;
@@ -141,7 +142,7 @@
   padding: 9px 34px 9px 16px;
   font: inherit;
   font-weight: 600;
-  color: #14121a;
+  color: #2c2733;
   background: #fff
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6679' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
     no-repeat right 12px center / 14px;
@@ -160,10 +161,11 @@
   text-align: center;
   text-decoration: none;
   border: 0;
-  border-radius: 999px;
+  border-radius: 12px;
   padding: 13px 22px;
   font: inherit;
   font-weight: 600;
-  background: #2a2a2a;
+  background: #6da34d;
   color: #fff;
+  box-shadow: none;
 }
