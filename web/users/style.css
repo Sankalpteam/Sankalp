@@ -759,7 +759,7 @@ body {
 }
 
 .modal h2 {
-  margin: 0 0 12px;
+  margin: 0;
   font-size: 21px;
   letter-spacing: -.3px;
 }
@@ -1306,6 +1306,7 @@ html, body { height: 100%; }
      |                |  top bar                  |               |
      |   the menu     |---------------------------|   Home        |
      |   always open  |                           |   Lobby       |
+     |                |                           |   Settings    |
      |                |---------------------------|               |
      +----------------+---------------------------+---------------+
 
@@ -1322,7 +1323,6 @@ html, body { height: 100%; }
    how the rail and the 264px margin ended up on a handset. */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   :root {
-    --menu-w: 264px;
     --nav-w: 92px;
   }
 
@@ -1356,28 +1356,21 @@ html, body { height: 100%; }
     display: none !important;
   }
 
-  /* the app takes what is left between the menu and the tabs.
-     width has to be the remainder, not 100%: 100% plus a margin is wider than
-     the window and the right-hand end falls off the edge. */
+  /* The grid (see the 768px block) already places and sizes the shell, so no
+     width or margin override is needed here. */
   .phone-shell {
-    width: calc(100% - var(--menu-w) - var(--nav-w)) !important;
-    max-width: none !important;
-    margin-left: var(--menu-w) !important;
-    margin-right: var(--nav-w) !important;
     box-shadow: none;
     border-left: 1px solid #e3dfe8;
   }
 
-  /* the page is the full width of the window minus the menu; keep the reading
-     column in the middle of it so a wide window does not stretch every line */
+  /* The chat column fills the space the grid gives it; no reading-column cap. */
   .chat-page,
   .accounts-content,
   #content,
   #lobbyContent,
   .settings-content {
-    max-width: 900px;
-    margin-left: auto;
-    margin-right: auto;
+    max-width: none;
+    margin: 0;
     width: 100%;
   }
 
