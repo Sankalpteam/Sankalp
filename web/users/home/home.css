@@ -1086,3 +1086,16 @@
 .composer-round {
   border-radius: 12px;
 }
+
+/* Trial: the solid composer buttons take the bubble green instead of black. Remove this block
+   to go back to black. */
+.composer-send,
+.composer-mic.listening {
+  background: #6DA34D;
+  color: #ffffff;
+}
+
+.composer-send:hover,
+.composer-mic.listening:hover {
+  background: #5f9143;
+}
