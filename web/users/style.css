@@ -1791,3 +1791,9 @@ html.booting body {
 .fab {
   border-radius: 16px;
 }
+
+/* Trial: the Add account disc and its back button are rounded boxes too. */
+.add-account-icon,
+.add-account-back {
+  border-radius: 12px;
+}
