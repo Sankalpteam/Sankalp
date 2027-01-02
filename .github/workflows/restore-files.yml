@@ -1,0 +1,22 @@
+name: restore-files
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore the three files from commit 364d81a
+        run: |
+          git checkout 364d81a58c6cb0a07c03169ed70550269f953374 -- web/users/index.html web/users/shared/events.js web/users/style.css
+          git config user.email "actions@github.com"
+          git config user.name "GitHub Actions"
+          git commit -m "fix(web/users): restore files destroyed by PR #291"
+          git push
