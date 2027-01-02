@@ -1464,7 +1464,8 @@ html.booting body {
 
   body #app.phone-shell {
     width: 100% !important;
-    max-width: 960px !important;
+    max-width: 880px !important;
+    border-left: none;
     justify-self: center;
   }
 }
