@@ -70,7 +70,7 @@
   height: 40px;
   border-radius: 12px;
   background: #f0f0f0;
-  color: #6da34d;
+  color: #2c2733;
   display: grid;
   place-items: center;
   font-size: 19px;
@@ -90,6 +90,6 @@
 
 .plus-option small {
   display: block;
-  color: #6da34d;
+  color: #2c2733;
   font-size: 10px;
 }

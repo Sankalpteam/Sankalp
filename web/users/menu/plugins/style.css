@@ -144,7 +144,7 @@
   border: 1px solid #d9d0ee;
   border-radius: 999px;
   background: #fff;
-  color: #6da34d;
+  color: #2c2733;
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -365,7 +365,7 @@
   font-size: 15px;
   font-weight: 700;
   line-height: 1;
-  color: #6da34d;
+  color: #2c2733;
 }
 
 /* The line under a provider's name. It was the faintest grey in the file, which made the one

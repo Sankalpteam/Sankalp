@@ -78,7 +78,7 @@
 .usage-plan-badge {
   font-size: 12px;
   font-weight: 600;
-  color: #6da34d;
+  color: #2c2733;
   background: #f0e9ff;
   border-radius: 999px;
   padding: 3px 10px;
@@ -181,7 +181,7 @@
   margin: 4px 0 0;
   font-size: 18px;
   font-weight: 700;
-  color: #6da34d;
+  color: #2c2733;
 }
 
 .usage-plan-limit {
@@ -194,7 +194,7 @@
   margin: 8px 0 0;
   font-size: 12px;
   font-weight: 600;
-  color: #6da34d;
+  color: #2c2733;
 }
 
 .usage-empty {

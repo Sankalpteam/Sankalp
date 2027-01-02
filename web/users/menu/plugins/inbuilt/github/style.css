@@ -39,7 +39,7 @@
 }
 
 .github-status.is-ok {
-  color: #2f7a4f;
+  color: #2c2733;
 }
 
 .github-status.is-warn {
@@ -50,7 +50,7 @@
   margin: 10px 0 18px;
   font-size: 13px;
   line-height: 1.5;
-  color: #6da34d;
+  color: #2c2733;
 }
 
 .github-action {
