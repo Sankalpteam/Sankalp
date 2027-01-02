@@ -130,7 +130,7 @@
   padding-right: calc(14px + var(--indoone-safe-right)) !important;
 }
 
-@media (min-width: 700px) {
+@media (min-width: 768px) {
   #app.phone-shell > #content,
   #app.phone-shell > .settings-content {
     padding-right: calc(18px + var(--indoone-safe-right)) !important;
