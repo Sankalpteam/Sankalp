@@ -1,0 +1,114 @@
+name: Tmp patch menu and brand
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply patch
+        run: |
+          python3 - <<'EOF'
+          p = 'web/users/style.css'
+          s = open(p).read()
+          assert s.count('grid-template-columns: var(--menu-w) minmax(0, 1fr) var(--nav-w);') == 1
+          css = """
+          /* Top bar: no brand logo or name. */
+          #app .topbar-left .brand {
+            display: none;
+          }
+
+          /* Desktop: no permanent left menu rail. The menu opens from the top bar
+             button as an overlay, like on small screens. */
+          @media (min-width: 768px) {
+            body {
+              grid-template-columns: minmax(0, 1fr) var(--nav-w);
+            }
+
+            .drawer {
+              position: fixed;
+              top: 0;
+              bottom: 0;
+              left: 0;
+              width: 100%;
+              max-width: none;
+              height: auto;
+              overflow: hidden;
+              pointer-events: none;
+              z-index: 30;
+              background: none;
+              transition: none;
+            }
+
+            .drawer.open {
+              pointer-events: auto;
+            }
+
+            .drawer:hover,
+            .drawer:focus-within {
+              width: 100%;
+              box-shadow: none;
+            }
+
+            .drawer-panel {
+              position: absolute;
+              width: 360px;
+              max-width: 85vw;
+              height: auto;
+              transform: translateX(-105%);
+              transition: .23s;
+              border-radius: 0 26px 26px 0;
+              border-right: 0;
+              box-shadow: 0 0 22px rgba(52, 30, 96, 0.22);
+            }
+
+            .drawer.open .drawer-panel {
+              transform: translateX(0);
+            }
+
+            .drawer-backdrop {
+              display: block;
+            }
+
+            .drawer-hover-zone {
+              display: none;
+            }
+
+            .menu-top-btn {
+              display: inline-block;
+            }
+
+            .topbar {
+              display: grid;
+            }
+
+            .phone-shell {
+              grid-column: 1;
+              border-left: none;
+            }
+
+            .drawer-item > span:not([data-app-icon]),
+            .drawer-section-label,
+            .drawer-brand small,
+            .drawer-powered {
+              opacity: 1;
+              white-space: normal;
+            }
+          }
+          """
+          open(p, 'w').write(s + css)
+          h = open('web/users/index.html').read()
+          assert h.count('style.css?v=20270102ai') == 4
+          h = h.replace('style.css?v=20270102ai', 'style.css?v=20270102aj')
+          open('web/users/index.html', 'w').write(h)
+          print('patched ok')
+          EOF
+          git config user.name "Indoworkspace"
+          git config user.email "developer@indoworkspace.in"
+          git add web/users/style.css web/users/index.html
+          git commit -m "fix(web/users): remove top bar brand and desktop menu rail, menu opens from top bar button" || true
+          git push origin HEAD:main
