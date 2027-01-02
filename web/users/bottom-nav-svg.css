@@ -69,15 +69,10 @@
 }
 
 .nav-btn.active {
-  background: linear-gradient(
-    to bottom,
-    #f0e6ff,
-    #eaf2e6 50%,
-    #f5f7f5
-  );
-  border: 1px solid #ffffff;
-  box-shadow: 0 5px 13px #6da34d2e;
-  color: #2c2733;
+  background: #6DA34D;
+  border: 1px solid #6DA34D;
+  box-shadow: 0 5px 13px #6da34d40;
+  color: #ffffff;
 }
 
 .nav-btn.active span {
