@@ -1,0 +1,32 @@
+name: Tmp patch width 4
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply patch
+        run: |
+          python3 - <<'PY'
+          p = 'web/users/style.css'
+          s = open(p).read()
+          old = "  body #app.phone-shell {\n    width: 100% !important;\n    max-width: 960px !important;\n    justify-self: center;\n  }\n}"
+          new = "  body #app.phone-shell {\n    width: 100% !important;\n    max-width: 880px !important;\n    border-left: none;\n    justify-self: center;\n  }\n}"
+          assert s.count(old) == 1
+          s = s.replace(old, new)
+          open(p, 'w').write(s)
+          h = open('web/users/index.html').read()
+          h = h.replace('20270102af', '20270102ag')
+          open('web/users/index.html', 'w').write(h)
+          assert len(s) > 30000 and len(h) > 30000
+          PY
+          git config user.name "Indoworkspace"
+          git config user.email "developer@indoworkspace.in"
+          git add web/users/style.css web/users/index.html
+          git commit -m "fix(web/users): narrow wide-screen chat to 880px and remove left border line" || true
+          git push origin HEAD:main
