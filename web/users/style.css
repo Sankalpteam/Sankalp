@@ -1458,9 +1458,9 @@ html.booting body {
 /* On wide desktop screens keep the chat column a little narrower and centred,
    so the messages and composer do not stretch edge to edge. */
 @media (min-width: 1280px) {
-  .phone-shell {
-    width: 100%;
-    max-width: 1080px;
+  body #app.phone-shell {
+    width: 100% !important;
+    max-width: 1080px !important;
     justify-self: center;
   }
 }
