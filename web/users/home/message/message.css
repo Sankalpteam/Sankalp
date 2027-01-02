@@ -70,7 +70,7 @@
   border: 1px solid rgba(20, 18, 26, 0.16);
   -webkit-backdrop-filter: blur(10px) saturate(1.1);
   backdrop-filter: blur(10px) saturate(1.1);
-  color: #17151d;
+  color: #2c2733;
 }
 
 /* Received: no bubble at all. The reply is the page - plain text on the background, aligned
